@@ -1,6 +1,8 @@
 // Thin wrapper around the static assets: HTTP -> HTTPS, security headers, /account-deletion alias,
-// and the signed one-click /unsubscribe route (src/unsubscribe.mjs; docs/unsubscribe/README.md).
+// the signed one-click /unsubscribe route (src/unsubscribe.mjs; docs/unsubscribe/README.md) and the anonymous
+// once-a-day extension usage count /v1/ext-ping (src/extping.mjs; docs/ext-ping/README.md).
 import { handleUnsubscribe, isUnsubscribePath } from './src/unsubscribe.mjs';
+import { handleExtPing, isExtPingPath } from './src/extping.mjs';
 
 const CSP = [
   "default-src 'self'",
@@ -28,6 +30,9 @@ export default {
     }
     if (isUnsubscribePath(url.pathname)) {
       return handleUnsubscribe(request, env);
+    }
+    if (isExtPingPath(url.pathname)) {
+      return handleExtPing(request, env);
     }
     const res = await env.ASSETS.fetch(request);
     const headers = new Headers(res.headers);

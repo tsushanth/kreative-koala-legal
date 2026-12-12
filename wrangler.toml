@@ -7,3 +7,16 @@ compatibility_date = "2024-01-01"
 directory = "./"
 binding = "ASSETS"
 run_worker_first = true
+
+# /v1/ext-ping: anonymous once-a-day usage count for our Chrome extensions (src/extping.mjs, docs/ext-ping/README.md).
+# Stores one counter per day, extension, version and language. No address, no identifier.
+[[d1_databases]]
+binding = "DB"
+database_name = "ext-usage"
+database_id = "ae491926-062a-4707-9f14-653c9abd0a4c"
+
+# Platform rate limiter, keyed by the caller's address inside the limiter only (nothing is stored by us).
+[[ratelimits]]
+name = "EXT_PING_RL"
+namespace_id = "7301"
+simple = { limit = 30, period = 60 }

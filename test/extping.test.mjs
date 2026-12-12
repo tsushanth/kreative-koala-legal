@@ -184,3 +184,11 @@ test('the module never logs and never reads headers other than content-length, c
   const headerReads = [...src.matchAll(/headers\.get\('([^']+)'\)/g)].map((m) => m[1].toLowerCase()).sort();
   assert.deepEqual(headerReads, ['cf-connecting-ip', 'content-length']);
 });
+
+test('VoxKey Chrome privacy page: approved usage-count line, version and date, and no longer says there is no analytics', () => {
+  const html = readFileSync(new URL('../voxkey-chrome/privacy.html', import.meta.url), 'utf8');
+  assert.ok(html.includes('<h2>Usage count</h2>\n<p>Once a day the extension sends its name, its version number and your browser language to our server so we can count how many people use it. It sends no browsing history, no page content and no personal information, and it uses no identifier that follows you from one day to the next.</p>'));
+  assert.match(html, /Last updated 2026-12-12\./);
+  assert.match(html, /version 5\.0\.2/);
+  assert.doesNotMatch(html, /Version 5\.0\.0 has no analytics/);
+});

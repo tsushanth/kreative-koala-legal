@@ -81,7 +81,7 @@
                         <li><strong>To Comply With Legal Obligations:</strong> Ensuring compliance with applicable laws and regulations.</li>
                     </ul>
                     <div class="highlight-box">
-                        <p><strong>Important:</strong> Except where you choose to opt in as described in Section 11 (VoxKey) or Section 15 (ClearVoice Recorder), AI and data processing used in our software is not used to develop, improve, or train generalized AI and/or ML models. This does not cover content VibeBuild sends to AI providers, which is described in Section 28.</p>
+                        <p><strong>Important:</strong> Except where you choose to opt in as described in Section 11 (VoxKey) or Section 15 (ClearVoice Recorder), AI and data processing used in our software is not used to develop, improve, or train generalized AI and/or ML models. This does not cover content VibeBuild sends to AI providers, which is described in Section 29.</p>
                     </div>
                 </div>
 
@@ -251,7 +251,7 @@
                     <h2>14. App-Specific Disclosures: TaskMasterBrowser</h2>
                     <p>TaskMasterBrowser is an Android web browser with an AI agent built in. You describe a task, and the agent opens websites, reads them, clicks, types, and fills in forms while you watch. Because it can send what it sees to an AI service, handle saved personal details, and talk to websites on your behalf, this section describes exactly how data is handled, in addition to the general terms above.</p>
                     <ul>
-                        <li><strong>We do not keep your tasks, pages, saved details, saved logins, or API key</strong>, except a report you choose to send us (version 1.4.5 and later, described below) and a feedback answer you choose to send (version 1.5.4 and later, see Section 30, with no task, page or ID in it). There are no accounts and no advertising. We do run two small services for this app: a hosted service that passes Cloud mode requests on when you have no API key of your own (version 1.4.3 and later), and a database for the optional anonymous usage information. In hosted Cloud mode your task text and the text of the pages the agent reads pass through our service on their way to the AI model service (see the next point); we do not store or log them. The usage information never contains your pages, saved details, saved logins or API key, and it contains a task's text only if you choose to send it with a report (version 1.4.5 and later).</li>
+                        <li><strong>We do not keep your tasks, pages, saved details, saved logins, or API key</strong>, except a report you choose to send us (version 1.4.5 and later, described below) and a feedback answer you choose to send (version 1.5.4 and later, see Section 31, with no task, page or ID in it). There are no accounts and no advertising. We do run two small services for this app: a hosted service that passes Cloud mode requests on when you have no API key of your own (version 1.4.3 and later), and a database for the optional anonymous usage information. In hosted Cloud mode your task text and the text of the pages the agent reads pass through our service on their way to the AI model service (see the next point); we do not store or log them. The usage information never contains your pages, saved details, saved logins or API key, and it contains a task's text only if you choose to send it with a report (version 1.4.5 and later).</li>
                         <li><strong>Cloud mode (optional) works differently in different app versions.</strong> Up to version 1.4.5, the own-key and hosted ways described below never send screenshots; in version 1.5.0 and later the app may send a screenshot of the page, as described under Page screenshots below. Before version 1.4.4, saved details (below) are never used in Cloud mode. In version 1.4.4 and later, saved details and saved logins can also be filled in Cloud mode, but the app types the values itself and the AI model never sees them (see Saved info and saved logins below). Where you use your own key, you paste it yourself, it is stored on your phone using Android Keystore encryption and sent only to the service it belongs to, and you pay that service directly. Check your version in Android's app settings.
                             <ul>
                                 <li><strong>Version 1.1.1 and earlier:</strong> the key is an Anthropic API key. When you run a task, the app sends your task text and screenshots of the web pages the agent is working on directly from your phone to Anthropic (api.anthropic.com) under Anthropic's terms. Those screenshots can contain anything shown on the page. When you tap Test, the app also checks the key with Anthropic.</li>
@@ -367,20 +367,27 @@
 
                 <div class="legal-section">
                     <h2>21. App-Specific Disclosures: RiddleRush</h2>
-                    <p>RiddleRush (Android) is an AI puzzle game. It has accounts: you sign in with Google through Google Firebase Authentication, so where this policy refers to registration or account information, that applies to RiddleRush. It offers optional subscriptions through Google Play, handled by RevenueCat; when you are signed in, the app gives RevenueCat your user ID, email address and name so your purchases follow your account.</p>
+                    <p>RiddleRush (Android) is an AI puzzle game. It has accounts: you sign in with Google through Google Firebase Authentication, so where this policy refers to registration or account information, that applies to RiddleRush. It has no purchases.</p>
                     <ul>
                         <li><strong>What the app sends to our puzzle server (puzzleverseai.com):</strong> to get a puzzle, your user ID and the email address of your Google account (in the web address of the request); to check an answer, the puzzle question, the correct answer and your answer; to record a score, your email address (used as your leaderboard ID), the puzzle and your score and time; and to create a puzzle, the topic you type, the format, the number of puzzles and your user ID.</li>
                         <li><strong>AI.</strong> A topic you type is sent to an AI model to write the puzzles. Our server is set up to use models from Anthropic, Google or DeepSeek; we have not verified which one handles a given request. Do not type personal information as a topic.</li>
                         <li><strong>Google services.</strong> Firebase Authentication handles sign-in. The app also includes Google Firebase Analytics and Crashlytics, which collect app usage, device information (such as model and Android version) and crash reports, under Google's terms. The Firebase Analytics SDK also collects the Android Advertising ID. You can reset or delete your advertising identifier in Android Settings, under Privacy, Ads.</li>
                         <li><strong>Leaderboards (known issue).</strong> Leaderboard entries show your Google account email address and your score to other players. The leaderboard can also be read by anyone without signing in. This is a known defect, and we are working to fix it in a later release. Until it is fixed, do not use RiddleRush if you do not want your email address shown to others.</li>
                         <li><strong>Retention and deletion.</strong> Delete Account in the app's overflow menu deletes your sign-in account with Firebase and removes RiddleRush's access to your Google account. It does not delete the puzzle progress, scores or custom puzzles held on our server, and it can fail if you signed in a long time ago (sign out and back in, then try again). To have your server records deleted, email us at the address in the Contact Us section or see the <a href="delete-account">account and data deletion page</a>. We have not verified how long the server keeps those records.</li>
-                        <li><strong>Feedback answers (version 201.0 and later).</strong> If you pick a reason in the short survey shown when you manage or cancel a subscription in the app (for example "Too expensive"; the survey screen is provided by RevenueCat, which handles in-app subscriptions), or answer the "What kept you away?" question the app may show when you open it after 14 days or more away, the app sends that answer to our feedback store, which is hosted on Supabase. It sends only the option you picked, the app version, your Android version, your phone's language and whether the app is a test build. It sends no name, email address, account ID, device ID or typed text, so an answer cannot be linked to you; for the same reason we cannot find or delete a single person's answer. Both questions are optional. We use the answers to understand why players leave.</li>
                         <li><strong>Permissions and backup.</strong> The app uses the internet and does not request camera, microphone, contacts or location access. It allows Android's automatic backup.</li>
                     </ul>
                 </div>
 
                 <div class="legal-section">
-                    <h2>22. App-Specific Disclosures: Audexa</h2>
+                    <h2>22. App-Specific Disclosures: RiddleVerse</h2>
+                    <p>RiddleVerse (Android) is a puzzle game. It offers optional subscriptions through Google Play, handled by RevenueCat; when you are signed in, the app gives RevenueCat your user ID, email address and name so your purchases follow your account.</p>
+                    <ul>
+                        <li><strong>Feedback answers (version 201.0 and later).</strong> If you pick a reason in the short survey shown when you manage or cancel a subscription in the app (for example "Too expensive"; the survey screen is provided by RevenueCat, which handles in-app subscriptions), or answer the "What kept you away?" question the app may show when you open it after 14 days or more away, the app sends that answer to our feedback store, which is hosted on Supabase. It sends only the option you picked, the app version, your Android version, your phone's language and whether the app is a test build. It sends no name, email address, account ID, device ID or typed text, so an answer cannot be linked to you; for the same reason we cannot find or delete a single person's answer. Both questions are optional. We use the answers to understand why players leave.</li>
+                    </ul>
+                </div>
+
+                <div class="legal-section">
+                    <h2>23. App-Specific Disclosures: Audexa</h2>
                     <p>Audexa (Android) turns topics and, if you choose, your own Gmail and Google Calendar into short AI-hosted audio briefings. This section describes the Android app and the servers behind it. We have not reviewed it against the web or iOS versions, which use the same servers. The app has an optional anonymous usage statistics switch and no advertising SDK.</p>
                     <ul>
                         <li><strong>Account.</strong> You sign in with Google. Sign-in is handled by Supabase Authentication, and we store your email address and name. Anything tied to your account is stored under your email address.</li>
@@ -404,7 +411,7 @@
                 </div>
 
                 <div class="legal-section">
-                    <h2>23. App-Specific Disclosures: Elevate Careers</h2>
+                    <h2>24. App-Specific Disclosures: Elevate Careers</h2>
                     <p>Elevate Careers (Android, package com.kreativekoala.elevatecareers) is a job-search app with an in-app application autofill and an AI resume builder. Accounts are optional: the app has a guest mode, and you can use it without signing in. This section describes how data is handled, in addition to the general terms above.</p>
                     <ul>
                         <li><strong>Account (optional).</strong> If you create an account, you can sign in with an email address and password, with Google, or with LinkedIn, through Google Firebase Authentication. For the account we collect your name, your email address and a user ID. Where this policy refers to registration or account information, that applies to Elevate Careers if you create an account.</li>
@@ -418,7 +425,7 @@
                 </div>
 
                 <div class="legal-section">
-                    <h2>24. App-Specific Disclosures: MeetingMind</h2>
+                    <h2>25. App-Specific Disclosures: MeetingMind</h2>
                     <p>MeetingMind (Android) records or uploads audio, can send a bot into an online meeting you ask for, and turns the audio into a transcript, a summary, action items and answers to your questions. This section describes the Android app and the servers behind it. The MeetingMind web app (meetingmind.org) uses the same servers; we have not reviewed this section against the web app.</p>
                     <ul>
                         <li><strong>Account.</strong> You sign in with an email address and password, or with Google. Sign-in is handled by Supabase Authentication. We store your email address and name (with Google sign-in, we receive them from Google) and a random user ID. Everything you create is stored under that user ID.</li>
@@ -449,7 +456,7 @@
                 </div>
 
                 <div class="legal-section">
-                    <h2>25. App-Specific Disclosures: TidyMail</h2>
+                    <h2>26. App-Specific Disclosures: TidyMail</h2>
                     <p>TidyMail (Android) is an email app that connects to your Gmail or Outlook mailbox and uses AI to sort your mail, summarize it, find to-dos, draft replies, read it aloud and answer questions about it. This section describes the Android app and the servers behind it. The TidyMail web app (tidymail.dev) uses the same servers and has a few features the Android app does not (for example calendar connection, read receipts and attachment downloads); we have not reviewed this section against the web app, and tidymail.dev/privacy covers it.</p>
                     <ul>
                         <li><strong>Account and mailbox access.</strong> You sign in with Google. Sign-in is handled by Supabase Authentication, which stores your email address and, from your Google profile, your name. You then connect a Gmail or Outlook mailbox through Google or Microsoft sign-in. For Gmail we ask for the permission Google calls "modify" (read, label, archive, trash and send mail) and your email address; for Outlook we ask Microsoft for permission to read, change and send mail, and to read your profile. Our server stores the access tokens we receive, encrypted, so that it can work on your mailbox, and so that new-mail notifications can reach you. You can disconnect a mailbox in the app, and you can revoke access at <a href="https://myaccount.google.com/permissions" rel="noopener">myaccount.google.com/permissions</a> (Google) or in the security settings of your Microsoft account.</li>
@@ -476,7 +483,7 @@
                 </div>
 
 <div class="legal-section">
-                    <h2>26. App-Specific Disclosures: SecureVox</h2>
+                    <h2>27. App-Specific Disclosures: SecureVox</h2>
                     <p>SecureVox (Android) records audio, or imports audio and the sound of video files, and turns it into text on your phone using speech models that run on the device. SecureVox has no accounts or sign-in: it does not ask for or collect your name or email address, and it does not include advertising or analytics SDKs. Where this policy refers to registration or account information, that does not apply to SecureVox.</p>
                     <ul>
                         <li><strong>What stays on your device:</strong> your recordings, imported audio, transcripts, speaker labels, custom dictionary, settings and downloaded speech models. They are stored in the app's private storage on your phone. Transcription and speaker labeling run on your phone, and SecureVox does not upload your audio or text to us or to any other server.</li>
@@ -491,17 +498,17 @@
                         <li><strong>How long reports are kept.</strong> Stored reports are deleted automatically after 30 days. When a new kind of failure arrives we also get an alert email with the same technical details; those emails stay in our mailbox until we delete them, and we have no automatic deletion schedule for them.</li>
                         <li><strong>Report a Problem and Send Feedback.</strong> These Settings buttons only open your email app with a message addressed to support@securevox.app. A diagnostic log, kept on your phone, is included in that message only if you send it, and you can read and edit the message first. The log is a technical record of crashes and failures on your phone and can include error text.</li>
                         <li><strong>Why we use this information:</strong> only to run on-device transcription, to download the models it needs, and, if you opt in, to find and fix crashes. We do not sell it, use it for advertising, or use it to build profiles.</li>
-                        <li><strong>Permissions.</strong> Microphone, to record. Internet, for the items above and for feedback answers you choose to send (Section 30). Network state, so setup can tell you that you are offline. Notifications and a foreground service, so a long transcription can keep running and tell you when it is done. SecureVox does not request contacts, location, camera or SMS permissions.</li>
+                        <li><strong>Permissions.</strong> Microphone, to record. Internet, for the items above and for feedback answers you choose to send (Section 31). Network state, so setup can tell you that you are offline. Notifications and a foreground service, so a long transcription can keep running and tell you when it is done. SecureVox does not request contacts, location, camera or SMS permissions.</li>
                         <li><strong>Sharing you control.</strong> You can share audio or video into SecureVox from another app, and you can share or export a transcript (TXT, SRT or VTT) with Android's share sheet. Once you send a file to another app or service, that app's or service's privacy policy applies to it.</li>
                         <li><strong>Security.</strong> Connections that SecureVox makes use HTTPS. SecureVox does not add its own encryption to the recordings and transcripts it stores on your phone; they rely on your phone's screen lock and device protection. You can turn on App lock in Settings to require your fingerprint, face or screen lock to open SecureVox. No method of storage is entirely secure.</li>
                         <li><strong>Android backup.</strong> SecureVox allows Android's automatic backup. If backup is on for your phone, Android may copy the app's data, which can include recordings and transcripts, to your Google account and restore it on a new phone. Android applies its own size limits, and Google holds those backups under your Google account settings. Deleting a recording in SecureVox does not delete an older backup copy.</li>
-                        <li><strong>Retention and deletion:</strong> data on your phone is kept until you delete it. To delete a recording, tap the bin icon next to it in the list, or open it and use the delete button; this permanently removes its audio and its transcript and cannot be undone. SecureVox has no delete-all button. Uninstalling SecureVox, or clearing its storage in Android settings, removes everything it stored on your phone, except copies in an Android backup and files you exported or shared. The only data we can hold is the optional crash reports described above, any email you send us, and feedback answers you choose to send (version 1.7.5 and later, see Section 30, carrying no ID); to have an email you sent us deleted, write to us at the address in the Contact Us section at the end of this policy.</li>
+                        <li><strong>Retention and deletion:</strong> data on your phone is kept until you delete it. To delete a recording, tap the bin icon next to it in the list, or open it and use the delete button; this permanently removes its audio and its transcript and cannot be undone. SecureVox has no delete-all button. Uninstalling SecureVox, or clearing its storage in Android settings, removes everything it stored on your phone, except copies in an Android backup and files you exported or shared. The only data we can hold is the optional crash reports described above, any email you send us, and feedback answers you choose to send (version 1.7.5 and later, see Section 31, carrying no ID); to have an email you sent us deleted, write to us at the address in the Contact Us section at the end of this policy.</li>
                         <li><strong>Children:</strong> see Section 7. SecureVox is not intended for children under 13.</li>
                     </ul>
                 </div>
 
 <div class="legal-section">
-                    <h2>27. App-Specific Disclosures: ScribeAI</h2>
+                    <h2>28. App-Specific Disclosures: ScribeAI</h2>
                     <p>ScribeAI (Android) turns your recordings, PDFs, scanned pages, YouTube links and meeting links into notes, and uses AI to make summaries, quizzes, flashcards and similar study material from them. You need an account to use it. This section describes the Android app and the servers behind it. We have not reviewed it against the web or iOS versions, which use the same servers.</p>
                     <ul>
                         <li><strong>Account.</strong> You sign up with an email address and password, or sign in with Google. Sign-in is handled by Supabase Authentication. We store your email address, a user ID, and, if you use Google, the name and profile details Google passes to the sign-in. We also store the answers you give in the first-run questions (the kind of user you are and what you want to use ScribeAI for). If you enter a promo or creator code, the code is sent to our server and linked to your account.</li>
@@ -543,7 +550,7 @@
                 </div>
 
 <div class="legal-section">
-                    <h2>28. App-Specific Disclosures: VibeBuild</h2>
+                    <h2>29. App-Specific Disclosures: VibeBuild</h2>
                     <p>VibeBuild (Android app, package com.kreativekoala.vibecoder, and the website vibebuild.cc) turns a description you write into a small web app, lets you change it, preview it and publish it. It has accounts, so where this policy refers to registration or account information, that applies to VibeBuild. The same account and the same servers are used by the Android app and the website.</p>
                     <ul>
                         <li><strong>What we collect:</strong> your email address and password (or, if you use Google sign-in, the email address and name Google gives the app), the name you give or that Google provides, a link to your Google profile picture if there is one, and an account ID. We also collect what you create: the descriptions (prompts) you type or dictate, a reference image if you attach one, the apps that are generated, their version history, your chat messages with the builder, the keys you add for your own generated apps, and which apps you publish. We collect your phone's push notification token so we can send you build notifications, and your purchase and plan status.</li>
@@ -569,7 +576,7 @@
                 </div>
 
 <div class="legal-section">
-                    <h2>29. App-Specific Disclosures: ReadAloud AI</h2>
+                    <h2>30. App-Specific Disclosures: ReadAloud AI</h2>
                     <p>ReadAloud AI (Android app, package com.listenai) reads text aloud: text you paste, documents and web pages you import, and emails you choose to open. It can also make a synthetic copy of your own voice. Signing in is optional for reading and needed for voice cloning and for syncing your plan. Where this policy refers to registration or account information, that applies to ReadAloud AI when you sign in. The fuller ReadAloud AI policy is at readaloudai.org/privacy. The separate ReadAloud Voice speech engine app (com.listenai.voice) has no analytics or purchase code and is not covered by the details below.</p>
                     <ul>
                         <li><strong>What we collect:</strong> if you sign in, your email address and, with Google sign-in, the name and profile picture from your Google account, stored with Supabase; an account ID; and, with some requests (sign-in, linking your device to your account, browsing the voice marketplace), your phone's Android ID or a random ID. If you use voice cloning, your reference recording, a record that you confirmed the voice is your own, and in some cases a short consent recording. If you share a voice in the marketplace, its name, description and tags, and any ratings, reviews or reports. Your purchase and subscription status. Crash and error reports (see below). If you allow it, usage statistics (see Usage statistics below), including a random install ID and, if you answer one, a short feedback answer.</li>
@@ -594,8 +601,8 @@
                 </div>
 
                 <div class="legal-section">
-                    <h2>30. Feedback Questions in Our Android Apps</h2>
-                    <p>These Android apps can ask you one short question about why you are leaving or what is not working: MeetingMind (1.7.31 and later), SurfSense (10.2.8 and later), VoxKey (0.9.7 and later), TaskMasterBrowser (1.5.4 and later), GymLog (0.4.8 and later), Pixora (1.21.6 and later), NotifyPal (6.4.8 and later), SecureVox (1.7.5 and later), TidyMail (2.12.6 and later) and SmartSpace (1.1.8 and later). ReadAloud AI has its own feedback questions, described in Section 29.</p>
+                    <h2>31. Feedback Questions in Our Android Apps</h2>
+                    <p>These Android apps can ask you one short question about why you are leaving or what is not working: MeetingMind (1.7.31 and later), SurfSense (10.2.8 and later), VoxKey (0.9.7 and later), TaskMasterBrowser (1.5.4 and later), GymLog (0.4.8 and later), Pixora (1.21.6 and later), NotifyPal (6.4.8 and later), SecureVox (1.7.5 and later), TidyMail (2.12.6 and later) and SmartSpace (1.1.8 and later). ReadAloud AI has its own feedback questions, described in Section 30.</p>
                     <ul>
                         <li><strong>When a question appears:</strong> after you delete your account in the app (MeetingMind, Pixora, TidyMail); when you come back to the app from Google Play's subscription page (VoxKey); when you open the app again after 14 days or more without using it; and when you tap "Send feedback" (or "Tell us what is not working") in the app. Each automatic question is asked at most once. You can close it with "Not now", and "Don't ask again" stops all automatic questions in that app.</li>
                         <li><strong>What is sent, only if you tap Send:</strong> the app's name, which question it was (for example "account deleted" or "back after 14 days"), the answer you picked from the list, and, in MeetingMind, SurfSense, GymLog, Pixora, NotifyPal, SecureVox and SmartSpace, a note if you choose to type one. TaskMasterBrowser, TidyMail and VoxKey have no note field. With the answer we send the app version, your Android version, your phone's language and a rough number of days since the app first ran this feature (for example "8-30"). We do not send your name, email address, account, an install ID, an advertising ID or any of your content (recordings, transcripts, photos, mail, web pages, workouts, notifications or files). Please do not put personal details in the note.</li>
@@ -606,7 +613,7 @@
                 </div>
 
                 <div class="legal-section">
-                    <h2>31. Contact Us</h2>
+                    <h2>32. Contact Us</h2>
                     <p>If you have any questions or concerns about this Privacy Policy, please contact us at:</p>
                     <p class="contact-email"><a href="mailto:support@kreativekoala.llc">support@kreativekoala.llc</a></p>
                 </div>

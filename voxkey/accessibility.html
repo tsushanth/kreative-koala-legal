@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoxKey accessibility: voice typing for people who find typing hard</title>
+<meta name="description" content="VoxKey is a voice-typing accessibility tool for Android: speak instead of typing, in almost any app.">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1f2328;--muted:#59636e;--line:#d1d9e0;--accent:#2563eb}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--line:#30363d;--accent:#4c8dff}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:28px}h2{font-size:20px;margin-top:32px}a{color:var(--accent)}
+.muted{color:var(--muted)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>VoxKey: voice typing for people who find typing hard</h1>
+<p>VoxKey is an Android accessibility tool for voice input. It lets you speak instead of typing, in almost any app: messages, email, notes, search boxes and forms. It is made by KreativeKoalaSolutions LLC.</p>
+
+<h2>Who it is for</h2>
+<p>VoxKey is for people who cannot type on a touchscreen, or for whom typing is slow, tiring or painful. For example:</p>
+<ul>
+<li>people with limited hand or arm movement, or with tremor;</li>
+<li>people with repetitive strain injury (RSI), arthritis or other conditions that make tapping small keys hurt;</li>
+<li>anyone who simply prefers to speak rather than type.</li>
+</ul>
+<p>VoxKey does not replace a screen reader and has no features designed for blind or deaf users.</p>
+
+<h2>How it works</h2>
+<ol>
+<li>Tap a text box in any app. A small VoxKey button (the bubble) appears next to your keyboard.</li>
+<li>Tap the bubble and speak, then tap the check when you are done. Or press and hold the bubble while you speak and let go to insert your words.</li>
+<li>VoxKey types what you said at your cursor. It removes filler words, and you can say punctuation such as "comma" or "new line". Saying "scratch that" removes the sentence you just dictated, and an Undo button lets you take back the last insertion.</li>
+</ol>
+<p>Other things that cut down on typing: a personal dictionary so names are spelled your way, snippets (say a short phrase and VoxKey types a longer text), "Dictate an email" (speak your points and VoxKey writes them as an email), and a choice of writing styles per kind of app. VoxKey can also be used as a voice keyboard.</p>
+
+<h2>Why VoxKey uses Android's Accessibility service</h2>
+<p>Android gives apps no other way to know that you tapped a text box in another app or to type into it. VoxKey's Accessibility service is used only to:</p>
+<ul>
+<li>notice when a text box has focus, so the bubble can appear next to it;</li>
+<li>type your dictated words, or the result of a writing tool you chose, into that text box;</li>
+<li>use the microphone while you dictate, and only then.</li>
+</ul>
+<p>VoxKey is declared to Android as an accessibility tool. Some apps (for example Gmail's compose screen) hide their text boxes from services that are not, so this is what lets the bubble work there too.</p>
+
+<h2>What VoxKey reads, and what it does not</h2>
+<ul>
+<li>To place your words at the cursor, VoxKey briefly reads the text already in the text box you are dictating into. It also reads that box when you choose a writing tool, tap Undo or Redo, or say "scratch that", so it changes only the text you selected or the text it typed.</li>
+<li>It does not read or record other screen content, does not store the text in the box, and never shows the bubble in password fields.</li>
+<li>Nothing from the box leaves your phone, except text you selected and gave to a writing tool while you have turned on VoxKey Cloud for the writing tools.</li>
+<li>Your voice: in free mode, your phone's built-in speech recognizer turns it into text. With the optional offline speech or VoxKey Cloud, VoxKey records the microphone itself while you dictate. The details are in the <a href="/privacy">privacy policy</a>, section 11.</li>
+</ul>
+<p>You turn the Accessibility service on yourself, in Android's Accessibility settings, and you can turn it off there at any time.</p>
+
+<h2>Get VoxKey</h2>
+<p><a href="https://play.google.com/store/apps/details?id=com.voxkey.ime">VoxKey on Google Play</a>. Free to use; VoxKey Cloud is an optional paid plan with free minutes to try it.</p>
+
+<h2>Contact and support</h2>
+<p>Questions, problems, or something that does not work with how you use your phone: email <a href="mailto:support@kreativekoala.llc">support@kreativekoala.llc</a>. Tell us what you were trying to do.</p>
+<p class="muted"><a href="/privacy">Privacy policy</a> &middot; <a href="/support">Support</a> &middot; Last updated December 18, 2026</p>
+</main>
+</body>
+</html>

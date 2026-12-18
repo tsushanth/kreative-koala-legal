@@ -47,6 +47,9 @@ export const LISTS = {
   ax: { app: 'Audexa', backend: 'summaryai' },
   tm: { app: 'TidyMail', backend: 'summaryai' },
   sy: { app: 'SimplyApply', backend: 'summaryai' },
+  px: { app: 'Pixora', backend: 'summaryai' },
+  lp: { app: 'Lean Path', backend: 'summaryai' },
+  ra: { app: 'ReadAloud', backend: 'summaryai' },
 };
 
 // ---- Encoding and signing ---------------------------------------------------------------------------------------

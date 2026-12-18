@@ -172,7 +172,7 @@ test('unicode address vector round-trips', async () => {
 });
 
 test('every list id works and names its app', async () => {
-  for (const [l, app] of [['mm', 'MeetingMind'], ['sa', 'ScribeAI'], ['rv', 'RiddleVerse'], ['vb', 'VibeBuild'], ['ax', 'Audexa'], ['tm', 'TidyMail'], ['sy', 'SimplyApply']]) {
+  for (const [l, app] of [['mm', 'MeetingMind'], ['sa', 'ScribeAI'], ['rv', 'RiddleVerse'], ['vb', 'VibeBuild'], ['ax', 'Audexa'], ['tm', 'TidyMail'], ['sy', 'SimplyApply'], ['px', 'Pixora'], ['lp', 'Lean Path'], ['ra', 'ReadAloud']]) {
     const e = 'list.check@example.com';
     const s = await sign(SECRET, l, e);
     const res = await run(new Request(link(enc(e), l, s)));

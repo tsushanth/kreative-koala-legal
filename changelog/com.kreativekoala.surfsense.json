@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "app": "SurfSense",
+  "package": "com.kreativekoala.surfsense",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 24,
+      "versionName": "10.2.9",
+      "date": "2026-12-19",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Small improvements and a quick way to tell us what to fix."
+        ]
+      }
+    }
+  ]
+}

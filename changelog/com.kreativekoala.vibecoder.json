@@ -6,6 +6,51 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 97,
+      "versionName": "2.7.21",
+      "date": "2026-12-19",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Small improvements and a quick way to tell us what to fix."
+        ],
+        "ar": [
+          "تحسينات صغيرة وطريقة سريعة لتخبرنا بما يجب إصلاحه."
+        ],
+        "de": [
+          "Kleine Verbesserungen und ein schneller Weg, uns zu sagen, was wir verbessern sollen."
+        ],
+        "es-419": [
+          "Pequeñas mejoras y una forma rápida de decirnos qué arreglar."
+        ],
+        "es": [
+          "Pequeñas mejoras y una forma rápida de decirnos qué arreglar."
+        ],
+        "fr": [
+          "Petites améliorations et un moyen rapide de nous dire quoi corriger."
+        ],
+        "hi": [
+          "छोटे सुधार और हमें यह बताने का आसान तरीका कि क्या ठीक करना है।"
+        ],
+        "it": [
+          "Piccoli miglioramenti e un modo rapido per dirci cosa sistemare."
+        ],
+        "ja": [
+          "細かな改善と、直してほしい点をすぐに伝えられる機能を追加しました。"
+        ],
+        "ko": [
+          "작은 개선 사항과 고칠 점을 빠르게 알려 주실 수 있는 방법이 추가되었습니다."
+        ],
+        "pt": [
+          "Pequenas melhorias e um jeito rápido de nos dizer o que corrigir."
+        ],
+        "zh": [
+          "细节改进，并新增快速告诉我们需要修复什么的方式。"
+        ]
+      }
+    },
+    {
       "versionCode": 96,
       "versionName": "2.7.20",
       "date": "2026-12-19",

@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 13,
+      "versionName": "0.3.4",
+      "date": "2026-12-19",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "The app no longer asks for microphone access.",
+          "Small improvements, and a quick way to tell us what to fix: after a photo is described and read aloud, the app may ask once if you are enjoying it."
+        ]
+      }
+    },
+    {
       "versionCode": 11,
       "versionName": "0.3.2",
       "date": "2026-12-18",

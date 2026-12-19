@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 5,
+      "versionName": "1.0.1",
+      "date": "2026-12-19",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Small improvements, and a quick way to tell us what to fix: after feedback on a drawing, the app may ask once if you are enjoying it."
+        ]
+      }
+    },
+    {
       "versionCode": 4,
       "versionName": "1.0",
       "date": "2026-12-19",

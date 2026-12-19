@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "app": "ReadAloud",
+  "package": "com.listenai",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 118,
+      "versionName": "2.15.5",
+      "date": "2026-12-18",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": ["Small fixes and improvements."]
+      }
+    },
+    {
+      "versionCode": 117,
+      "versionName": "2.15.4",
+      "date": "2026-12-18",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": ["A few optional one-tap questions help us improve ReadAloud. Skip any of them, or turn them off in Settings."]
+      }
+    },
+    {
+      "versionCode": 116,
+      "versionName": "2.15.3",
+      "date": "2026-12-18",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Your default sleep timer from Settings now starts when you play a whole article.",
+          "Fixes for the ReadAloud voice."
+        ]
+      }
+    },
+    {
+      "versionCode": 115,
+      "versionName": "2.15.2",
+      "date": "2026-12-16",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Tap any paragraph in the player to start listening from there.",
+          "No paywall when you open the app, and no weekly plan.",
+          "The daily free limit now applies only to the ReadAloud voice. After it, your phone's own voice keeps reading.",
+          "Connect your Gmail from Settings."
+        ]
+      }
+    }
+  ]
+}

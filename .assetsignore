@@ -16,3 +16,6 @@ docs/**
 package.json
 node_modules
 node_modules/**
+scripts
+scripts/**
+changelog/README.md

@@ -20,3 +20,9 @@ database_id = "ae491926-062a-4707-9f14-653c9abd0a4c"
 name = "EXT_PING_RL"
 namespace_id = "7301"
 simple = { limit = 30, period = 60 }
+
+# /api/feedback (src/feedback.mjs): about 10 answers a minute per caller, keyed by the salted IP hash (never the raw IP).
+[[ratelimits]]
+name = "FEEDBACK_RL"
+namespace_id = "7302"
+simple = { limit = 10, period = 60 }

@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "app": "Pixora",
+  "package": "com.kreativekoala.pixora",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 30,
+      "versionName": "1.21.6",
+      "date": "2026-12-18",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Freeing up space is safer: Pixora removes photos from your phone only after the cloud confirms the backup.",
+          "Cleanup asks before it permanently deletes cloud photos, and shows how much space you get back.",
+          "Settings shows a Retry button if it cannot load, and the thumbnail cache stays under 100 MB.",
+          "Also new: a short, optional question to tell us what is not working."
+        ],
+        "ar": [
+          "تحرير المساحة أصبح أكثر أمانًا",
+          "يزيل Pixora الصور من هاتفك فقط بعد أن تؤكد السحابة النسخ الاحتياطي، ويطلب منك التنظيف التأكيد قبل حذف صور السحابة نهائيًا، مع عرض المساحة التي ستستعيدها.",
+          "تعرض الإعدادات زر \"إعادة المحاولة\" إذا تعذّر تحميلها، وتبقى ذاكرة التخزين المؤقت للصور المصغّرة أقل من 100 ميغابايت.",
+          "جديد أيضًا: سؤال قصير واختياري لإخبارنا بما لا يعمل."
+        ],
+        "bn": [
+          "জায়গা খালি করা এখন আরও নিরাপদ: ক্লাউড ব্যাকআপ নিশ্চিত করার পরেই Pixora আপনার ফোন থেকে ছবি সরায়",
+          "আর ক্লাউডের ছবি স্থায়ীভাবে মুছে ফেলার আগে ক্লিনআপ আপনার অনুমতি চায় এবং কতটা জায়গা ফিরে পাবেন তা দেখায়।",
+          "সেটিংস লোড না হলে একটি \"আবার চেষ্টা করুন\" বোতাম দেখায়, এবং থাম্বনেইল ক্যাশে 100 MB-এর নিচে থাকে।",
+          "এছাড়াও নতুন: কী কাজ করছে না তা আমাদের জানাতে একটি ছোট, ঐচ্ছিক প্রশ্ন।"
+        ],
+        "cs": [
+          "Uvolňování místa je bezpečnější: Pixora odstraní fotky z telefonu až poté, co cloud potvrdí zálohu",
+          "a Vyčištění se před trvalým smazáním fotek v cloudu zeptá a ukáže, kolik místa získáte zpět.",
+          "Pokud se Nastavení nenačte, zobrazí tlačítko Zkusit znovu a mezipaměť náhledů zůstává pod 100 MB.",
+          "Novinkou je také krátká nepovinná otázka, kde nám můžete sdělit, co nefunguje."
+        ],
+        "de": [
+          "Speicher freigeben ist jetzt sicherer: Pixora entfernt Fotos vom Smartphone erst, wenn die Cloud die Sicherung bestätigt hat.",
+          "Die Bereinigung fragt nach, bevor Cloud-Fotos endgültig gelöscht werden, und zeigt, wie viel Speicher du zurückbekommst.",
+          "Laden die Einstellungen nicht, erscheint „Erneut versuchen“; der Miniaturansichten-Cache bleibt unter 100 MB.",
+          "Neu: eine kurze, optionale Frage, was bei dir nicht funktioniert."
+        ],
+        "el": [
+          "Η απελευθέρωση χώρου είναι πιο ασφαλής: το Pixora αφαιρεί φωτογραφίες από το τηλέφωνό σας μόνο αφού το cloud επιβεβαιώσει το αντίγραφο ασφαλείας",
+          "και ο Καθαρισμός ρωτά πριν διαγράψει οριστικά φωτογραφίες από το cloud, δείχνοντας πόσο χώρο θα ανακτήσετε.",
+          "Οι Ρυθμίσεις εμφανίζουν κουμπί «Επανάληψη» αν δεν φορτώσουν, και η κρυφή μνήμη μικρογραφιών μένει κάτω από 100 MB.",
+          "Επίσης νέο: μια σύντομη, προαιρετική ερώτηση για να μας πείτε τι δεν λειτουργεί."
+        ],
+        "es": [
+          "Liberar espacio es más seguro: Pixora solo elimina fotos de tu teléfono después de que la nube confirme la copia de seguridad",
+          "y Limpieza te pregunta antes de eliminar definitivamente fotos de la nube, mostrando cuánto espacio recuperas.",
+          "Ajustes muestra un botón Reintentar si no se puede cargar, y la caché de miniaturas se mantiene por debajo de 100 MB.",
+          "Otra novedad: una pregunta breve y opcional para contarnos qué no funciona."
+        ],
+        "fi": [
+          "Tilan vapauttaminen on turvallisempaa: Pixora poistaa kuvat puhelimesta vasta, kun pilvi on vahvistanut varmuuskopion",
+          "ja Siivous kysyy ennen kuin se poistaa pilvikuvia pysyvästi ja näyttää, paljonko tilaa vapautuu.",
+          "Asetuksissa näkyy Yritä uudelleen -painike, jos ne eivät lataudu, ja pikkukuvien välimuisti pysyy alle 100 Mt:ssä.",
+          "Uutta on myös lyhyt, vapaaehtoinen kysymys, jolla voit kertoa meille, mikä ei toimi."
+        ],
+        "fil": [
+          "Mas ligtas na ang pagbakante ng espasyo: inaalis lang ng Pixora ang mga larawan sa iyong phone kapag nakumpirma na ng cloud ang backup",
+          "at nagtatanong muna ang Cleanup bago permanenteng burahin ang mga larawan sa cloud, at ipinapakita kung gaano kalaking espasyo ang mababawi mo.",
+          "May Retry button ang Settings kapag hindi ito ma-load, at nananatiling mas mababa sa 100 MB ang thumbnail cache.",
+          "Bago rin: isang maikli at opsyonal na tanong para sabihin sa amin kung ano ang hindi gumagana."
+        ],
+        "fr": [
+          "Libérer de l'espace est plus sûr : Pixora ne supprime les photos de votre téléphone qu'après confirmation de la sauvegarde par le cloud",
+          "et Nettoyage vous demande votre accord avant de supprimer définitivement des photos du cloud, en indiquant l'espace récupéré.",
+          "Les Paramètres affichent un bouton Réessayer s'ils ne se chargent pas, et le cache des miniatures reste sous 100 Mo.",
+          "Également nouveau : une courte question facultative pour nous dire ce qui ne fonctionne pas."
+        ],
+        "hi": [
+          "जगह खाली करना अब ज़्यादा सुरक्षित है: Pixora आपके फ़ोन से फ़ोटो तभी हटाता है जब क्लाउड बैकअप की पुष्टि कर देता है",
+          "और क्लीनअप क्लाउड फ़ोटो को हमेशा के लिए मिटाने से पहले आपसे पूछता है और दिखाता है कि आपको कितनी जगह वापस मिलेगी।",
+          "सेटिंग्स लोड न होने पर \"फिर से कोशिश करें\" बटन दिखाती है, और थंबनेल कैश 100 MB से कम रहता है।",
+          "यह भी नया है: क्या काम नहीं कर रहा, यह बताने के लिए एक छोटा, वैकल्पिक सवाल।"
+        ],
+        "hu": [
+          "Biztonságosabb a tárhely felszabadítása: a Pixora csak azután távolítja el a fotókat a telefonról, hogy a felhő megerősítette a biztonsági mentést",
+          "a Tisztítás pedig rákérdez, mielőtt véglegesen törölné a felhőben lévő fotókat, és megmutatja, mennyi helyet nyersz vissza.",
+          "A Beállítások Újra gombot jelenít meg, ha nem töltődik be, a bélyegkép-gyorsítótár pedig 100 MB alatt marad.",
+          "Újdonság még egy rövid, nem kötelező kérdés, amelyben elmondhatod, mi nem működik."
+        ],
+        "id": [
+          "Mengosongkan ruang kini lebih aman: Pixora hanya menghapus foto dari ponsel Anda setelah cloud mengonfirmasi cadangan",
+          "dan Pembersihan meminta persetujuan sebelum menghapus foto cloud secara permanen, sekaligus menunjukkan berapa banyak ruang yang Anda dapatkan kembali.",
+          "Setelan menampilkan tombol Coba Lagi jika gagal dimuat, dan cache thumbnail tetap di bawah 100 MB.",
+          "Juga baru: pertanyaan singkat dan opsional untuk memberi tahu kami apa yang tidak berfungsi."
+        ],
+        "it": [
+          "Liberare spazio è più sicuro: Pixora rimuove le foto dal telefono solo dopo che il cloud ha confermato il backup",
+          "e Pulizia chiede conferma prima di eliminare definitivamente le foto nel cloud, mostrando quanto spazio recuperi.",
+          "Le Impostazioni mostrano un pulsante Riprova se non si caricano, e la cache delle miniature resta sotto i 100 MB.",
+          "Novità anche: una breve domanda facoltativa per dirci cosa non funziona."
+        ],
+        "ja": [
+          "空き容量の確保がより安全になりました。",
+          "Pixora はクラウドでバックアップが確認されてからスマートフォンの写真を削除します。",
+          "また、クリーンアップではクラウドの写真を完全に削除する前に確認し、空けられる容量を表示します。",
+          "設定を読み込めない場合は「再試行」ボタンが表示され、サムネイルのキャッシュは 100 MB 未満に保たれます。",
+          "さらに、うまく動作しない点をお知らせいただける、短い任意の質問を追加しました。"
+        ],
+        "ko": [
+          "공간 확보가 더 안전해졌습니다.",
+          "Pixora는 클라우드에서 백업이 확인된 후에만 휴대전화에서 사진을 삭제하며, 정리 기능은 클라우드 사진을 영구 삭제하기 전에 확인을 요청하고 확보되는 공간을 보여줍니다.",
+          "설정을 불러올 수 없으면 다시 시도 버튼이 표시되며, 썸네일 캐시는 100MB 미만으로 유지됩니다.",
+          "새로운 기능: 작동하지 않는 부분을 알려주실 수 있는 짧은 선택 질문도 추가되었습니다."
+        ],
+        "ms": [
+          "Mengosongkan ruang kini lebih selamat: Pixora hanya mengalih keluar foto daripada telefon anda selepas awan mengesahkan sandaran",
+          "dan Pembersihan bertanya dahulu sebelum memadamkan foto awan secara kekal, sambil menunjukkan jumlah ruang yang anda peroleh semula.",
+          "Tetapan memaparkan butang Cuba Semula jika gagal dimuatkan, dan cache lakaran kecil kekal di bawah 100 MB.",
+          "Turut baharu: soalan ringkas dan pilihan untuk memberitahu kami perkara yang tidak berfungsi."
+        ],
+        "nl": [
+          "Ruimte vrijmaken is veiliger: Pixora verwijdert foto's pas van je telefoon nadat de cloud de back-up heeft bevestigd",
+          "en Opruimen vraagt het eerst voordat cloudfoto's definitief worden verwijderd, en laat zien hoeveel ruimte je terugkrijgt.",
+          "Instellingen toont een knop Opnieuw proberen als het niet kan laden, en de miniatuurcache blijft onder 100 MB.",
+          "Ook nieuw: een korte, optionele vraag om ons te laten weten wat niet werkt."
+        ],
+        "pl": [
+          "Zwalnianie miejsca jest bezpieczniejsze: Pixora usuwa zdjęcia z telefonu dopiero po potwierdzeniu kopii zapasowej przez chmurę",
+          "a Czyszczenie pyta o zgodę przed trwałym usunięciem zdjęć z chmury i pokazuje, ile miejsca odzyskasz.",
+          "Ustawienia wyświetlają przycisk Spróbuj ponownie, jeśli nie mogą się załadować, a pamięć podręczna miniatur nie przekracza 100 MB.",
+          "Nowość: krótkie, opcjonalne pytanie, w którym możesz nam powiedzieć, co nie działa."
+        ],
+        "pt-BR": [
+          "Liberar espaço ficou mais seguro: o Pixora só remove fotos do seu celular depois que a nuvem confirma o backup",
+          "e a Limpeza pergunta antes de excluir permanentemente fotos da nuvem, mostrando quanto espaço você recupera.",
+          "As Configurações mostram um botão Tentar novamente se não carregarem, e o cache de miniaturas fica abaixo de 100 MB.",
+          "Novidade também: uma pergunta curta e opcional para você nos contar o que não está funcionando."
+        ],
+        "pt": [
+          "Libertar espaço é mais seguro: o Pixora só remove fotos do seu telemóvel depois de a nuvem confirmar a cópia de segurança",
+          "e a Limpeza pergunta antes de eliminar permanentemente fotos da nuvem, mostrando quanto espaço recupera.",
+          "As Definições mostram um botão Tentar novamente se não carregarem, e a cache de miniaturas fica abaixo de 100 MB.",
+          "Também é novidade: uma pergunta curta e opcional para nos dizer o que não está a funcionar."
+        ],
+        "ro": [
+          "Eliberarea spațiului este mai sigură: Pixora elimină fotografiile din telefon numai după ce cloudul confirmă backupul",
+          "iar Curățarea te întreabă înainte de a șterge definitiv fotografiile din cloud, arătând cât spațiu recuperezi.",
+          "Setările afișează un buton Reîncearcă dacă nu se pot încărca, iar memoria cache pentru miniaturi rămâne sub 100 MB.",
+          "Tot nou: o întrebare scurtă și opțională prin care ne poți spune ce nu funcționează."
+        ],
+        "ru": [
+          "Освобождать место стало безопаснее: Pixora удаляет фото с телефона только после того, как облако подтвердит резервное копирование",
+          "а Очистка спрашивает разрешения перед безвозвратным удалением фото из облака и показывает, сколько места вы освободите.",
+          "Если Настройки не загружаются, появляется кнопка «Повторить», а кеш миниатюр не превышает 100 МБ.",
+          "Также новое: короткий необязательный вопрос, чтобы сообщить нам, что не работает."
+        ],
+        "sv": [
+          "Att frigöra utrymme är säkrare: Pixora tar bara bort foton från telefonen efter att molnet har bekräftat säkerhetskopian",
+          "och Rensning frågar innan molnfoton raderas permanent och visar hur mycket utrymme du får tillbaka.",
+          "Inställningar visar knappen Försök igen om de inte kan läsas in, och cachen för miniatyrer håller sig under 100 MB.",
+          "Också nytt: en kort, valfri fråga där du kan berätta vad som inte fungerar."
+        ],
+        "th": [
+          "การเพิ่มพื้นที่ว่างปลอดภัยยิ่งขึ้น: Pixora จะลบรูปภาพออกจากโทรศัพท์ของคุณหลังจากที่คลาวด์ยืนยันการสำรองข้อมูลแล้วเท่านั้น",
+          "และการล้างข้อมูลจะถามก่อนลบรูปภาพบนคลาวด์อย่างถาวร พร้อมแสดงพื้นที่ที่คุณจะได้คืน การตั้งค่าจะแสดงปุ่มลองอีกครั้งหากโหลดไม่ได้",
+          "และแคชภาพขนาดย่อจะมีขนาดไม่เกิน 100 MB ใหม่อีกอย่าง: คำถามสั้นๆ ที่ไม่บังคับ เพื่อบอกเราว่าอะไรใช้งานไม่ได้"
+        ],
+        "tr": [
+          "Alan açmak artık daha güvenli: Pixora, fotoğrafları telefonunuzdan ancak bulut yedeklemeyi onayladıktan sonra kaldırır",
+          "Temizleme ise buluttaki fotoğrafları kalıcı olarak silmeden önce size sorar ve ne kadar alan kazanacağınızı gösterir.",
+          "Ayarlar yüklenemezse bir Yeniden Dene düğmesi gösterilir ve küçük resim önbelleği 100 MB'ın altında kalır.",
+          "Ayrıca yeni: neyin çalışmadığını bize iletmeniz için kısa ve isteğe bağlı bir soru."
+        ],
+        "uk": [
+          "Звільняти місце стало безпечніше: Pixora видаляє фото з телефона лише після того, як хмара підтвердить резервне копіювання",
+          "а Очищення запитує дозвіл перед остаточним видаленням фото з хмари й показує, скільки місця ви звільните.",
+          "Якщо Налаштування не завантажуються, з'являється кнопка «Повторити», а кеш мініатюр не перевищує 100 МБ.",
+          "Також нове: коротке необов'язкове запитання, щоб повідомити нам, що не працює."
+        ],
+        "ur": [
+          "جگہ خالی کرنا اب زیادہ محفوظ ہے",
+          "Pixora آپ کے فون سے تصاویر صرف اس وقت ہٹاتا ہے جب کلاؤڈ بیک اپ کی تصدیق کر دے، اور کلین اپ کلاؤڈ کی",
+          "تصاویر کو مستقل طور پر حذف کرنے سے پہلے آپ سے پوچھتا ہے اور دکھاتا ہے کہ آپ کو کتنی جگہ واپس ملے گی۔",
+          "ترتیبات لوڈ نہ ہونے پر \"دوبارہ کوشش کریں\" بٹن دکھاتی ہیں، اور تھمب نیل کیش 100 MB سے کم رہتا ہے۔",
+          "یہ بھی نیا ہے: یہ بتانے کے لیے ایک مختصر، اختیاری سوال کہ کیا کام نہیں کر رہا۔"
+        ],
+        "vi": [
+          "Giải phóng dung lượng an toàn hơn: Pixora chỉ xóa ảnh khỏi điện thoại sau khi đám mây xác nhận đã sao lưu",
+          "và Dọn dẹp sẽ hỏi trước khi xóa vĩnh viễn ảnh trên đám mây, đồng thời cho biết bạn lấy lại được bao nhiêu dung lượng.",
+          "Cài đặt hiển thị nút Thử lại nếu không tải được, và bộ nhớ đệm hình thu nhỏ luôn dưới 100 MB.",
+          "Ngoài ra còn có: một câu hỏi ngắn, không bắt buộc để cho chúng tôi biết điều gì không hoạt động."
+        ],
+        "zh": [
+          "释放空间更安全：Pixora 仅在云端确认备份完成后才会从手机中移除照片；清理功能在永久删除云端照片前会先征求您的确认，并显示可释放的空间。",
+          "设置无法加载时会显示“重试”按钮，缩略图缓存保持在 100 MB 以内。",
+          "另外新增：一个简短的可选问题，方便您告诉我们哪里出了问题。"
+        ]
+      }
+    },
+    {
+      "versionCode": 29,
+      "versionName": "1.21.5",
+      "date": "2026-12-18",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Crash and error reports now reach us, so we can find and fix problems faster."
+        ]
+      }
+    },
+    {
+      "versionCode": 28,
+      "versionName": "1.21.4",
+      "date": "2026-12-16",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Cleanup asks you to confirm before it permanently deletes the photos you selected, and shows about how much space will be freed.",
+          "The thumbnail cache on your phone is now kept within a size limit."
+        ]
+      }
+    }
+  ]
+}

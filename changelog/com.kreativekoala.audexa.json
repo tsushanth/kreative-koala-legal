@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "app": "Audexa",
+  "package": "com.kreativekoala.audexa",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 65,
+      "versionName": "12.16.1",
+      "date": "2026-12-18",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Help us improve Audexa: an anonymous daily check-in and, after a long break, one optional question.",
+          "You can skip it, and a switch in Profile turns it all off."
+        ]
+      }
+    },
+    {
+      "versionCode": 64,
+      "versionName": "12.16.0",
+      "date": "2026-12-16",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Gmail and Google Calendar are back: link them in Profile.",
+          "Your Daily Brief is back: a short morning episode made from your inbox and your day."
+        ]
+      }
+    }
+  ]
+}

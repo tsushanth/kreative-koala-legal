@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "app": "FallGuard",
+  "package": "com.kreativekoala.fallguard",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 1,
+      "versionName": "0.1.0",
+      "date": "2026-12-19",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Set your own emergency contact number.",
+          "Choose how long the cancel countdown lasts: 15, 30 or 60 seconds.",
+          "Pause fall monitoring with a switch on the main screen.",
+          "Simulate Fall is a safe test run that never places a real call."
+        ]
+      }
+    }
+  ]
+}

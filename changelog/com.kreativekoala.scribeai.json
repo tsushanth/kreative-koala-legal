@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "app": "ScribeAI",
+  "package": "com.kreativekoala.scribeai",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 106,
+      "versionName": "58.45",
+      "date": "2026-12-18",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Google sign-in is more reliable.",
+          "Frequent users may see a welcome-back offer to try Pro free for 14 days on the Go Pro screen.",
+          "Small fixes."
+        ]
+      }
+    },
+    {
+      "versionCode": 105,
+      "versionName": "58.44",
+      "date": "2026-12-18",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Recordings stay on your phone until they become notes.",
+          "PDF and Word exports now show every language, emoji and table correctly.",
+          "Notes in other languages are more accurate, and long videos and PDFs are formatted to the end.",
+          "You stay signed in when your connection drops."
+        ]
+      }
+    },
+    {
+      "versionCode": 104,
+      "versionName": "58.43",
+      "date": "2026-12-18",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Subscriptions bought on Google Play are now confirmed with Google and belong to the account that bought them.",
+          "Restore tells you when a subscription belongs to another account.",
+          "The recording screen warns when the microphone gives no sound."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "app": "Lullaby Haven",
+  "package": "com.kreativekoala.lullabyhaven",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 10,
+      "versionName": "1.2.5",
+      "date": "2026-12-16",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Turning a sound on or adjusting its volume no longer makes the app pause or freeze while the sound is being prepared."
+        ],
+        "ar": [
+          "لم يعد تشغيل صوت أو ضبط مستوى الصوت يتسبب في توقف التطبيق أو تجمده أثناء تحضير الصوت."
+        ],
+        "cs": [
+          "Zapnutí zvuku nebo úprava jeho hlasitosti již nezpůsobuje pozastavení nebo zamrznutí aplikace během přípravy zvuku."
+        ],
+        "de": [
+          "Das Einschalten eines Sounds oder das Anpassen seiner Lautstärke führt nicht mehr dazu",
+          "dass die App pausiert oder einfriert, während der Sound vorbereitet wird."
+        ],
+        "el": [
+          "Η ενεργοποίηση ενός ήχου ή η ρύθμιση της έντασής του δεν προκαλεί πλέον παύση ή πάγωμα της εφαρμογής κατά την προετοιμασία του ήχου."
+        ],
+        "es": [
+          "Activar un sonido o ajustar su volumen ya no provoca que la aplicación se pause o se congele mientras el sonido se está preparando."
+        ],
+        "fi": [
+          "Äänen käynnistäminen tai äänenvoimakkuuden säätäminen ei enää aiheuta sovelluksen keskeytymistä tai jumiutumista äänen valmistelun aikana."
+        ],
+        "fil": [
+          "Ang pag-on ng tunog o pag-aayos ng volume nito ay hindi na nagdudulot ng pag-pause o pag-freeze ng app habang inihahanda ang tunog."
+        ],
+        "fr": [
+          "Activer un son ou ajuster son volume ne provoque plus la mise en pause ou le gel de l'application pendant la préparation du son."
+        ],
+        "hi": [
+          "किसी ध्वनि को चालू करने या उसकी वॉल्यूम समायोजित करने से अब ध्वनि तैयार होने के दौरान ऐप रुकती या फ्रीज़ नहीं होती।"
+        ],
+        "hu": [
+          "Egy hang bekapcsolása vagy hangerejének módosítása már nem okozza az alkalmazás megállását vagy lefagyását a hang előkészítése közben."
+        ],
+        "id": [
+          "Mengaktifkan suara atau menyesuaikan volumenya tidak lagi menyebabkan aplikasi berhenti sejenak atau membeku saat suara sedang disiapkan."
+        ],
+        "it": [
+          "Attivare un suono o regolare il suo volume non causa più la pausa o il blocco dell'app durante la preparazione del suono."
+        ],
+        "ja": [
+          "サウンドをオンにしたり音量を調整しても、サウンドの準備中にアプリが一時停止したりフリーズしたりすることはなくなりました。"
+        ],
+        "ko": [
+          "소리를 켜거나 볼륨을 조절해도 소리가 준비되는 동안 앱이 일시 중지되거나 멈추지 않습니다."
+        ],
+        "ms": [
+          "Menghidupkan bunyi atau melaraskan kelantangannya tidak lagi menyebabkan apl berhenti seketika atau membeku semasa bunyi sedang disediakan."
+        ],
+        "nl": [
+          "Een geluid inschakelen of het volume aanpassen zorgt niet meer voor een pauze of vastlopen van de app terwijl het geluid wordt voorbereid."
+        ],
+        "pl": [
+          "Włączenie dźwięku lub zmiana jego głośności nie powoduje już pauzy ani zawieszenia aplikacji podczas przygotowywania dźwięku."
+        ],
+        "pt-BR": [
+          "Ativar um som ou ajustar seu volume não causa mais pausas ou travamentos no aplicativo enquanto o som está sendo preparado."
+        ],
+        "pt": [
+          "Ativar um som ou ajustar o seu volume já não provoca a pausa ou o congelamento da aplicação enquanto o som está a ser preparado."
+        ],
+        "ro": [
+          "Activarea unui sunet sau ajustarea volumului acestuia nu mai cauzează pauza sau înghețarea aplicației în timp ce sunetul este pregătit."
+        ],
+        "ru": [
+          "Включение звука или изменение его громкости больше не приводит к паузе или зависанию приложения во время подготовки звука."
+        ],
+        "sv": [
+          "Att aktivera ett ljud eller justera dess volym gör inte längre att appen pausas eller fryser medan ljudet förbereds."
+        ],
+        "th": [
+          "การเปิดเสียงหรือปรับระดับเสียงไม่ทำให้แอปหยุดชั่วคราวหรือค้างอีกต่อไปขณะที่กำลังเตรียมเสียง"
+        ],
+        "tr": [
+          "Bir sesi açmak veya sesini ayarlamak, ses hazırlanırken artık uygulamanın duraklamasına veya donmasına yol açmıyor."
+        ],
+        "uk": [
+          "Увімкнення звуку або регулювання його гучності більше не призводить до паузи чи зависання застосунку під час підготовки звуку."
+        ],
+        "vi": [
+          "Việc bật âm thanh hoặc điều chỉnh âm lượng không còn khiến ứng dụng bị tạm dừng hoặc đơ trong khi âm thanh đang được chuẩn bị."
+        ],
+        "zh": [
+          "打开声音或调整其音量时，应用不再在声音准备过程中出现暂停或卡顿。"
+        ]
+      }
+    },
+    {
+      "versionCode": 9,
+      "versionName": "1.2.4",
+      "date": "2026-12-16",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "The sleep timer now shows in the sound notification.",
+          "Your last mix comes back when you reopen the app."
+        ]
+      }
+    },
+    {
+      "versionCode": 8,
+      "versionName": "1.2.3",
+      "date": "2026-12-11",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "The app now supports 47 more languages."
+        ]
+      }
+    }
+  ]
+}

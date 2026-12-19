@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "app": "SayIt AI",
+  "package": "com.kreativekoala.sayitai",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 2,
+      "versionName": "1.0",
+      "date": "2026-12-19",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Share a translation, or show it full screen in large text to the person you are talking to.",
+          "Your last language pair is remembered on the Text and Conversation screens.",
+          "When cloud speech fails or you are offline, your phone's own voice reads the translation.",
+          "History search updates as you type, and the copy button in conversation mode works."
+        ]
+      }
+    }
+  ]
+}

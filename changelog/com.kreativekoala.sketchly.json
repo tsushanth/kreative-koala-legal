@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "app": "Sketchly",
+  "package": "com.kreativekoala.sketchly",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 4,
+      "versionName": "1.0",
+      "date": "2026-12-19",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "First release: draw on a practice canvas and get instant feedback on proportions, shading, line weight and composition.",
+          "Drawing, saving and the gallery are free."
+        ]
+      }
+    }
+  ]
+}

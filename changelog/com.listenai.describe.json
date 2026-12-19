@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "app": "ReadAloud Describe",
+  "package": "com.listenai.describe",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 11,
+      "versionName": "0.3.2",
+      "date": "2026-12-18",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Screen readers now read the model choice (Fast or Detailed) with its name and size, instead of \"unlabeled\".",
+          "The gesture and translate buttons now say what they change."
+        ]
+      }
+    }
+  ]
+}

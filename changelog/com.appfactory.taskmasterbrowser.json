@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "app": "TaskMaster",
+  "package": "com.appfactory.taskmasterbrowser",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 19,
+      "versionName": "1.5.4",
+      "date": "2026-12-18",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Speak a task instead of typing.",
+          "Touch the page any time to take over, or use Show me to see each tap.",
+          "Name a site in your own words or language.",
+          "Free tasks are now 15 a day and 100 a month, no key needed.",
+          "The agent always stops for your tap at order and pay buttons, in every language.",
+          "Also new: a short, optional question to tell us what is not working."
+        ],
+        "ar": [
+          "اطلب المهمة بصوتك بدلًا من كتابتها.",
+          "المس الصفحة في أي وقت لتتولى التحكم، أو استخدم «أرني» لرؤية كل نقرة.",
+          "سمِّ الموقع بكلماتك أو بلغتك.",
+          "المهام المجانية الآن 15 يوميًا و100 شهريًا، دون الحاجة إلى مفتاح.",
+          "يتوقف الوكيل دائمًا لتنقر بنفسك على أزرار الطلب والدفع، بكل اللغات.",
+          "جديد أيضًا: سؤال قصير اختياري لتخبرنا بما لا يعمل."
+        ],
+        "cs": [
+          "Úkol můžete místo psaní vyslovit.",
+          "Kdykoli se dotkněte stránky a převezměte řízení, nebo použijte Ukaž mi a uvidíte každé klepnutí.",
+          "Web pojmenujte vlastními slovy nebo ve svém jazyce.",
+          "Bezplatných úkolů je nyní 15 denně a 100 měsíčně, bez klíče.",
+          "Agent se u tlačítek pro objednání a platbu vždy zastaví a čeká na vaše klepnutí, v každém jazyce.",
+          "Nově také: krátká volitelná otázka, kde nám můžete sdělit, co nefunguje."
+        ],
+        "de": [
+          "Sprich eine Aufgabe, statt sie zu tippen.",
+          "Tippe jederzeit auf die Seite, um selbst zu übernehmen, oder nutze „Zeig es mir“, um jeden Tipp zu sehen.",
+          "Nenne eine Website in deinen eigenen Worten oder deiner Sprache.",
+          "Kostenlose Aufgaben: jetzt 15 pro Tag und 100 pro Monat, ohne Schlüssel.",
+          "Bei Bestell- und Bezahlbuttons wartet der Agent immer auf deinen Tipp – in jeder Sprache.",
+          "Ebenfalls neu: eine kurze, optionale Frage, um uns zu sagen, was nicht funktioniert."
+        ],
+        "el": [
+          "Πείτε μια εργασία αντί να την πληκτρολογήσετε.",
+          "Αγγίξτε τη σελίδα οποιαδήποτε στιγμή για να αναλάβετε εσείς ή χρησιμοποιήστε το «Δείξε μου» για να βλέπετε κάθε πάτημα.",
+          "Ονομάστε έναν ιστότοπο με δικά σας λόγια ή στη γλώσσα σας.",
+          "Οι δωρεάν εργασίες είναι πλέον 15 την ημέρα και 100 τον μήνα, χωρίς κλειδί.",
+          "Ο πράκτορας σταματά πάντα για το δικό σας πάτημα στα κουμπιά παραγγελίας και πληρωμής, σε κάθε γλώσσα.",
+          "Επίσης νέο: μια σύντομη, προαιρετική ερώτηση για να μας πείτε τι δεν λειτουργεί."
+        ],
+        "es": [
+          "Di una tarea en lugar de escribirla.",
+          "Toca la página en cualquier momento para tomar el control o usa Muéstrame para ver cada toque.",
+          "Nombra un sitio con tus propias palabras o en tu idioma.",
+          "Las tareas gratuitas ahora son 15 al día y 100 al mes, sin necesidad de clave.",
+          "El agente siempre se detiene para que tú toques los botones de pedir y pagar, en cualquier idioma.",
+          "Además: una pregunta breve y opcional para contarnos qué no funciona."
+        ],
+        "fi": [
+          "Sano tehtävä ääneen kirjoittamisen sijaan.",
+          "Kosketa sivua milloin tahansa ottaaksesi ohjat, tai katso jokainen napautus Näytä minulle -toiminnolla.",
+          "Nimeä sivusto omin sanoin tai omalla kielelläsi.",
+          "Ilmaisia tehtäviä on nyt 15 päivässä ja 100 kuukaudessa, ilman avainta.",
+          "Agentti pysähtyy aina tilaus- ja maksupainikkeiden kohdalla odottamaan napautustasi, kaikilla kielillä.",
+          "Uutta myös: lyhyt, vapaaehtoinen kysymys, jolla voit kertoa, mikä ei toimi."
+        ],
+        "fil": [
+          "Sabihin ang gawain sa halip na i-type ito.",
+          "Pindutin ang page anumang oras para ikaw ang humawak, o gamitin ang Ipakita sa akin para makita ang bawat tap.",
+          "Pangalanan ang site sa sarili mong salita o wika.",
+          "Ang libreng gawain ay 15 na kada araw at 100 kada buwan, walang key na kailangan.",
+          "Laging humihinto ang agent para ikaw ang mag-tap sa mga button ng order at bayad, sa anumang wika.",
+          "Bago rin: isang maikli at opsyonal na tanong para sabihin sa amin kung ano ang hindi gumagana."
+        ],
+        "fr": [
+          "Dictez une tâche au lieu de la taper.",
+          "Touchez la page à tout moment pour reprendre la main, ou utilisez Montre-moi pour voir chaque appui.",
+          "Nommez un site avec vos propres mots ou dans votre langue.",
+          "Les tâches gratuites passent à 15 par jour et 100 par mois, sans clé.",
+          "L'agent s'arrête toujours pour que vous appuyiez vous-même sur les boutons de commande et de paiement, dans toutes les langues.",
+          "Nouveau aussi : une courte question facultative pour nous dire ce qui ne fonctionne pas."
+        ],
+        "hi": [
+          "टाइप करने के बजाय कार्य बोलकर बताएं।",
+          "कभी भी पेज को छूकर नियंत्रण अपने हाथ में लें, या हर टैप देखने के लिए मुझे दिखाएं का इस्तेमाल करें।",
+          "किसी साइट का नाम अपने शब्दों या अपनी भाषा में बताएं।",
+          "मुफ़्त कार्य अब रोज़ 15 और महीने में 100, किसी की (key) की ज़रूरत नहीं।",
+          "ऑर्डर और भुगतान बटनों पर एजेंट हमेशा आपके टैप के लिए रुकता है, हर भाषा में।",
+          "नया भी: क्या काम नहीं कर रहा, यह बताने के लिए एक छोटा, वैकल्पिक सवाल।"
+        ],
+        "hu": [
+          "Gépelés helyett mondja ki a feladatot.",
+          "Bármikor érintse meg az oldalt, hogy átvegye az irányítást, vagy a Mutasd funkcióval nézze meg az összes koppintást.",
+          "Nevezze meg a webhelyet saját szavaival vagy nyelvén.",
+          "Az ingyenes feladatok száma most napi 15 és havi 100, kulcs nélkül.",
+          "A rendelés és fizetés gomboknál az ügynök mindig megáll, és az Ön koppintására vár, minden nyelven.",
+          "Szintén új: egy rövid, opcionális kérdés, amelyben elmondhatja, mi nem működik."
+        ],
+        "id": [
+          "Ucapkan tugas alih-alih mengetiknya.",
+          "Sentuh halaman kapan saja untuk mengambil alih, atau gunakan Tunjukkan untuk melihat setiap ketukan.",
+          "Sebut situs dengan kata-kata atau bahasa Anda sendiri.",
+          "Tugas gratis kini 15 per hari dan 100 per bulan, tanpa perlu kunci.",
+          "Agen selalu berhenti menunggu ketukan Anda di tombol pesan dan bayar, dalam semua bahasa.",
+          "Juga baru: pertanyaan singkat opsional untuk memberi tahu kami apa yang tidak berfungsi."
+        ],
+        "it": [
+          "Detta un'attività invece di digitarla.",
+          "Tocca la pagina in qualsiasi momento per prendere il controllo, oppure usa Mostrami per vedere ogni tocco.",
+          "Indica un sito con parole tue o nella tua lingua.",
+          "Le attività gratuite ora sono 15 al giorno e 100 al mese, senza chiave.",
+          "L'agente si ferma sempre e attende il tuo tocco sui pulsanti di ordine e pagamento, in ogni lingua.",
+          "Novità anche: una breve domanda facoltativa per dirci cosa non funziona."
+        ],
+        "ja": [
+          "タスクは入力せず話して指示できます。",
+          "いつでもページをタッチして操作を引き継げるほか、「見せて」で各タップを確認できます。",
+          "サイト名は自分の言葉や言語で伝えてOK。",
+          "無料タスクは1日15回・月100回に、キーは不要です。",
+          "注文・支払いボタンでは、どの言語でもエージェントが必ず停止してあなたのタップを待ちます。",
+          "さらに、うまくいかない点を伝えられる短い任意の質問を追加しました。"
+        ],
+        "ko": [
+          "작업을 입력하는 대신 말로 하세요.",
+          "언제든 페이지를 터치해 직접 조작하거나, 보여줘를 사용해 모든 탭을 확인할 수 있습니다.",
+          "사이트 이름은 자신의 말이나 언어로 말하세요.",
+          "무료 작업이 이제 하루 15회, 월 100회이며 키가 필요 없습니다.",
+          "에이전트는 모든 언어에서 주문 및 결제 버튼 앞에서 항상 멈추고 사용자의 탭을 기다립니다.",
+          "또한 새로워진 점: 작동하지 않는 부분을 알려줄 수 있는 짧은 선택 질문이 추가되었습니다."
+        ],
+        "ms": [
+          "Sebut tugas dan bukannya menaipnya.",
+          "Sentuh halaman bila-bila masa untuk mengambil alih, atau guna Tunjukkan untuk melihat setiap ketikan.",
+          "Namakan laman dengan perkataan atau bahasa anda sendiri.",
+          "Tugas percuma kini 15 sehari dan 100 sebulan, tanpa kunci.",
+          "Ejen sentiasa berhenti menunggu ketikan anda pada butang pesan dan bayar, dalam semua bahasa.",
+          "Juga baharu: soalan pendek pilihan untuk memberitahu kami apa yang tidak berfungsi."
+        ],
+        "nl": [
+          "Spreek een taak in in plaats van te typen.",
+          "Tik op elk moment op de pagina om het over te nemen, of gebruik Laat zien om elke tik te volgen.",
+          "Noem een site in je eigen woorden of taal.",
+          "Gratis taken: nu 15 per dag en 100 per maand, zonder sleutel.",
+          "Bij bestel- en betaalknoppen wacht de agent altijd op jouw tik, in elke taal.",
+          "Ook nieuw: een korte, optionele vraag om ons te laten weten wat niet werkt."
+        ],
+        "pl": [
+          "Wypowiedz zadanie zamiast je wpisywać.",
+          "Dotknij strony w dowolnej chwili, by przejąć kontrolę, lub użyj Pokaż mi, by zobaczyć każde dotknięcie.",
+          "Nazwij witrynę własnymi słowami lub w swoim języku.",
+          "Darmowe zadania: teraz 15 dziennie i 100 miesięcznie, bez klucza.",
+          "Przy przyciskach zamówienia i płatności agent zawsze czeka na Twoje dotknięcie, w każdym języku.",
+          "Nowość: krótkie, opcjonalne pytanie, w którym powiesz nam, co nie działa."
+        ],
+        "pt-BR": [
+          "Fale uma tarefa em vez de digitar.",
+          "Toque na página a qualquer momento para assumir o controle ou use Mostre-me para ver cada toque.",
+          "Diga o nome de um site com suas palavras ou no seu idioma.",
+          "As tarefas gratuitas agora são 15 por dia e 100 por mês, sem precisar de chave.",
+          "O agente sempre para e espera seu toque nos botões de pedido e pagamento, em qualquer idioma.",
+          "Também é novo: uma pergunta curta e opcional para nos contar o que não está funcionando."
+        ],
+        "pt": [
+          "Diga uma tarefa em vez de a escrever.",
+          "Toque na página a qualquer momento para assumir o controlo ou use Mostrar-me para ver cada toque.",
+          "Indique um site pelas suas palavras ou no seu idioma.",
+          "As tarefas gratuitas passam a ser 15 por dia e 100 por mês, sem necessidade de chave.",
+          "O agente para sempre à espera do seu toque nos botões de encomenda e pagamento, em qualquer idioma.",
+          "Também novo: uma pergunta curta e opcional para nos dizer o que não está a funcionar."
+        ],
+        "ro": [
+          "Rostește o sarcină în loc să o tastezi.",
+          "Atinge pagina oricând pentru a prelua controlul sau folosește Arată-mi pentru a vedea fiecare atingere.",
+          "Numește un site în propriile cuvinte sau în limba ta.",
+          "Sarcinile gratuite sunt acum 15 pe zi și 100 pe lună, fără cheie.",
+          "Agentul se oprește mereu și așteaptă atingerea ta la butoanele de comandă și plată, în orice limbă.",
+          "Tot nou: o întrebare scurtă, opțională, ca să ne spui ce nu funcționează."
+        ],
+        "ru": [
+          "Произнесите задачу вместо ввода текста.",
+          "Коснитесь страницы в любой момент, чтобы взять управление, или используйте «Покажи мне», чтобы видеть каждое нажатие.",
+          "Называйте сайт своими словами или на своём языке.",
+          "Бесплатных задач теперь 15 в день и 100 в месяц, ключ не нужен.",
+          "На кнопках заказа и оплаты агент всегда останавливается и ждёт вашего нажатия — на любом языке.",
+          "Также новое: короткий необязательный вопрос, чтобы сообщить нам, что не работает."
+        ],
+        "sv": [
+          "Säg en uppgift i stället för att skriva den.",
+          "Tryck på sidan när som helst för att ta över, eller använd Visa mig för att se varje tryck.",
+          "Ange en webbplats med egna ord eller på ditt språk.",
+          "Gratis uppgifter är nu 15 per dag och 100 per månad, ingen nyckel behövs.",
+          "Agenten stannar alltid och väntar på ditt tryck vid beställnings- och betalknappar, på alla språk.",
+          "Också nytt: en kort, valfri fråga där du kan berätta vad som inte fungerar."
+        ],
+        "th": [
+          "พูดงานแทนการพิมพ์ แตะหน้าเว็บได้ทุกเมื่อเพื่อควบคุมเอง หรือใช้ แสดงให้ดู เพื่อดูทุกการแตะ ระบุชื่อเว็บไซต์ด้วยคำพูดหรือภาษาของคุณเอง",
+          "งานฟรีตอนนี้ได้ 15 ครั้งต่อวันและ 100 ครั้งต่อเดือน ไม่ต้องใช้คีย์ เอเจนต์จะหยุดรอให้คุณแตะเองที่ปุ่มสั่งซื้อและชำระเงินเสมอ ในทุกภาษา",
+          "ใหม่อีกอย่าง: คำถามสั้นๆ แบบไม่บังคับเพื่อบอกเราว่าอะไรใช้งานไม่ได้"
+        ],
+        "tr": [
+          "Görevi yazmak yerine söyleyin.",
+          "Kontrolü almak için sayfaya istediğiniz zaman dokunun veya her dokunuşu görmek için Bana göster'i kullanın.",
+          "Bir siteyi kendi sözlerinizle ya da kendi dilinizde belirtin.",
+          "Ücretsiz görevler artık günde 15, ayda 100; anahtar gerekmez.",
+          "Aracı, sipariş ve ödeme düğmelerinde her dilde daima durur ve sizin dokunmanızı bekler.",
+          "Ayrıca yeni: neyin çalışmadığını bize bildirmeniz için kısa, isteğe bağlı bir soru."
+        ],
+        "uk": [
+          "Промовте завдання замість того, щоб вводити його.",
+          "Торкніться сторінки будь-коли, щоб узяти керування, або скористайтеся «Покажи мені», щоб бачити кожне натискання.",
+          "Називайте сайт своїми словами чи своєю мовою.",
+          "Безкоштовних завдань тепер 15 на день і 100 на місяць, ключ не потрібен.",
+          "На кнопках замовлення та оплати агент завжди зупиняється й чекає вашого натискання — будь-якою мовою.",
+          "Також нове: коротке необов'язкове запитання, щоб повідомити нам, що не працює."
+        ],
+        "vi": [
+          "Nói nhiệm vụ thay vì gõ.",
+          "Chạm vào trang bất cứ lúc nào để tự điều khiển, hoặc dùng Cho tôi xem để thấy từng lần chạm.",
+          "Gọi tên trang web bằng lời hoặc ngôn ngữ của bạn.",
+          "Nhiệm vụ miễn phí nay là 15 mỗi ngày và 100 mỗi tháng, không cần khóa.",
+          "Trợ lý luôn dừng lại chờ bạn tự chạm vào nút đặt hàng và thanh toán, ở mọi ngôn ngữ.",
+          "Cũng mới: một câu hỏi ngắn, không bắt buộc để cho chúng tôi biết điều gì chưa hoạt động."
+        ],
+        "zh": [
+          "无需打字，直接说出任务。",
+          "随时触摸页面即可接管操作，或使用“演示给我看”查看每一次点按。",
+          "可用你自己的话或语言说出网站名称。",
+          "免费任务现为每天 15 次、每月 100 次，无需密钥。",
+          "在下单和付款按钮处，智能体始终会停下等待你亲自点按，所有语言均如此。",
+          "另外新增：一个简短的可选问题，告诉我们哪里出了问题。"
+        ]
+      }
+    },
+    {
+      "versionCode": 18,
+      "versionName": "1.5.3",
+      "date": "2026-12-18",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Safer checkout in every language: the agent stops and asks for your tap before it presses an order or pay button.",
+          "A web address followed by a comma or full stop in your task now opens the right page."
+        ]
+      }
+    },
+    {
+      "versionCode": 17,
+      "versionName": "1.5.2",
+      "date": "2026-12-17",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Name a site in your own words and language, and the task starts on that site.",
+          "If your own OpenRouter key fails, one tap runs the task with the free tasks instead."
+        ]
+      }
+    }
+  ]
+}

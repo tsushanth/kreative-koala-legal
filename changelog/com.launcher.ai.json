@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "app": "AI Launcher",
+  "package": "com.launcher.ai",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 2,
+      "versionName": "1.0.0",
+      "date": "2026-12-19",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Long-press an app in the drawer to add it to your home screen or open App info.",
+          "Remove works for apps in the dock, and Delete Folder removes the whole folder at once.",
+          "Search in the app drawer finds apps more easily, and Enter opens the top result.",
+          "The dock is no longer empty on first launch, and app icons look sharper."
+        ]
+      }
+    }
+  ]
+}

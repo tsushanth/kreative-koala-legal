@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "app": "VibeBuild",
+  "package": "com.kreativekoala.vibecoder",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 96,
+      "versionName": "2.7.20",
+      "date": "2026-12-19",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Autopilot is free for everyone: 20 credits every month (about 5 ideas you can approve).",
+          "You see the credit cost before anything runs, and failed changes give credits back.",
+          "Pro: 250 credits a month."
+        ],
+        "ar": [
+          "Autopilot مجاني للجميع: 20 رصيدًا كل شهر (نحو 5 أفكار يمكنك الموافقة عليها).",
+          "ترى تكلفة الرصيد قبل تشغيل أي شيء، والتغييرات التي تفشل تُعيد أرصدتها.",
+          "Pro: ‏250 رصيدًا شهريًا."
+        ],
+        "de": [
+          "Autopilot ist für alle kostenlos: 20 Credits jeden Monat (etwa 5 Ideen, die du freigeben kannst).",
+          "Du siehst die Kosten in Credits, bevor etwas startet, und fehlgeschlagene Änderungen geben ihre Credits zurück.",
+          "Pro: 250 Credits im Monat."
+        ],
+        "es-419": [
+          "Autopilot es gratis para todos: 20 créditos cada mes (unas 5 ideas que puedes aprobar).",
+          "Ves el costo en créditos antes de que se ejecute nada, y los cambios que fallan te devuelven los créditos.",
+          "Pro: 250 créditos al mes."
+        ],
+        "es": [
+          "Autopilot es gratis para todos: 20 créditos cada mes (unas 5 ideas que puedes aprobar).",
+          "Ves el coste en créditos antes de que se ejecute nada, y los cambios que fallan te devuelven los créditos.",
+          "Pro: 250 créditos al mes."
+        ],
+        "fr": [
+          "Autopilot est gratuit pour tous : 20 crédits chaque mois (environ 5 idées que vous pouvez valider).",
+          "Vous voyez le coût en crédits avant que quoi que ce soit ne s'exécute, et un changement qui échoue vous rend ses crédits.",
+          "Pro : 250 crédits par mois."
+        ],
+        "hi": [
+          "Autopilot सबके लिए मुफ़्त है: हर महीने 20 क्रेडिट (लगभग 5 आइडिया जिन्हें आप मंज़ूर कर सकते हैं)।",
+          "कुछ भी चलने से पहले आपको क्रेडिट की कीमत दिखती है, और जो बदलाव नहीं हो पाते उनके क्रेडिट वापस मिलते हैं।",
+          "Pro: हर महीने 250 क्रेडिट।"
+        ],
+        "it": [
+          "Autopilot è gratis per tutti: 20 crediti ogni mese (circa 5 idee che puoi approvare).",
+          "Vedi il costo in crediti prima che parta qualsiasi cosa, e una modifica non riuscita ti restituisce i crediti.",
+          "Pro: 250 crediti al mese."
+        ],
+        "ja": [
+          "Autopilot は誰でも無料：毎月 20 クレジット（承認できるアイデア約 5 件分）。",
+          "実行前に必要なクレジットが表示され、失敗した変更のクレジットは戻ります。",
+          "Pro：毎月 250 クレジット。"
+        ],
+        "ko": [
+          "Autopilot은 모두에게 무료입니다: 매달 20 크레딧 (승인할 수 있는 아이디어 약 5개).",
+          "무엇이든 실행되기 전에 크레딧 비용이 표시되며, 실패한 변경은 크레딧을 돌려받습니다.",
+          "Pro: 매달 250 크레딧."
+        ],
+        "pt": [
+          "O Autopilot é grátis para todos: 20 créditos todo mês (cerca de 5 ideias que você pode aprovar).",
+          "Você vê o custo em créditos antes de qualquer coisa rodar, e mudanças que falham devolvem os créditos.",
+          "Pro: 250 créditos por mês."
+        ],
+        "zh": [
+          "Autopilot 人人免费：每月 20 积分（大约 5 个可批准的建议）。",
+          "任何操作运行前都会先显示所需积分，修改失败会退回积分。",
+          "Pro：每月 250 积分。"
+        ]
+      }
+    },
+    {
+      "versionCode": 95,
+      "versionName": "2.7.19",
+      "date": "2026-12-17",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "A clearer publish screen, with an Unlisted label.",
+          "Removed parts you did not use, including the microphone permission."
+        ]
+      }
+    },
+    {
+      "versionCode": 94,
+      "versionName": "2.7.18",
+      "date": "2026-12-17",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Share your app with a link, a QR code, WhatsApp or Telegram.",
+          "The publish screen shows your app's link, who can see it and its security.",
+          "Full-screen preview, real build progress, idea chips in your language, and an Autopilot card."
+        ]
+      }
+    }
+  ]
+}

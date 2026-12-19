@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "app": "SimplyApply",
+  "package": "com.kreativekoala.simplyapply",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 14,
+      "versionName": "4.2.6",
+      "date": "2026-12-18",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Updated for the latest Android requirements, with stability fixes."
+        ]
+      }
+    },
+    {
+      "versionCode": 13,
+      "versionName": "4.2.5",
+      "date": "2026-12-18",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "New: a quick, optional question when you leave or come back after a while, and Send feedback in Settings."
+        ]
+      }
+    },
+    {
+      "versionCode": 12,
+      "versionName": "4.2.4",
+      "date": "2026-12-18",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Crash reports now reach us so we can fix problems faster.",
+          "A thank-you reminder when you reach Interviewing.",
+          "Un-marking a status asks you first."
+        ]
+      }
+    }
+  ]
+}

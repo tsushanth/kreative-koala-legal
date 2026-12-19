@@ -8,10 +8,12 @@ create table if not exists public.app_feedback (
   locale text not null check (char_length(locale) <= 35),
   answer text not null check (answer in ('yes','no')),
   text text check (text is null or char_length(text) <= 2000),
-  ip_hash text check (ip_hash is null or char_length(ip_hash) <= 64)
+  ip_hash text check (ip_hash is null or char_length(ip_hash) <= 64),
+  placement text check (placement is null or placement ~ '^[a-z0-9_]{1,40}$')  -- applied 2026-12-19 as migration "app_feedback_placement"
 );
 comment on table public.app_feedback is 'In-app "Enjoying <App>?" answers, written by the kreativekoala.llc Worker (/api/feedback) with the service key. ip_hash is a salted HMAC of the caller IP; the raw IP is never stored.';
 create index if not exists app_feedback_package_created_idx on public.app_feedback (package, created_at desc);
 create index if not exists app_feedback_created_idx on public.app_feedback (created_at);  -- daily cap count; applied 2026-12-19 as migration "app_feedback_created_idx"
 alter table public.app_feedback enable row level security;  -- no policies: only the service key can read or write
 revoke all on public.app_feedback from anon, authenticated;
+comment on column public.app_feedback.placement is 'Where in the app the question was shown (e.g. after_export). Null = sent by an app version without placement; unknown = the app sent an invalid value.';

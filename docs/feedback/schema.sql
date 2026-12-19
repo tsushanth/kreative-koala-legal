@@ -12,5 +12,6 @@ create table if not exists public.app_feedback (
 );
 comment on table public.app_feedback is 'In-app "Enjoying <App>?" answers, written by the kreativekoala.llc Worker (/api/feedback) with the service key. ip_hash is a salted HMAC of the caller IP; the raw IP is never stored.';
 create index if not exists app_feedback_package_created_idx on public.app_feedback (package, created_at desc);
+create index if not exists app_feedback_created_idx on public.app_feedback (created_at);  -- daily cap count; applied 2026-12-19 as migration "app_feedback_created_idx"
 alter table public.app_feedback enable row level security;  -- no policies: only the service key can read or write
 revoke all on public.app_feedback from anon, authenticated;

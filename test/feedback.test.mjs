@@ -1,17 +1,27 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { handleFeedback, validate, cleanText, packageAllowed, hashIp, _resetMemoryLimit, MAX_TEXT_CHARS } from '../src/feedback.mjs';
+import { handleFeedback, validate, cleanText, packageAllowed, hashIp, _resetMemoryLimit, MAX_TEXT_CHARS, DAILY_CAP, utcDayStart } from '../src/feedback.mjs';
 import worker from '../worker.js';
 
 const URL_ = 'https://kreativekoala.llc/api/feedback';
 const good = { package: 'com.kreativekoala.riddleverse', versionName: '201.3', versionCode: 2013, locale: 'en-US', answer: 'no', text: 'More levels' };
 const ENV = { SUPABASE_URL: 'https://example.supabase.co/', SUPABASE_SERVICE_KEY: 'svc', FEEDBACK_IP_SALT: 'salt' };
 
-function fakeFetch(status = 201) {
+// Fake Supabase: HEAD count requests answer with Content-Range */todayCount (recorded in f.counts); inserts go to f.calls.
+function fakeFetch(status = 201, { todayCount = 0, countStatus = 200 } = {}) {
   const calls = [];
-  const f = async (url, init) => { calls.push({ url, init, body: JSON.parse(init.body) }); return new Response(null, { status }); };
+  const counts = [];
+  const f = async (url, init) => {
+    if (init.method === 'HEAD') {
+      counts.push({ url, init });
+      return new Response(null, { status: countStatus === 200 ? (status >= 400 ? status : 200) : countStatus, headers: { 'Content-Range': `*/${todayCount}` } });
+    }
+    calls.push({ url, init, body: JSON.parse(init.body) });
+    return new Response(null, { status });
+  };
   f.calls = calls;
+  f.counts = counts;
   return f;
 }
 const post = (body, { ip = '203.0.113.7', ctype = 'application/json' } = {}) => new Request(URL_, {
@@ -112,4 +122,31 @@ test('oversized body 413; storage failure 503; missing config 503', async () => 
   assert.equal((await handleFeedback(post({ ...good, text: 'x'.repeat(20000) }), ENV, { fetchImpl: fakeFetch() })).status, 413);
   assert.equal((await handleFeedback(post(good, { ip: '192.0.2.50' }), ENV, { fetchImpl: fakeFetch(500) })).status, 503);
   assert.equal((await handleFeedback(post(good, { ip: '192.0.2.51' }), { SUPABASE_URL: 'x' }, { fetchImpl: fakeFetch() })).status, 503);
+});
+
+test('daily cap: at DAILY_CAP rows today the answer is 429 and nothing is stored; below it, stored', async () => {
+  const now = Date.parse('2026-12-19T15:30:00Z');
+  const full = fakeFetch(201, { todayCount: DAILY_CAP });
+  const res = await handleFeedback(post(good, { ip: '192.0.2.70' }), ENV, { fetchImpl: full, nowMs: () => now });
+  assert.equal(res.status, 429);
+  assert.equal(res.headers.get('retry-after'), String(8.5 * 3600));
+  assert.equal(full.calls.length, 0);
+  assert.equal(full.counts.length, 1);
+  assert.equal(full.counts[0].url, 'https://example.supabase.co/rest/v1/app_feedback?select=id&created_at=gte.2026-12-19T00%3A00%3A00Z');
+  assert.equal(full.counts[0].init.headers.Prefer, 'count=exact');
+  assert.equal(full.counts[0].init.headers.apikey, 'svc');
+
+  const almost = fakeFetch(201, { todayCount: DAILY_CAP - 1 });
+  assert.equal((await handleFeedback(post(good, { ip: '192.0.2.71' }), ENV, { fetchImpl: almost, nowMs: () => now })).status, 204);
+  assert.equal(almost.calls.length, 1);
+});
+
+test('daily cap: a failed count does not block the insert (fail open); bad input never queries the count', async () => {
+  const f = fakeFetch(201, { todayCount: DAILY_CAP, countStatus: 500 });
+  assert.equal((await handleFeedback(post(good, { ip: '192.0.2.72' }), ENV, { fetchImpl: f })).status, 204);
+  assert.equal(f.calls.length, 1);
+  const g = fakeFetch(201, { todayCount: DAILY_CAP });
+  assert.equal((await handleFeedback(post({ ...good, answer: 'maybe' }, { ip: '192.0.2.73' }), ENV, { fetchImpl: g })).status, 400);
+  assert.equal(g.counts.length, 0);
+  assert.equal(utcDayStart(Date.parse('2026-12-31T23:59:59Z')), '2026-12-31T00:00:00Z');
 });

@@ -4,12 +4,17 @@
 //   POST application/json {"package": str, "versionName": str, "versionCode": int, "locale": str,
 //                          "answer": "yes"|"no", "text": str|null}
 //
-// Answers: 204 stored | 400 bad input | 405 wrong method | 413 too large | 429 rate limited | 503 storage failed.
+// Answers: 204 stored | 400 bad input | 405 wrong method | 413 too large | 429 rate limited or daily cap reached |
+// 503 storage failed.
 // Apps fire and forget, so the status codes are for us (tests, monitoring), not for them. No CORS: apps aren't browsers.
 //
 // Stored: one row in public.app_feedback (Supabase, outreach / SummaryAI project, the same one /unsubscribe writes to)
 // via env.SUPABASE_URL + env.SUPABASE_SERVICE_KEY. The caller's IP is never stored: ip_hash is
 // HMAC-SHA256(FEEDBACK_IP_SALT, ip), cut to 32 hex chars, and is also the rate-limit key (about 10 a minute).
+// Overall daily cap: at most DAILY_CAP rows per UTC day in total (all apps, all callers), like /v1/ext-ping's
+// MAX_ROWS_PER_DAY, so a flood from many addresses cannot fill the table. Before each insert the Worker asks Supabase
+// for today's row count (HEAD + Prefer: count=exact, index app_feedback_created_idx); at or over the cap the answer is
+// 429 and nothing is stored. Soft cap: concurrent posts can overshoot by a few. If the count fails, the insert is tried.
 // Unknown extra fields are ignored so a newer library cannot lose answers; the six contract fields are validated.
 // Reading: scripts/feedback.mjs, or the Supabase table editor. Docs: docs/feedback/README.md.
 
@@ -17,6 +22,10 @@ export const MAX_BODY_BYTES = 16 * 1024;
 export const MAX_TEXT_CHARS = 2000;
 export const RATE_LIMIT_PER_MIN = 10;
 export const TABLE = 'app_feedback';
+export const DAILY_CAP = 5000;
+
+/** Start of the UTC day containing nowMs, as an ISO timestamp (YYYY-MM-DDT00:00:00Z). */
+export const utcDayStart = (nowMs) => `${new Date(nowMs).toISOString().slice(0, 10)}T00:00:00Z`;
 
 // Package allowlist: exact ids and prefixes. Every changelog/*.json package must match (test/feedback.test.mjs).
 export const PACKAGE_PREFIXES = ['com.kreativekoala.', 'com.listenai', 'com.appfactory.', 'ai.simplyappl'];
@@ -93,6 +102,21 @@ async function readJson(request) {
   }
 }
 
+/** Rows created at or after sinceIso, from PostgREST's Content-Range header (star, slash, total); null when the count is unavailable. */
+export async function countSince(base, auth, sinceIso, fetchImpl) {
+  try {
+    const res = await fetchImpl(`${base}?select=id&created_at=gte.${encodeURIComponent(sinceIso)}`, {
+      method: 'HEAD',
+      headers: { ...auth, Prefer: 'count=exact' },
+    });
+    if (!res.ok) return null;
+    const m = /\/(\d+)$/.exec(res.headers.get('content-range') || '');
+    return m ? Number(m[1]) : null;
+  } catch {
+    return null;
+  }
+}
+
 /**
  * The route. env: SUPABASE_URL, SUPABASE_SERVICE_KEY, FEEDBACK_IP_SALT (secrets), FEEDBACK_RL (optional rate limiter).
  */
@@ -120,15 +144,18 @@ export async function handleFeedback(request, env, { fetchImpl = fetch, nowMs = 
   const row = validate(body);
   if (!row) return reply(400);
 
+  const base = `${String(env.SUPABASE_URL).replace(/\/+$/, '')}/rest/v1/${TABLE}`;
+  const auth = { apikey: env.SUPABASE_SERVICE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_KEY}` };
+  const today = await countSince(base, auth, utcDayStart(nowMs()), fetchImpl);
+  if (today !== null && today >= DAILY_CAP) {
+    console.error('feedback: daily cap reached');
+    return reply(429, { 'Retry-After': String(Math.ceil((Date.parse(utcDayStart(nowMs())) + 86_400_000 - nowMs()) / 1000)) });
+  }
+
   try {
-    const res = await fetchImpl(`${String(env.SUPABASE_URL).replace(/\/+$/, '')}/rest/v1/${TABLE}`, {
+    const res = await fetchImpl(base, {
       method: 'POST',
-      headers: {
-        apikey: env.SUPABASE_SERVICE_KEY,
-        Authorization: `Bearer ${env.SUPABASE_SERVICE_KEY}`,
-        'Content-Type': 'application/json',
-        Prefer: 'return=minimal',
-      },
+      headers: { ...auth, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
       body: JSON.stringify({ ...row, ip_hash: ipHash }),
     });
     if (!res.ok) {

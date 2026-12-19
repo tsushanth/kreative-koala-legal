@@ -1,7 +1,9 @@
 #!/usr/bin/env node
-// Read the in-app "Enjoying <App>?" answers stored by /api/feedback (src/feedback.mjs) in public.app_feedback.
+// Read the in-app "Enjoying <App>?" answers and the Chrome extension uninstall answers (/uninstalled page) stored by
+// /api/feedback (src/feedback.mjs) in public.app_feedback.
 //
-//   node scripts/feedback.mjs                       last 7 days: yes/no counts per app and placement, and the "No" texts
+//   node scripts/feedback.mjs                       last 7 days: yes/no/uninstall counts per app and placement, uninstall
+//                                                   reasons per app, and the texts
 //   node scripts/feedback.mjs --days 30             a longer window
 //   node scripts/feedback.mjs --package com.listenai  one app (exact id)
 //   node scripts/feedback.mjs --placement after_export  one placement (exact; "none" = rows sent without one)
@@ -12,6 +14,7 @@
 // entry ~/outreach-sends uses) or the OUTREACH_SUPABASE_KEY environment variable. It is never printed.
 // The table can also be read in the Supabase dashboard: project mlofjzlmncgnhxbiuemf > Table Editor > app_feedback.
 import { execFileSync } from 'node:child_process';
+import { EXTENSION_IDS, REASONS } from '../src/feedback.mjs';
 
 const SUPABASE_URL = process.env.OUTREACH_SUPABASE_URL || 'https://mlofjzlmncgnhxbiuemf.supabase.co';
 
@@ -46,7 +49,7 @@ async function main() {
   const k = key();
   const since = new Date(Date.now() - opt.days * 86400_000).toISOString();
   const q = new URLSearchParams({
-    select: 'created_at,package,placement,version_name,version_code,locale,answer,text,ip_hash',
+    select: 'created_at,package,placement,version_name,version_code,locale,answer,text,ip_hash,reasons',
     created_at: `gte.${since}`,
     order: 'created_at.desc',
     limit: '5000',
@@ -61,27 +64,38 @@ async function main() {
   const filters = [opt.pkg, opt.placement && `placement ${opt.placement}`].filter(Boolean);
   console.log(`app_feedback, last ${opt.days} day(s)${filters.length ? `, ${filters.join(', ')}` : ''}: ${rows.length} answer(s)\n`);
   const place = (r) => r.placement ?? '(none)';
-  const pct = (s) => `${Math.round((100 * s.yes) / (s.yes + s.no))}% yes`;
+  const pct = (s) => (s.yes + s.no ? `  (${Math.round((100 * s.yes) / (s.yes + s.no))}% yes)` : '');
+  const counts = (c) => [c.yes || c.no ? `yes ${c.yes}  no ${c.no}` : '', c.uninstall ? `uninstall ${c.uninstall}` : ''].filter(Boolean).join('  ');
+  const blank = () => ({ yes: 0, no: 0, uninstall: 0 });
   const byPkg = new Map();
   for (const r of rows) {
-    const s = byPkg.get(r.package) || { yes: 0, no: 0, rows: [], byPlace: new Map() };
-    s[r.answer]++;
+    const s = byPkg.get(r.package) || { ...blank(), rows: [], byPlace: new Map(), reasons: new Map() };
+    s[r.answer] = (s[r.answer] || 0) + 1;
     s.rows.push(r);
-    const p = s.byPlace.get(place(r)) || { yes: 0, no: 0 };
-    p[r.answer]++;
+    const p = s.byPlace.get(place(r)) || blank();
+    p[r.answer] = (p[r.answer] || 0) + 1;
     s.byPlace.set(place(r), p);
+    for (const why of r.reasons || []) s.reasons.set(why, (s.reasons.get(why) || 0) + 1);
     byPkg.set(r.package, s);
   }
+  const total = (c) => c.yes + c.no + c.uninstall;
+  const label = (pkg) => (EXTENSION_IDS.has(pkg) ? `${EXTENSION_IDS.get(pkg)} (${pkg})` : pkg);
   for (const [pkg, s] of [...byPkg].sort((a, b) => b[1].rows.length - a[1].rows.length)) {
-    console.log(`${pkg}  yes ${s.yes}  no ${s.no}  (${pct(s)})`);
-    for (const [p, c] of [...s.byPlace].sort((a, b) => b[1].yes + b[1].no - (a[1].yes + a[1].no))) {
-      console.log(`    ${p.padEnd(24)} yes ${c.yes}  no ${c.no}  (${pct(c)})`);
+    console.log(`${label(pkg)}  ${counts(s)}${pct(s)}`);
+    for (const [p, c] of [...s.byPlace].sort((a, b) => total(b[1]) - total(a[1]))) {
+      console.log(`    ${p.padEnd(24)} ${counts(c)}${pct(c)}`);
+    }
+    if (s.uninstall) {
+      const none = s.rows.filter((r) => r.answer === 'uninstall' && !(r.reasons || []).length).length;
+      const parts = REASONS.filter((why) => s.reasons.has(why)).map((why) => `${why} ${s.reasons.get(why)}`);
+      console.log(`    uninstall reasons: ${parts.length ? parts.join(', ') : '-'}${none ? `  (no reason ticked: ${none})` : ''}`);
     }
     for (const r of s.rows) {
       if (!opt.all && !r.text) continue;
       const when = r.created_at.slice(0, 16).replace('T', ' ');
       const text = r.text ? ` "${r.text.replace(/\n/g, ' / ')}"` : '';
-      console.log(`  ${when}Z  ${r.answer.padEnd(3)}  [${place(r)}]  ${r.version_name} (${r.version_code})  ${r.locale}  ip#${r.ip_hash?.slice(0, 6) ?? '-'}${text}`);
+      const why = r.reasons?.length ? `  {${r.reasons.join(',')}}` : '';
+      console.log(`  ${when}Z  ${r.answer.padEnd(9)}  [${place(r)}]  ${r.version_name} (${r.version_code})  ${r.locale}  ip#${r.ip_hash?.slice(0, 6) ?? '-'}${why}${text}`);
     }
   }
 }

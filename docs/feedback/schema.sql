@@ -6,10 +6,11 @@ create table if not exists public.app_feedback (
   version_name text not null check (char_length(version_name) <= 64),
   version_code integer not null check (version_code >= 0),
   locale text not null check (char_length(locale) <= 35),
-  answer text not null check (answer in ('yes','no')),
+  answer text not null check (answer in ('yes','no','uninstall')),  -- 'uninstall' added 2026-12-19, migration "app_feedback_reasons"
   text text check (text is null or char_length(text) <= 2000),
   ip_hash text check (ip_hash is null or char_length(ip_hash) <= 64),
-  placement text check (placement is null or placement ~ '^[a-z0-9_]{1,40}$')  -- applied 2026-12-19 as migration "app_feedback_placement"
+  placement text check (placement is null or placement ~ '^[a-z0-9_]{1,40}$'),  -- applied 2026-12-19 as migration "app_feedback_placement"
+  reasons text[] check (reasons is null or (cardinality(reasons) between 1 and 6 and reasons <@ array['didnt_work_on_site','too_slow','missing_feature','found_better','privacy_concern','only_needed_once']::text[]))  -- applied 2026-12-19 as migration "app_feedback_reasons"
 );
 comment on table public.app_feedback is 'In-app "Enjoying <App>?" answers, written by the kreativekoala.llc Worker (/api/feedback) with the service key. ip_hash is a salted HMAC of the caller IP; the raw IP is never stored.';
 create index if not exists app_feedback_package_created_idx on public.app_feedback (package, created_at desc);
@@ -17,3 +18,4 @@ create index if not exists app_feedback_created_idx on public.app_feedback (crea
 alter table public.app_feedback enable row level security;  -- no policies: only the service key can read or write
 revoke all on public.app_feedback from anon, authenticated;
 comment on column public.app_feedback.placement is 'Where in the app the question was shown (e.g. after_export). Null = sent by an app version without placement; unknown = the app sent an invalid value.';
+comment on column public.app_feedback.reasons is 'Uninstall page (/uninstalled) reason ids, fixed list in src/feedback.mjs REASONS. Null when none were ticked or for in-app card answers.';

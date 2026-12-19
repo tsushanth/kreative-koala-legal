@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "app": "ClearVoice",
+  "package": "com.kreativekoala.echonote",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 62,
+      "versionName": "1.15.13",
+      "date": "2026-12-16",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Settings now show in your language.",
+          "Option chips wrap instead of being cut off on Settings and Record.",
+          "Default Format options are labelled M4A and M4A 320k.",
+          "Playback stops at the start when it ends instead of looping.",
+          "The skip icon matches the 15 second skip."
+        ]
+      }
+    },
+    {
+      "versionCode": 60,
+      "versionName": "1.15.11",
+      "date": "2026-12-11",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Playback speed and the skip-silence choice are remembered between sessions.",
+          "Long recordings open faster, and the waveform of stereo recordings is shown correctly.",
+          "The app is available in 25 more languages."
+        ]
+      }
+    }
+  ]
+}

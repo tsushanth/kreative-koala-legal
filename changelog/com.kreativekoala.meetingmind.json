@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "app": "Meeting Mind",
+  "package": "com.kreativekoala.meetingmind",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 85,
+      "versionName": "1.7.32",
+      "date": "2026-12-18",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "When you run out of free meeting-bot time, some regular users can now try the bot plan free for 14 days.",
+          "Small fixes."
+        ]
+      }
+    },
+    {
+      "versionCode": 84,
+      "versionName": "1.7.31",
+      "date": "2026-12-18",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "New: Send feedback in Settings, and a short, optional question when you leave or come back after a while."
+        ]
+      }
+    },
+    {
+      "versionCode": 83,
+      "versionName": "1.7.30",
+      "date": "2026-12-18",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Reliability improvements and small fixes."
+        ]
+      }
+    }
+  ]
+}

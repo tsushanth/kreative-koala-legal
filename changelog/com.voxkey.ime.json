@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "app": "VoxKey",
+  "package": "com.voxkey.ime",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 34,
+      "versionName": "0.9.6",
+      "date": "2026-12-18",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "The VoxKey bubble now works in more apps, including Gmail's compose screen, so you can dictate and use Dictate an email there.",
+          "VoxKey is now set up as an accessibility tool for people who find typing hard or painful."
+        ],
+        "ar": [
+          "تعمل فقاعة VoxKey الآن في تطبيقات أكثر، منها شاشة إنشاء رسالة في Gmail (إلى،",
+          "والموضوع، ونص الرسالة)، لتتمكن من الإملاء واستخدام \"إملاء رسالة بريد إلكتروني\" هناك.",
+          "أصبح VoxKey الآن أداة إمكانية وصول لمن يجدون الكتابة صعبة أو مؤلمة."
+        ],
+        "cs": [
+          "Bublina VoxKey teď funguje ve více aplikacích, včetně psaní e-mailu v Gmailu (Komu",
+          "Předmět i samotná zpráva), takže tam můžete diktovat a používat Nadiktovat e-mail.",
+          "VoxKey je nyní nastaven jako nástroj přístupnosti pro lidi, kterým psaní dělá potíže nebo bolí."
+        ],
+        "de": [
+          "Die VoxKey-Blase funktioniert jetzt in mehr Apps, auch im Gmail-Verfassen-Fenster (An, Betreff und Nachricht).",
+          "So kannst du dort diktieren und „E-Mail diktieren“ nutzen.",
+          "VoxKey ist jetzt als Bedienungshilfe für Menschen eingerichtet, denen Tippen schwerfällt oder Schmerzen bereitet."
+        ],
+        "el": [
+          "Η φούσκα του VoxKey λειτουργεί πλέον σε περισσότερες εφαρμογές, όπως η οθόνη σύνταξης του Gmail (Προς",
+          "Θέμα και μήνυμα), ώστε να υπαγορεύετε και να χρησιμοποιείτε την Υπαγόρευση email εκεί.",
+          "Το VoxKey είναι πλέον εργαλείο προσβασιμότητας για όσους βρίσκουν την πληκτρολόγηση δύσκολη ή επώδυνη."
+        ],
+        "es": [
+          "La burbuja de VoxKey ahora funciona en más apps, incluida la pantalla de redacción de Gmail (Para",
+          "Asunto y el mensaje), para que puedas dictar y usar Dictar un correo allí.",
+          "VoxKey ahora es una herramienta de accesibilidad para quienes encuentran difícil o doloroso escribir."
+        ],
+        "fi": [
+          "VoxKey-kupla toimii nyt useammissa sovelluksissa, myös Gmailin viestin kirjoitusnäkymässä (Vastaanottaja",
+          "Aihe ja viesti), joten voit sanella ja käyttää Sanele sähköposti -toimintoa siellä.",
+          "VoxKey on nyt saavutettavuustyökalu niille, joille kirjoittaminen on vaikeaa tai kivuliasta."
+        ],
+        "fil": [
+          "Gumagana na ngayon ang VoxKey bubble sa mas maraming app, kasama ang compose screen ng Gmail (To",
+          "Subject at ang mensahe), kaya puwede kang mag-dikta at gumamit ng Mag-diktasyon ng email doon.",
+          "Naka-set up na ngayon ang VoxKey bilang accessibility tool para sa mga nahihirapan o nasasaktan sa pag-type."
+        ],
+        "fr": [
+          "La bulle VoxKey fonctionne désormais dans plus d'applis, dont l'écran de rédaction de Gmail (À",
+          "Objet et le message) : vous pouvez y dicter et utiliser Dicter un e-mail.",
+          "VoxKey est désormais un outil d'accessibilité pour les personnes qui trouvent la saisie difficile ou douloureuse."
+        ],
+        "hi": [
+          "VoxKey बबल अब और ऐप्स में काम करता है, जिनमें Gmail की कंपोज़ स्क्रीन (To",
+          "Subject और संदेश) भी है, ताकि आप वहाँ बोलकर लिख सकें और ईमेल डिक्टेट करें का इस्तेमाल कर सकें।",
+          "VoxKey अब उन लोगों के लिए एक सुलभता टूल है जिन्हें टाइप करना कठिन या दर्दभरा लगता है।"
+        ],
+        "hu": [
+          "A VoxKey-buborék most már több alkalmazásban működik, például a Gmail levélíró képernyőjén is (Címzett",
+          "Tárgy és az üzenet), így ott is diktálhatsz és használhatod az E-mail diktálása funkciót.",
+          "A VoxKey mostantól akadálymentesítési eszköz azoknak, akiknek a gépelés nehéz vagy fájdalmas."
+        ],
+        "id": [
+          "Gelembung VoxKey kini berfungsi di lebih banyak aplikasi, termasuk layar tulis Gmail (Kepada",
+          "Subjek, dan isi pesan), jadi Anda bisa mendikte dan memakai Dikte email di sana.",
+          "VoxKey kini menjadi alat aksesibilitas bagi orang yang merasa mengetik sulit atau menyakitkan."
+        ],
+        "it": [
+          "La bolla di VoxKey ora funziona in più app, inclusa la schermata di scrittura di Gmail (A",
+          "Oggetto e messaggio), così puoi dettare e usare Detta un'e-mail anche lì.",
+          "VoxKey è ora uno strumento di accessibilità per chi trova la digitazione difficile o dolorosa."
+        ],
+        "ja": [
+          "VoxKey のバブルが Gmail の作成画面（宛先、件名、本文）など、より多くのアプリで使えるようになりました。",
+          "そこで音声入力や「メールを音声入力」を使えます。",
+          "VoxKey は、文字入力が難しい・つらい方のためのユーザー補助ツールになりました。"
+        ],
+        "ko": [
+          "이제 VoxKey 버블이 Gmail 작성 화면(받는사람, 제목, 본문) 등 더 많은 앱에서 작동하므로 그곳에서 받아쓰기와 이메일 받아쓰기를 사용할 수 있습니다.",
+          "VoxKey는 이제 타이핑이 어렵거나 고통스러운 분들을 위한 접근성 도구입니다."
+        ],
+        "ms": [
+          "Gelembung VoxKey kini berfungsi dalam lebih banyak apl, termasuk skrin karang Gmail (Kepada",
+          "Subjek dan mesej), jadi anda boleh mendikte dan menggunakan Dikte e-mel di sana.",
+          "VoxKey kini alat kebolehcapaian untuk mereka yang mendapati menaip sukar atau menyakitkan."
+        ],
+        "nl": [
+          "De VoxKey-bubbel werkt nu in meer apps, waaronder het opstelscherm van Gmail (Aan",
+          "Onderwerp en het bericht), zodat je daar kunt dicteren en Een e-mail dicteren kunt gebruiken.",
+          "VoxKey is nu een toegankelijkheidstool voor mensen voor wie typen moeilijk of pijnlijk is."
+        ],
+        "pl": [
+          "Dymek VoxKey działa teraz w większej liczbie aplikacji, w tym na ekranie tworzenia wiadomości w Gmailu (Do",
+          "Temat i treść), więc możesz tam dyktować i używać funkcji Podyktuj e-mail.",
+          "VoxKey jest teraz narzędziem ułatwień dostępu dla osób, którym pisanie sprawia trudność lub ból."
+        ],
+        "pt-BR": [
+          "A bolha do VoxKey agora funciona em mais apps, incluindo a tela de escrever do Gmail (Para, Assunto e a mensagem), para você ditar e usar Ditar um e-mail ali.",
+          "O VoxKey agora é uma ferramenta de acessibilidade para quem acha difícil ou doloroso digitar."
+        ],
+        "pt": [
+          "A bolha do VoxKey funciona agora em mais apps, incluindo o ecrã de escrita do Gmail (Para, Assunto e a mensagem), para poder ditar e usar Ditar um e-mail aí.",
+          "O VoxKey é agora uma ferramenta de acessibilidade para quem acha difícil ou doloroso escrever."
+        ],
+        "ro": [
+          "Bula VoxKey funcționează acum în mai multe aplicații, inclusiv în ecranul de scriere din Gmail (Către",
+          "Subiect și mesajul), ca să poți dicta și folosi Dictează un e-mail acolo.",
+          "VoxKey este acum un instrument de accesibilitate pentru cei cărora tastarea le este grea sau dureroasă."
+        ],
+        "ru": [
+          "Пузырёк VoxKey теперь работает в большем числе приложений, в том числе в окне создания письма Gmail (Кому",
+          "Тема и текст), так что там можно диктовать и пользоваться функцией «Продиктовать письмо».",
+          "VoxKey теперь — инструмент специальных возможностей для тех, кому печатать трудно или больно."
+        ],
+        "sv": [
+          "VoxKey-bubblan fungerar nu i fler appar, bland annat i Gmails skrivvy (Till, Ämne och meddelandet), så att du kan diktera och använda Diktera ett mejl där.",
+          "VoxKey är nu ett tillgänglighetsverktyg för personer som tycker att det är svårt eller smärtsamt att skriva."
+        ],
+        "th": [
+          "บับเบิล VoxKey ใช้งานได้ในแอปมากขึ้นแล้ว",
+          "รวมถึงหน้าเขียนอีเมลของ Gmail (ถึง หัวเรื่อง และเนื้อความ) คุณจึงพูดแทนการพิมพ์และใช้ \"บอกเสียงอีเมล\" ที่นั่นได้",
+          "ตอนนี้ VoxKey เป็นเครื่องมือการช่วยเหลือพิเศษสำหรับผู้ที่พิมพ์ได้ลำบากหรือรู้สึกเจ็บเมื่อพิมพ์"
+        ],
+        "tr": [
+          "VoxKey baloncuğu artık Gmail'in e-posta yazma ekranı (Alıcı, Konu ve ileti) dahil daha fazla uygulamada çalışıyor",
+          "orada dikte edebilir ve E-posta dikte et özelliğini kullanabilirsiniz.",
+          "VoxKey artık yazmayı zor ya da acı verici bulanlar için bir erişilebilirlik aracı."
+        ],
+        "uk": [
+          "Бульбашка VoxKey тепер працює в більшій кількості застосунків, зокрема у вікні створення листа Gmail (Кому",
+          "Тема й текст), тож там можна диктувати й користуватися функцією «Продиктувати лист».",
+          "VoxKey тепер — інструмент спеціальних можливостей для тих, кому друкувати важко або боляче."
+        ],
+        "vi": [
+          "Bong bóng VoxKey giờ hoạt động trong nhiều ứng dụng hơn, kể cả màn hình soạn thư của Gmail (Đến",
+          "Tiêu đề và nội dung), để bạn đọc chính tả và dùng Đọc chính tả email ở đó.",
+          "VoxKey giờ là công cụ hỗ trợ tiếp cận cho người thấy việc gõ phím khó khăn hoặc đau."
+        ],
+        "zh": [
+          "VoxKey 气泡现在可在更多应用中使用，包括 Gmail 的写邮件界面（收件人、主题和正文），你可以在那里语音输入并使用“听写邮件”。",
+          "VoxKey 现在是一款无障碍工具，适合觉得打字困难或疼痛的人。"
+        ]
+      }
+    },
+    {
+      "versionCode": 33,
+      "versionName": "0.9.5",
+      "date": "2026-12-18",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Dictate an email and Speak and translate now use VoxKey Cloud when you have it on.",
+          "Dictation in a language with no offline speech pack keeps listening after a pause until you finish.",
+          "Emails, replies and summaries written on VoxKey Cloud stay in the language you spoke.",
+          "After the 10 welcome minutes, you get 5 free VoxKey Cloud minutes every day."
+        ]
+      }
+    },
+    {
+      "versionCode": 31,
+      "versionName": "0.9.4",
+      "date": "2026-12-16",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "The Add button for a dictionary word or snippet stays off until the required fields are filled in.",
+          "Dictation cleanup is faster with a large dictionary.",
+          "TalkBack announces which writing style and language is selected, and names what each delete button removes."
+        ]
+      }
+    },
+    {
+      "versionCode": 30,
+      "versionName": "0.9.3",
+      "date": "2026-12-16",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Undo your last dictation.",
+          "A menu on the bubble with writing tools: fix grammar, make shorter, translate, dictate an email.",
+          "A Privacy dashboard, search in recent dictations, snippet categories, and an option to hide the bubble in an app."
+        ]
+      }
+    }
+  ]
+}

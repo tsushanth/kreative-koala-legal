@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "app": "PDFGenius",
+  "package": "com.kreativekoala.pdfgenius",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 2,
+      "versionName": "1.0.0",
+      "date": "2026-12-19",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "First release: merge, split and compress PDFs, convert pages to images, and read text with on-device OCR.",
+          "A PDF viewer with sharing."
+        ]
+      }
+    }
+  ]
+}

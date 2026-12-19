@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "app": "SmartSpace",
+  "package": "com.kreativekoala.smartspace",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 17,
+      "versionName": "1.1.8",
+      "date": "2026-12-18",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Cleanup no longer stops after 5 uses when Pro is not available.",
+          "Video compression now really shrinks videos and saves a new copy, keeping your original.",
+          "Fixed a crash on Android 8 and 9 when opening Downloads.",
+          "Privacy, Terms and Rate Us work again in Settings.",
+          "Added Traditional Chinese (Taiwan, Hong Kong).",
+          "Also new: a short, optional question to tell us what is not working."
+        ],
+        "es-419": [
+          "La limpieza ya no se detiene después de 5 usos cuando Pro no está disponible.",
+          "La compresión de video ahora reduce de verdad el tamaño y guarda una copia nueva, conservando el original.",
+          "Se corrigió un cierre inesperado en Android 8 y 9 al abrir Descargas.",
+          "Privacidad, Términos y Califícanos vuelven a funcionar en Configuración.",
+          "Se agregó chino tradicional (Taiwán, Hong Kong).",
+          "Además: una pregunta breve y opcional para contarnos qué no funciona."
+        ],
+        "ar": [
+          "لم يعد التنظيف يتوقف بعد 5 استخدامات عندما لا يكون Pro متاحًا.",
+          "يقلّص ضغط الفيديو الآن حجم الفيديوهات فعليًا ويحفظ نسخة جديدة مع الاحتفاظ بالأصل.",
+          "تم إصلاح تعطّل على Android 8 و9 عند فتح التنزيلات.",
+          "عادت الخصوصية والشروط وقيّمنا للعمل في الإعدادات.",
+          "تمت إضافة الصينية التقليدية (تايوان، هونغ كونغ).",
+          "وجديد أيضًا: سؤال قصير واختياري لإخبارنا بما لا يعمل."
+        ],
+        "cs": [
+          "Čištění se už nezastaví po 5 použitích, když Pro není k dispozici.",
+          "Komprese videa nyní videa skutečně zmenší a uloží novou kopii, originál zůstane zachován.",
+          "Opraven pád v Androidu 8 a 9 při otevření Stažených souborů.",
+          "Ochrana soukromí, Podmínky a Ohodnoťte nás v Nastavení opět fungují.",
+          "Přidána tradiční čínština (Tchaj-wan, Hongkong).",
+          "Novinka: krátká volitelná otázka, kde nám můžete říct, co nefunguje."
+        ],
+        "de": [
+          "Bereinigung stoppt nicht mehr nach 5 Nutzungen, wenn Pro nicht verfügbar ist.",
+          "Videokomprimierung verkleinert Videos wirklich und speichert eine Kopie – das Original bleibt erhalten.",
+          "Absturz unter Android 8/9 beim Öffnen von Downloads behoben.",
+          "Datenschutz, Nutzungsbedingungen und Bewerte uns funktionieren in den Einstellungen wieder.",
+          "Traditionelles Chinesisch (Taiwan, Hongkong) hinzugefügt.",
+          "Neu: optionale Frage zu Problemen."
+        ],
+        "el": [
+          "Ο καθαρισμός δεν σταματά πλέον μετά από 5 χρήσεις όταν το Pro δεν είναι διαθέσιμο.",
+          "Η συμπίεση βίντεο πλέον μειώνει πραγματικά το μέγεθος των βίντεο και αποθηκεύει νέο αντίγραφο, διατηρώντας το πρωτότυπο.",
+          "Διορθώθηκε σφάλμα σε Android 8 και 9 κατά το άνοιγμα των Λήψεων.",
+          "Τα Απόρρητο, Όροι και Βαθμολογήστε μας λειτουργούν ξανά στις Ρυθμίσεις.",
+          "Προστέθηκαν Παραδοσιακά Κινεζικά (Ταϊβάν, Χονγκ Κονγκ).",
+          "Επίσης νέο: μια σύντομη, προαιρετική ερώτηση για να μας πείτε τι δεν λειτουργεί."
+        ],
+        "es": [
+          "La limpieza ya no se detiene tras 5 usos cuando Pro no está disponible.",
+          "La compresión de vídeo ahora reduce de verdad el tamaño y guarda una copia nueva, conservando el original.",
+          "Se ha corregido un cierre inesperado en Android 8 y 9 al abrir Descargas.",
+          "Privacidad, Términos y Valóranos vuelven a funcionar en Ajustes.",
+          "Se ha añadido chino tradicional (Taiwán, Hong Kong).",
+          "Además: una pregunta breve y opcional para decirnos qué no funciona."
+        ],
+        "fi": [
+          "Puhdistus ei enää pysähdy 5 käyttökerran jälkeen, kun Pro ei ole saatavilla.",
+          "Videon pakkaus pienentää nyt videoita oikeasti ja tallentaa uuden kopion, alkuperäinen säilyy.",
+          "Korjattu kaatuminen Android 8:ssa ja 9:ssä Latausten avaamisen yhteydessä.",
+          "Tietosuoja, Ehdot ja Arvioi meidät toimivat taas Asetuksissa.",
+          "Lisätty perinteinen kiina (Taiwan, Hongkong).",
+          "Uutta myös: lyhyt, vapaaehtoinen kysymys, jolla voit kertoa, mikä ei toimi."
+        ],
+        "fil": [
+          "Hindi na humihinto ang Cleanup pagkatapos ng 5 paggamit kapag hindi available ang Pro.",
+          "Talagang pinapaliit na ngayon ng video compression ang mga video at nagse-save ng bagong kopya, habang pinapanatili ang orihinal.",
+          "Naayos ang pag-crash sa Android 8 at 9 kapag binubuksan ang Downloads.",
+          "Gumagana na ulit ang Privacy, Terms at Rate Us sa Settings.",
+          "Idinagdag ang Traditional Chinese (Taiwan, Hong Kong).",
+          "Bago rin: isang maikli at opsyonal na tanong para sabihin sa amin kung ano ang hindi gumagana."
+        ],
+        "fr": [
+          "Le nettoyage ne s'arrête plus après 5 utilisations sans Pro disponible.",
+          "La compression vidéo réduit vraiment la taille et crée une copie (original conservé).",
+          "Correction d'un plantage sous Android 8/9 à l'ouverture des Téléchargements.",
+          "Confidentialité, Conditions et Notez-nous fonctionnent à nouveau dans les Paramètres.",
+          "Ajout du chinois traditionnel (Taïwan, Hong Kong).",
+          "Nouveau : question facultative pour signaler un problème."
+        ],
+        "hi": [
+          "Pro उपलब्ध न होने पर क्लीनअप अब 5 बार इस्तेमाल के बाद नहीं रुकता।",
+          "वीडियो कंप्रेशन अब वीडियो का आकार सच में घटाता है और नई कॉपी सेव करता है, आपका मूल वीडियो सुरक्षित रहता है।",
+          "Android 8 और 9 पर डाउनलोड खोलते समय होने वाला क्रैश ठीक किया गया।",
+          "सेटिंग्स में प्राइवेसी, शर्तें और हमें रेट करें फिर से काम करते हैं।",
+          "पारंपरिक चीनी (ताइवान, हांगकांग) जोड़ी गई।",
+          "साथ ही नया: क्या काम नहीं कर रहा, यह बताने के लिए एक छोटा, वैकल्पिक सवाल।"
+        ],
+        "hu": [
+          "A tisztítás már nem áll le 5 használat után, ha a Pro nem érhető el.",
+          "A videótömörítés most már valóban kisebbre teszi a videókat, és új másolatot ment, az eredetit megtartva.",
+          "Javítottuk az összeomlást Android 8 és 9 rendszeren a Letöltések megnyitásakor.",
+          "Az Adatvédelem, a Feltételek és az Értékelj minket ismét működik a Beállításokban.",
+          "Hozzáadtuk a hagyományos kínai nyelvet (Tajvan, Hongkong).",
+          "Szintén új: egy rövid, opcionális kérdés, amelyben elmondhatod, mi nem működik."
+        ],
+        "id": [
+          "Pembersihan tidak lagi berhenti setelah 5 kali penggunaan saat Pro tidak tersedia.",
+          "Kompresi video kini benar-benar memperkecil video dan menyimpan salinan baru, dengan video asli tetap tersimpan.",
+          "Memperbaiki crash di Android 8 dan 9 saat membuka Unduhan.",
+          "Privasi, Ketentuan, dan Beri Rating kembali berfungsi di Setelan.",
+          "Menambahkan bahasa Mandarin Tradisional (Taiwan, Hong Kong).",
+          "Juga baru: pertanyaan singkat dan opsional untuk memberi tahu kami apa yang tidak berfungsi."
+        ],
+        "it": [
+          "La pulizia non si interrompe più dopo 5 utilizzi quando Pro non è disponibile.",
+          "La compressione video ora riduce davvero le dimensioni dei video e salva una nuova copia, mantenendo l'originale.",
+          "Risolto un arresto anomalo su Android 8 e 9 all'apertura di Download.",
+          "Privacy, Termini e Valutaci funzionano di nuovo nelle Impostazioni.",
+          "Aggiunto il cinese tradizionale (Taiwan, Hong Kong).",
+          "Novità: una breve domanda facoltativa per dirci cosa non funziona."
+        ],
+        "ja": [
+          "Pro が利用できない場合でも、クリーンアップが 5 回の使用後に停止しなくなりました。",
+          "動画圧縮で実際に動画サイズが小さくなり、元の動画を残したまま新しいコピーを保存するようになりました。",
+          "Android 8 および 9 でダウンロードを開くとクラッシュする問題を修正しました。",
+          "設定のプライバシー、利用規約、評価する が再び機能するようになりました。",
+          "繁体字中国語（台湾、香港）を追加しました。",
+          "さらに、うまく動作しない点をお知らせいただける、短い任意の質問を追加しました。"
+        ],
+        "ko": [
+          "Pro를 사용할 수 없을 때 정리 기능이 5회 사용 후 멈추지 않습니다.",
+          "동영상 압축이 이제 실제로 동영상 크기를 줄이고 원본은 유지한 채 새 사본을 저장합니다.",
+          "Android 8 및 9에서 다운로드를 열 때 발생하던 비정상 종료를 수정했습니다.",
+          "설정의 개인정보처리방침, 이용약관, 평가하기가 다시 작동합니다.",
+          "중국어 번체(대만, 홍콩)를 추가했습니다.",
+          "또한 새로운 기능: 작동하지 않는 부분을 알려 주실 수 있는 짧은 선택 질문이 추가되었습니다."
+        ],
+        "ms": [
+          "Pembersihan tidak lagi berhenti selepas 5 kali penggunaan apabila Pro tidak tersedia.",
+          "Pemampatan video kini benar-benar mengecilkan video dan menyimpan salinan baharu, sambil mengekalkan video asal anda.",
+          "Membaiki ranap pada Android 8 dan 9 semasa membuka Muat Turun.",
+          "Privasi, Terma dan Nilai Kami berfungsi semula dalam Tetapan.",
+          "Menambah bahasa Cina Tradisional (Taiwan, Hong Kong).",
+          "Juga baharu: soalan ringkas dan pilihan untuk memberitahu kami apa yang tidak berfungsi."
+        ],
+        "nl": [
+          "Opschonen stopt niet meer na 5 keer gebruik wanneer Pro niet beschikbaar is.",
+          "Videocompressie maakt video's nu echt kleiner en slaat een nieuwe kopie op, terwijl je origineel behouden blijft.",
+          "Crash op Android 8 en 9 bij het openen van Downloads opgelost.",
+          "Privacy, Voorwaarden en Beoordeel ons werken weer in Instellingen.",
+          "Traditioneel Chinees (Taiwan, Hongkong) toegevoegd.",
+          "Ook nieuw: een korte, optionele vraag om ons te laten weten wat niet werkt."
+        ],
+        "pl": [
+          "Czyszczenie nie zatrzymuje się już po 5 użyciach, gdy Pro jest niedostępne.",
+          "Kompresja wideo teraz naprawdę zmniejsza filmy i zapisuje nową kopię, zachowując oryginał.",
+          "Naprawiono awarię na Androidzie 8 i 9 przy otwieraniu Pobranych.",
+          "Prywatność, Warunki i Oceń nas znów działają w Ustawieniach.",
+          "Dodano chiński tradycyjny (Tajwan, Hongkong).",
+          "Nowość: krótkie, opcjonalne pytanie, w którym możesz nam powiedzieć, co nie działa."
+        ],
+        "pt-BR": [
+          "A limpeza não para mais após 5 usos quando o Pro não está disponível.",
+          "A compressão de vídeo agora reduz de verdade o tamanho dos vídeos e salva uma nova cópia, mantendo o original.",
+          "Corrigimos um travamento no Android 8 e 9 ao abrir Downloads.",
+          "Privacidade, Termos e Avalie-nos voltaram a funcionar em Configurações.",
+          "Adicionamos chinês tradicional (Taiwan, Hong Kong).",
+          "Também é novidade: uma pergunta curta e opcional para nos contar o que não está funcionando."
+        ],
+        "pt": [
+          "A limpeza já não para após 5 utilizações quando o Pro não está disponível.",
+          "A compressão de vídeo agora reduz mesmo o tamanho dos vídeos e guarda uma nova cópia, mantendo o original.",
+          "Corrigida uma falha no Android 8 e 9 ao abrir as Transferências.",
+          "Privacidade, Termos e Avalie-nos voltam a funcionar nas Definições.",
+          "Adicionado chinês tradicional (Taiwan, Hong Kong).",
+          "Também novo: uma pergunta curta e opcional para nos dizer o que não está a funcionar."
+        ],
+        "ro": [
+          "Curățarea nu se mai oprește după 5 utilizări când Pro nu este disponibil.",
+          "Comprimarea video reduce acum cu adevărat dimensiunea videoclipurilor și salvează o copie nouă, păstrând originalul.",
+          "Am remediat o blocare pe Android 8 și 9 la deschiderea Descărcărilor.",
+          "Confidențialitate, Termeni și Evaluează-ne funcționează din nou în Setări.",
+          "Am adăugat chineza tradițională (Taiwan, Hong Kong).",
+          "Tot nou: o întrebare scurtă, opțională, pentru a ne spune ce nu funcționează."
+        ],
+        "ru": [
+          "Очистка больше не останавливается после 5 использований, если Pro недоступен.",
+          "Сжатие видео теперь действительно уменьшает размер и сохраняет новую копию, оригинал остаётся.",
+          "Исправлен сбой на Android 8 и 9 при открытии Загрузок.",
+          "Конфиденциальность, Условия и Оцените нас снова работают в Настройках.",
+          "Добавлен традиционный китайский (Тайвань, Гонконг).",
+          "Также новое: короткий необязательный вопрос, чтобы сообщить нам, что не работает."
+        ],
+        "sv": [
+          "Rensningen slutar inte längre efter 5 användningar när Pro inte är tillgängligt.",
+          "Videokomprimering krymper nu verkligen videor och sparar en ny kopia, så att originalet behålls.",
+          "Åtgärdat en krasch på Android 8 och 9 vid öppning av Nedladdningar.",
+          "Integritet, Villkor och Betygsätt oss fungerar igen i Inställningar.",
+          "Lagt till traditionell kinesiska (Taiwan, Hongkong).",
+          "Även nytt: en kort, valfri fråga där du kan berätta vad som inte fungerar."
+        ],
+        "th": [
+          "การล้างข้อมูลจะไม่หยุดหลังใช้งาน 5 ครั้งอีกต่อไปเมื่อไม่มี Pro การบีบอัดวิดีโอตอนนี้ลดขนาดวิดีโอได้จริงและบันทึกเป็นสำเนาใหม่ โดยเก็บต้นฉบับไว้",
+          "แก้ไขปัญหาแอปขัดข้องบน Android 8 และ 9 เมื่อเปิดดาวน์โหลด ความเป็นส่วนตัว ข้อกำหนด และให้คะแนนเรา กลับมาใช้งานได้ในการตั้งค่า",
+          "เพิ่มภาษาจีนตัวเต็ม (ไต้หวัน ฮ่องกง) และใหม่: คำถามสั้นๆ ที่ไม่บังคับ เพื่อบอกเราว่าอะไรใช้งานไม่ได้"
+        ],
+        "tr": [
+          "Pro kullanılamadığında temizleme artık 5 kullanımdan sonra durmuyor.",
+          "Video sıkıştırma artık videoları gerçekten küçültüyor ve orijinali koruyarak yeni bir kopya kaydediyor.",
+          "Android 8 ve 9'da İndirilenler açılırken yaşanan çökme düzeltildi.",
+          "Gizlilik, Koşullar ve Bizi Değerlendirin, Ayarlar'da yeniden çalışıyor.",
+          "Geleneksel Çince (Tayvan, Hong Kong) eklendi.",
+          "Ayrıca yeni: neyin çalışmadığını bize bildirmek için kısa ve isteğe bağlı bir soru."
+        ],
+        "uk": [
+          "Очищення більше не зупиняється після 5 використань, коли Pro недоступний.",
+          "Стиснення відео тепер справді зменшує розмір і зберігає нову копію, а оригінал залишається.",
+          "Виправлено збій на Android 8 і 9 під час відкриття Завантажень.",
+          "Конфіденційність, Умови та Оцініть нас знову працюють у Налаштуваннях.",
+          "Додано традиційну китайську (Тайвань, Гонконг).",
+          "Також нове: коротке необов'язкове запитання, щоб повідомити нам, що не працює."
+        ],
+        "vi": [
+          "Tính năng dọn dẹp không còn dừng sau 5 lần sử dụng khi Pro không khả dụng.",
+          "Nén video giờ thực sự giảm dung lượng video và lưu bản sao mới, giữ nguyên bản gốc.",
+          "Đã sửa lỗi gặp sự cố trên Android 8 và 9 khi mở Tệp đã tải xuống.",
+          "Quyền riêng tư, Điều khoản và Đánh giá chúng tôi đã hoạt động lại trong Cài đặt.",
+          "Đã thêm tiếng Trung phồn thể (Đài Loan, Hồng Kông).",
+          "Ngoài ra: một câu hỏi ngắn, không bắt buộc để cho chúng tôi biết điều gì không hoạt động."
+        ],
+        "zh": [
+          "在无法使用 Pro 时，清理功能不再在使用 5 次后停止。",
+          "视频压缩现在会真正缩小视频并保存为新副本，同时保留原始视频。",
+          "修复了在 Android 8 和 9 上打开“下载”时崩溃的问题。",
+          "设置中的“隐私”“条款”和“给我们评分”已恢复正常。",
+          "新增繁体中文（台湾、香港）。",
+          "另外新增：一个简短的可选问题，方便您告诉我们哪些功能无法正常使用。"
+        ]
+      }
+    },
+    {
+      "versionCode": 16,
+      "versionName": "1.1.7",
+      "date": "2026-12-18",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Crash reports now reach us so we can fix problems faster. They never include your photos, videos, contacts or file names."
+        ]
+      }
+    }
+  ]
+}

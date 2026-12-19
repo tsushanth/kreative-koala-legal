@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "app": "Lean Path",
+  "package": "com.leanhealthmd.leanhealth",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 15,
+      "versionName": "1.3.6",
+      "date": "2026-12-18",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "The app now counts how many phones open it each day and month, with no ID, account or health data, so we know Lean Path is being used."
+        ]
+      }
+    },
+    {
+      "versionCode": 14,
+      "versionName": "1.3.5",
+      "date": "2026-12-18",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Re-log a recent meal with one tap.",
+          "See a weight trend chart on Fitness, and your real calories and weight change on Home.",
+          "A streak shows how many days in a row you logged.",
+          "Calories Today now counts only today's meals.",
+          "Also new: a short, optional question to tell us what is not working."
+        ]
+      }
+    },
+    {
+      "versionCode": 13,
+      "versionName": "1.3.4",
+      "date": "2026-12-18",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "You can now delete a meal you logged by mistake.",
+          "Crash reports now reach us so we can fix problems faster."
+        ]
+      }
+    }
+  ]
+}

@@ -16,6 +16,199 @@
           "Tell us what you think: a quick question after a few puzzles"
         ]
       }
+    },
+    {
+      "versionCode": 202,
+      "versionName": "202.0",
+      "date": "2026-12-19",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "The difficulty level now stays the same for the whole game, so a puzzle no longer changes under your answer.",
+          "Picture questions now accept the correct answer.",
+          "The app download is smaller."
+        ],
+        "ar": [
+          "إصلاحات: يبقى مستوى الصعوبة الآن ثابتًا طوال اللعبة، فلا يتغير اللغز بعد إجابتك.",
+          "أسئلة الصور تقبل الآن الإجابة الصحيحة.",
+          "كما أصبح حجم تنزيل التطبيق أصغر."
+        ],
+        "bn": [
+          "সমাধান: কঠিনতার স্তর এখন পুরো খেলায় একই থাকে, তাই আপনার উত্তরের পর ধাঁধা আর বদলে যায় না।",
+          "ছবির প্রশ্ন এখন সঠিক উত্তর গ্রহণ করে।",
+          "অ্যাপের ডাউনলোডও এখন ছোট।"
+        ],
+        "cs": [
+          "Opravy: úroveň obtížnosti nyní zůstává stejná po celou hru, takže se hádanka pod vaší odpovědí už nezmění.",
+          "Obrázkové otázky nyní přijímají správnou odpověď.",
+          "Aplikace je také menší ke stažení."
+        ],
+        "de": [
+          "Fehlerbehebungen: Der Schwierigkeitsgrad bleibt jetzt während des ganzen Spiels gleich, sodass sich ein Rätsel nicht mehr unter deiner Antwort ändert.",
+          "Bildfragen akzeptieren jetzt die richtige Antwort.",
+          "Außerdem ist der Download der App kleiner."
+        ],
+        "el": [
+          "Διορθώσεις: το επίπεδο δυσκολίας μένει πλέον ίδιο σε όλο το παιχνίδι, οπότε ο γρίφος δεν αλλάζει πια κάτω από την απάντησή σας.",
+          "Οι ερωτήσεις με εικόνα δέχονται πλέον τη σωστή απάντηση.",
+          "Η λήψη της εφαρμογής είναι επίσης μικρότερη."
+        ],
+        "es-419": [
+          "Correcciones: el nivel de dificultad ahora se mantiene igual durante todo el juego, así que el acertijo ya no cambia debajo de tu respuesta.",
+          "Las preguntas con imagen ahora aceptan la respuesta correcta.",
+          "La descarga de la app también es más pequeña."
+        ],
+        "es": [
+          "Correcciones: el nivel de dificultad ahora se mantiene igual durante toda la partida, así que el acertijo ya no cambia bajo tu respuesta.",
+          "Las preguntas con imagen ahora aceptan la respuesta correcta.",
+          "La descarga de la app también es más pequeña."
+        ],
+        "fa": [
+          "رفع اشکال: سطح دشواری اکنون در تمام بازی ثابت می‌ماند، بنابراین معما دیگر پس از پاسخ شما تغییر نمی‌کند.",
+          "سؤال‌های تصویری اکنون پاسخ درست را می‌پذیرند.",
+          "حجم دانلود برنامه نیز کمتر شده است."
+        ],
+        "fi": [
+          "Korjaukset: vaikeustaso pysyy nyt samana koko pelin ajan, joten pulma ei enää vaihdu vastauksesi alla.",
+          "Kuvakysymykset hyväksyvät nyt oikean vastauksen.",
+          "Sovelluksen lataus on myös pienempi."
+        ],
+        "fil": [
+          "Mga ayos: pareho na ang antas ng hirap sa buong laro, kaya hindi na nagbabago ang puzzle pagkatapos ng sagot mo.",
+          "Tinatanggap na ng mga tanong na may larawan ang tamang sagot.",
+          "Mas maliit na rin ang download ng app."
+        ],
+        "fr": [
+          "Corrections : le niveau de difficulté reste désormais le même pendant toute la partie, l'énigme ne change donc plus sous votre réponse.",
+          "Les questions en image acceptent maintenant la bonne réponse.",
+          "Le téléchargement de l'appli est aussi plus léger."
+        ],
+        "hi": [
+          "सुधार: कठिनाई स्तर अब पूरे गेम में एक जैसा रहता है, इसलिए आपके जवाब के बाद पहेली नहीं बदलती।",
+          "चित्र वाले सवाल अब सही जवाब स्वीकार करते हैं।",
+          "ऐप का डाउनलोड भी अब छोटा है।"
+        ],
+        "hu": [
+          "Javítások: a nehézségi szint mostantól az egész játék alatt ugyanaz marad, így a feladvány már nem változik meg a válaszod alatt.",
+          "A képes kérdések most elfogadják a helyes választ.",
+          "Az alkalmazás letöltése is kisebb lett."
+        ],
+        "id": [
+          "Perbaikan: tingkat kesulitan kini tetap sama selama satu permainan, jadi teka-teki tidak lagi berubah setelah kamu menjawab.",
+          "Soal bergambar kini menerima jawaban yang benar.",
+          "Ukuran unduhan aplikasi juga lebih kecil."
+        ],
+        "it": [
+          "Correzioni: il livello di difficoltà ora resta lo stesso per tutta la partita, quindi l'enigma non cambia più sotto la tua risposta.",
+          "Le domande con immagine ora accettano la risposta corretta.",
+          "Anche il download dell'app è più leggero."
+        ],
+        "ja": [
+          "修正：難易度がゲーム中ずっと固定されるようになり、回答した後にパズルが変わらなくなりました。",
+          "画像の問題で正しい答えが正解として認められるようになりました。",
+          "アプリのダウンロードサイズも小さくなりました。"
+        ],
+        "ko": [
+          "수정 사항: 이제 게임 내내 난이도가 그대로 유지되어 답한 뒤에 퍼즐이 바뀌지 않습니다.",
+          "그림 문제에서 정답이 정답으로 인정됩니다.",
+          "앱 다운로드 크기도 작아졌습니다."
+        ],
+        "ms": [
+          "Pembetulan: tahap kesukaran kini kekal sama sepanjang permainan, jadi teka-teki tidak lagi berubah selepas anda menjawab.",
+          "Soalan bergambar kini menerima jawapan yang betul.",
+          "Saiz muat turun aplikasi juga lebih kecil."
+        ],
+        "nl": [
+          "Oplossingen: het moeilijkheidsniveau blijft nu het hele spel hetzelfde, zodat een puzzel niet meer verandert onder je antwoord.",
+          "Vragen met een afbeelding accepteren nu het juiste antwoord.",
+          "De app is ook kleiner om te downloaden."
+        ],
+        "pl": [
+          "Poprawki: poziom trudności pozostaje teraz taki sam przez całą grę, więc zagadka nie zmienia się już pod Twoją odpowiedzią.",
+          "Pytania z obrazkiem przyjmują teraz poprawną odpowiedź.",
+          "Aplikacja jest też mniejsza do pobrania."
+        ],
+        "pt-BR": [
+          "Correções: o nível de dificuldade agora fica o mesmo durante todo o jogo, então o enigma não muda mais depois da sua resposta.",
+          "Perguntas com imagem agora aceitam a resposta certa.",
+          "O download do app também ficou menor."
+        ],
+        "pt": [
+          "Correções: o nível de dificuldade mantém-se agora igual durante todo o jogo, por isso o enigma já não muda depois da sua resposta.",
+          "As perguntas com imagem aceitam agora a resposta certa.",
+          "A transferência da app também é mais pequena."
+        ],
+        "ro": [
+          "Remedieri: nivelul de dificultate rămâne acum același pe tot parcursul jocului, așa că ghicitoarea nu se mai schimbă după răspunsul tău.",
+          "Întrebările cu imagine acceptă acum răspunsul corect.",
+          "Descărcarea aplicației este și mai mică."
+        ],
+        "ru": [
+          "Исправления: уровень сложности теперь не меняется в течение всей игры, поэтому головоломка больше не подменяется после вашего ответа.",
+          "Вопросы с картинкой теперь принимают правильный ответ.",
+          "Приложение также стало меньше при загрузке."
+        ],
+        "sv": [
+          "Rättningar: svårighetsnivån är nu densamma under hela spelet, så en gåta byts inte längre ut under ditt svar.",
+          "Bildfrågor godtar nu rätt svar.",
+          "Appen är också mindre att ladda ner."
+        ],
+        "th": [
+          "แก้ไข: ระดับความยากจะคงที่ตลอดทั้งเกมแล้ว ปริศนาจึงไม่เปลี่ยนหลังจากที่คุณตอบ คำถามแบบรูปภาพรับคำตอบที่ถูกต้องแล้ว และขนาดการดาวน์โหลดแอปก็เล็กลงด้วย"
+        ],
+        "tr": [
+          "Düzeltmeler: zorluk seviyesi artık oyun boyunca aynı kalıyor, böylece bulmaca cevabınızın ardından değişmiyor.",
+          "Resimli sorular artık doğru cevabı kabul ediyor.",
+          "Uygulamanın indirme boyutu da küçüldü."
+        ],
+        "uk": [
+          "Виправлення: рівень складності тепер не змінюється впродовж усієї гри, тож головоломка більше не підміняється після вашої відповіді.",
+          "Питання з картинкою тепер приймають правильну відповідь.",
+          "Застосунок також став меншим для завантаження."
+        ],
+        "ur": [
+          "اصلاحات: مشکل کی سطح اب پورے کھیل میں ایک جیسی رہتی ہے، اس لیے آپ کے جواب کے بعد پہیلی نہیں بدلتی۔",
+          "تصویر والے سوال اب درست جواب قبول کرتے ہیں۔",
+          "ایپ کا ڈاؤن لوڈ بھی اب چھوٹا ہے۔"
+        ],
+        "vi": [
+          "Sửa lỗi: mức độ khó giờ giữ nguyên trong suốt ván chơi, nên câu đố không còn thay đổi sau khi bạn trả lời.",
+          "Câu hỏi hình ảnh giờ chấp nhận đáp án đúng.",
+          "Dung lượng tải ứng dụng cũng nhỏ hơn."
+        ],
+        "zh": [
+          "修复：难度等级现在在整局游戏中保持不变，作答后谜题不会再突然变化。",
+          "图片题现在能正确接受正确答案。",
+          "应用下载体积也更小了。"
+        ]
+      }
+    },
+    {
+      "versionCode": 201,
+      "versionName": "201.0",
+      "date": "2026-12-18",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "If you come back after two weeks or more, the app may ask one optional question about what kept you away.",
+          "Your answer in the subscription cancel survey now reaches us too."
+        ]
+      }
+    },
+    {
+      "versionCode": 200,
+      "versionName": "200.0",
+      "date": "2026-12-16",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Grid puzzles: the title, Erase, Notes and Hint follow the app language.",
+          "More translated labels, including over 100 new Filipino strings, and the Categories title no longer breaks mid-word."
+        ]
+      }
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "app": "RiddleVerse",
+  "package": "com.kreativekoala.riddleverse",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 203,
+      "versionName": "203.0",
+      "date": "2026-12-19",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Tell us what you think: a quick question after a few puzzles"
+        ]
+      }
+    }
+  ]
+}

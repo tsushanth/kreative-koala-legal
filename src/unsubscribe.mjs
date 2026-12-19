@@ -1,22 +1,31 @@
 // /unsubscribe: signed, one-click unsubscribe for announcement emails.
 //
-// Link:  /unsubscribe?e=<base64url(email lowercased)>&l=<list id>&s=<base64url(HMAC-SHA256(UNSUB_SECRET, list + "|" + email))>
-//   GET   renders a confirmation page. It NEVER writes (mail scanners and Apple Mail privacy prefetch GET links).
-//   POST  (form button, or RFC 8058 one-click "List-Unsubscribe=One-Click") verifies the signature and records the
-//         suppression. The signature is the only credential; the request body is not read.
+// Link v2 (current, owner decision 2026-12-18: per-app plus global opt-out):
+//   /unsubscribe?e=<base64url(email lowercased)>&l=<list id>&v=2&s=<base64url(HMAC-SHA256(UNSUB_SECRET, "v2|" + list + "|" + email))>
+//   GET   renders a confirmation page with two buttons, "Stop <App> emails" and "Stop all our emails". It NEVER writes
+//         (mail scanners and Apple Mail privacy prefetch GET links).
+//   POST  (RFC 8058 one-click "List-Unsubscribe=One-Click", or the first button) records a suppression for this app
+//         only (scope = list id). POST with &scope=all in the query (the second button) records a global one.
+// Link v1 (legacy, no v=): signed over list + "|" + email. Still accepted until LEGACY_LINKS_UNTIL, and always global
+//   (scope 'all'), exactly as before. The "v2|" prefix means a v1 signature can never be replayed as a v2 link.
+// The signature is the only credential; the request body is not read.
 //
 // Secrets (Worker secrets): UNSUB_SECRET, SUPABASE_URL, SUPABASE_SERVICE_KEY. See docs/unsubscribe/README.md.
 // Pure Web APIs only (Web Crypto, fetch, URL): no dependencies.
 
 export const TABLE = 'outreach_suppressions';
 export const MIN_SECRET_LENGTH = 16;
+// v1 links (no v=) stop working at this instant (exclusive): 2027-03-31 is the last day they are honoured.
+export const LEGACY_LINKS_UNTIL = Date.parse('2027-04-01T00:00:00Z');
+export const SCOPE_ALL = 'all';
 export const ADDRESS_LINES = 'Kreative Koala Solutions LLC, 5900 Balcones Dr, Ste 100, Austin TX 78731';
 
 // ---- Lists and backends (add new entries here; see README "Adding a list") -------------------------------------
 // A backend knows how to record a suppression. v1 has one: the SummaryAI Supabase project.
 export const BACKENDS = {
   summaryai: {
-    async suppress(email, note, env, fetchImpl) {
+    // scope: 'all' (every app) or a list id (that app only). Primary key is (email, scope).
+    async suppress(email, scope, note, env, fetchImpl) {
       const key = env.SUPABASE_SERVICE_KEY;
       const headers = {
         apikey: key,
@@ -30,7 +39,7 @@ export const BACKENDS = {
       const res = await fetchImpl(`${String(env.SUPABASE_URL).replace(/\/+$/, '')}/rest/v1/${TABLE}`, {
         method: 'POST',
         headers,
-        body: JSON.stringify([{ email, reason: 'unsubscribed', notes: note }]),
+        body: JSON.stringify([{ email, scope, reason: 'unsubscribed', notes: note }]),
         signal: AbortSignal.timeout(8000),
       });
       if (!res.ok) throw new Error(`backend status ${res.status}`);
@@ -85,16 +94,19 @@ export function normalizeEmail(raw) {
 
 const hmacKey = (secret, usage) => crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, [usage]);
 
-export async function sign(secret, list, email) {
-  const mac = await crypto.subtle.sign('HMAC', await hmacKey(secret, 'sign'), enc.encode(`${list}|${email}`));
+// version 1: list + "|" + email (legacy). version 2: "v2|" + list + "|" + email.
+const macInput = (list, email, version) => (version === 2 ? `v2|${list}|${email}` : `${list}|${email}`);
+
+export async function sign(secret, list, email, version = 1) {
+  const mac = await crypto.subtle.sign('HMAC', await hmacKey(secret, 'sign'), enc.encode(macInput(list, email, version)));
   return b64urlEncode(new Uint8Array(mac));
 }
 
 // Constant-time (WebCrypto HMAC verify). `s` must be the canonical 43-char base64url of a 32-byte MAC.
-export async function verify(secret, list, email, s) {
+export async function verify(secret, list, email, s, version = 1) {
   const sig = b64urlDecode(s);
   if (!sig || sig.length !== 32) return false;
-  return crypto.subtle.verify('HMAC', await hmacKey(secret, 'verify'), sig, enc.encode(`${list}|${email}`));
+  return crypto.subtle.verify('HMAC', await hmacKey(secret, 'verify'), sig, enc.encode(macInput(list, email, version)));
 }
 
 async function logTag(email) {
@@ -138,6 +150,9 @@ p{margin-bottom:14px}
 .muted{color:var(--text-light);font-size:.9rem}
 button{font:inherit;font-weight:600;color:#fff;background:var(--primary);border:0;border-radius:.5rem;padding:12px 22px;cursor:pointer;min-height:44px}
 button:hover,button:focus{background:var(--primary-dark)}
+button.secondary{color:var(--secondary);background:var(--bg);border:1px solid var(--border)}
+button.secondary:hover,button.secondary:focus{background:var(--bg-alt)}
+form{margin-bottom:12px}
 button:focus-visible,a:focus-visible{outline:3px solid var(--primary-dark);outline-offset:2px}
 a{color:var(--primary-dark)}
 footer{margin-top:24px;max-width:520px;text-align:center;color:var(--text-light);font-size:.85rem}
@@ -192,20 +207,42 @@ const maskEmail = (email) => {
   return `${local.slice(0, 1)}${'*'.repeat(Math.max(1, Math.min(local.length - 1, 6)))}@${domain}`;
 };
 
-function confirmPage(app, email, actionPath) {
-  return html(200, page('Unsubscribe', `<h1>Unsubscribe from ${esc(app)} announcements?</h1>
-<p>Confirm to stop announcement emails from ${esc(app)} to <strong>${esc(maskEmail(email))}</strong>.</p>
-<form method="post" action="${esc(actionPath)}">
+const NOT_MEANT = '<p class="muted" style="margin-top:14px">If you did not mean to open this page, just close it. Nothing has changed.</p>';
+const SERVICE_NOTE = '<p class="muted">Service and account emails (for example password resets, receipts or security notices) may still be sent if you have an account. Replies to earlier emails are also read by a person.</p>';
+const form = (action, label, cls = '') => `<form method="post" action="${esc(action)}">
 <input type="hidden" name="List-Unsubscribe" value="One-Click">
-<button type="submit">Unsubscribe</button>
-</form>
-<p class="muted" style="margin-top:14px">If you did not mean to open this page, just close it. Nothing has changed.</p>`));
+<button type="submit"${cls ? ` class="${cls}"` : ''}>${esc(label)}</button>
+</form>`;
+
+// v2: choose this app only, or every app.
+function confirmPage(app, email, appAction, allAction) {
+  return html(200, page('Unsubscribe', `<h1>Unsubscribe from ${esc(app)} announcements?</h1>
+<p>Choose which announcement emails to stop for <strong>${esc(maskEmail(email))}</strong>.</p>
+${form(appAction, `Stop ${app} emails`)}
+${form(allAction, 'Stop all our emails', 'secondary')}
+<p class="muted">"Stop all our emails" also stops announcements from our other apps.</p>
+${NOT_MEANT}`));
 }
 
-function donePage(app) {
-  return html(200, page('Unsubscribed', `<h1>You are unsubscribed</h1>
+// v1 (legacy) links have always been global; the page says so.
+function confirmPageLegacy(app, email, allAction) {
+  return html(200, page('Unsubscribe', `<h1>Unsubscribe from ${esc(app)} announcements?</h1>
+<p>Confirm to stop announcement emails from ${esc(app)} and our other apps to <strong>${esc(maskEmail(email))}</strong>.</p>
+${form(allAction, 'Stop all our emails')}
+${NOT_MEANT}`));
+}
+
+function donePage(app, scope, allAction) {
+  if (scope === SCOPE_ALL) {
+    return html(200, page('Unsubscribed', `<h1>You are unsubscribed</h1>
+<p>You will not receive further announcement emails from ${esc(app)} or any of our other apps.</p>
+${SERVICE_NOTE}`));
+  }
+  return html(200, page('Unsubscribed', `<h1>You are unsubscribed from ${esc(app)}</h1>
 <p>You will not receive further announcement emails from ${esc(app)}.</p>
-<p class="muted">Service and account emails (for example password resets, receipts or security notices) may still be sent if you have an account. Replies to earlier emails are also read by a person.</p>`));
+<p>Our other apps may still send you announcements. To stop those too:</p>
+${form(allAction, 'Stop all our emails', 'secondary')}
+${SERVICE_NOTE}`));
 }
 
 // ---- Handler ---------------------------------------------------------------------------------------------------
@@ -238,7 +275,14 @@ export async function handleUnsubscribe(request, env, { fetchImpl = fetch, now =
   if (emailBytes) {
     try { email = normalizeEmail(new TextDecoder('utf-8', { fatal: true }).decode(emailBytes)); } catch { email = null; }
   }
-  const ok = Boolean(cfg && email && (await verify(secret, list, email, q.get('s'))));
+  // v=2 is the current link; no v= is a legacy v1 link (global, honoured until LEGACY_LINKS_UNTIL); anything else is bad.
+  const vParam = q.get('v');
+  const version = vParam === '2' ? 2 : vParam === null ? 1 : 0;
+  const legacyOpen = now().getTime() < LEGACY_LINKS_UNTIL;
+  const scopeParam = q.get('scope');
+  const scopeOk = scopeParam === null || scopeParam === SCOPE_ALL || (version === 2 && scopeParam === list);
+  const ok = Boolean(cfg && email && scopeOk && (version === 2 || (version === 1 && legacyOpen))
+    && (await verify(secret, list, email, q.get('s'), version)));
   if (!ok) {
     bucket.fails++;
     log(JSON.stringify({ evt: 'unsubscribe', method, outcome: 'bad_link' }));
@@ -246,9 +290,14 @@ export async function handleUnsubscribe(request, env, { fetchImpl = fetch, now =
   }
 
   const tag = await logTag(email);
+  // Rebuild actions from the validated values only (never echo raw query text).
+  const base = version === 2 ? `/unsubscribe?e=${q.get('e')}&l=${list}&v=2&s=${q.get('s')}` : `/unsubscribe?e=${q.get('e')}&l=${list}&s=${q.get('s')}`;
+  const allAction = version === 2 ? `${base}&scope=${SCOPE_ALL}` : base;
+  // Legacy links are always global. v2: per-app unless the query says scope=all (RFC 8058 one-click has no scope).
+  const scope = version === 1 || scopeParam === SCOPE_ALL ? SCOPE_ALL : list;
   if (method !== 'POST') {
-    log(JSON.stringify({ evt: 'unsubscribe', method, list, h: tag, outcome: 'page' }));
-    return confirmPage(cfg.app, email, `/unsubscribe?e=${q.get('e')}&l=${list}&s=${q.get('s')}`);
+    log(JSON.stringify({ evt: 'unsubscribe', method, list, v: version, h: tag, outcome: 'page' }));
+    return version === 2 ? confirmPage(cfg.app, email, base, allAction) : confirmPageLegacy(cfg.app, email, allAction);
   }
 
   const backend = BACKENDS[cfg.backend];
@@ -257,11 +306,11 @@ export async function handleUnsubscribe(request, env, { fetchImpl = fetch, now =
     return unavailable();
   }
   try {
-    await backend.suppress(email, `one-click link ${list} ${now().toISOString().slice(0, 10)}`, env, fetchImpl);
+    await backend.suppress(email, scope, `one-click link v${version} ${list} ${now().toISOString().slice(0, 10)}`, env, fetchImpl);
   } catch (err) {
     log(JSON.stringify({ evt: 'unsubscribe', list, h: tag, outcome: 'backend_error', detail: String(err && err.message).slice(0, 80) }));
     return unavailable();
   }
-  log(JSON.stringify({ evt: 'unsubscribe', list, h: tag, outcome: 'suppressed' }));
-  return donePage(cfg.app);
+  log(JSON.stringify({ evt: 'unsubscribe', list, v: version, scope, h: tag, outcome: 'suppressed' }));
+  return donePage(cfg.app, scope, allAction);
 }

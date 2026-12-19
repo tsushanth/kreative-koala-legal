@@ -1,7 +1,7 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { handleUnsubscribe, sign, verify, b64urlEncode, b64urlDecode, resetRateLimit, ADDRESS_LINES } from '../src/unsubscribe.mjs';
+import { handleUnsubscribe, sign, verify, b64urlEncode, b64urlDecode, resetRateLimit, ADDRESS_LINES, LEGACY_LINKS_UNTIL } from '../src/unsubscribe.mjs';
 import worker from '../worker.js';
 
 const V = JSON.parse(readFileSync(new URL('./vectors.json', import.meta.url), 'utf8'));
@@ -79,7 +79,7 @@ test('POST with a valid signature inserts exactly once, with reason and notes', 
   assert.equal(c.init.headers.Prefer, 'resolution=ignore-duplicates,return=minimal');
   assert.equal(c.init.headers.apikey, 'sb_secret_dummy');
   assert.equal(c.init.headers.Authorization, undefined, 'sb_secret_ keys are not sent as a Bearer token');
-  assert.deepEqual(JSON.parse(c.init.body), [{ email: 'alice@example.com', reason: 'unsubscribed', notes: 'one-click link mm 2026-11-13' }]);
+  assert.deepEqual(JSON.parse(c.init.body), [{ email: 'alice@example.com', scope: 'all', reason: 'unsubscribed', notes: 'one-click link v1 mm 2026-11-13' }]);
 });
 
 test('legacy JWT service keys are also sent as Authorization', async () => {
@@ -264,4 +264,112 @@ test('worker: http redirects to https and /account-deletion alias is preserved',
   const r2 = await worker.fetch(new Request('https://kreativekoala.llc/account-deletion'), env);
   assert.equal(r2.status, 301);
   assert.equal(r2.headers.get('Location'), 'https://kreativekoala.llc/delete-account');
+});
+
+// ---- v2 links: per-app plus global (owner decision 2026-12-18) ----
+const link2 = (e, l, s, extra = '') => `https://kreativekoala.llc/unsubscribe?e=${e}&l=${l}&v=2&s=${s}${extra}`;
+const g2 = V.vectors_v2[0];
+const good2 = link2(g2.e, g2.list, g2.s);
+const bodyOf = (f, i = 0) => JSON.parse(f.calls[i].init.body)[0];
+const actions = (html) => [...html.matchAll(/<form method="post" action="([^"]+)"/g)].map((m) => new URL(m[1].replace(/&amp;/g, '&'), 'https://kreativekoala.llc'));
+
+test('v2 golden vectors: sign(..., 2) reproduces the Python-computed vectors; v1 and v2 signatures differ', async () => {
+  for (const v of V.vectors_v2) {
+    assert.equal(await sign(SECRET, v.list, v.normalized, 2), v.s);
+    assert.equal(await verify(SECRET, v.list, v.normalized, v.s, 2), true);
+    assert.equal(await verify(SECRET, v.list, v.normalized, v.s, 1), false);
+    assert.notEqual(v.s, V.vectors.find((x) => x.normalized === v.normalized && x.list === v.list).s);
+  }
+});
+
+test('v2 GET shows two choices (this app, all apps) and does not write', async () => {
+  const f = fakeFetch();
+  const res = await run(new Request(good2), ENV, f);
+  assert.equal(res.status, 200);
+  const body = await res.text();
+  assert.match(body, /Stop MeetingMind emails/);
+  assert.match(body, /Stop all our emails/);
+  const [app, all] = actions(body);
+  assert.equal(app.searchParams.get('scope'), null);
+  assert.equal(app.searchParams.get('v'), '2');
+  assert.equal(all.searchParams.get('scope'), 'all');
+  assert.equal(f.calls.length, 0);
+});
+
+test('v2 one-click POST (RFC 8058, no scope) suppresses this app only', async () => {
+  const f = fakeFetch();
+  const res = await run(new Request(good2, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'List-Unsubscribe=One-Click' }), ENV, f);
+  assert.equal(res.status, 200);
+  const html = await res.text();
+  assert.match(html, /unsubscribed from MeetingMind/);
+  assert.match(html, /Stop all our emails/, 'done page offers the global option');
+  assert.deepEqual(bodyOf(f), { email: g2.normalized, scope: 'mm', reason: 'unsubscribed', notes: 'one-click link v2 mm 2026-11-13' });
+});
+
+test('v2 POST with scope=all (second button) suppresses every app', async () => {
+  const f = fakeFetch();
+  const res = await run(new Request(link2(g2.e, g2.list, g2.s, '&scope=all'), { method: 'POST' }), ENV, f);
+  assert.equal(res.status, 200);
+  assert.match(await res.text(), /any of our other apps/);
+  assert.equal(bodyOf(f).scope, 'all');
+});
+
+test('v2 confirmation page buttons post to the right scopes end to end', async () => {
+  const f = fakeFetch();
+  const [app, all] = actions(await (await run(new Request(good2), ENV, f)).text());
+  await run(new Request(app, { method: 'POST', body: new URLSearchParams({ 'List-Unsubscribe': 'One-Click' }) }), ENV, f);
+  await run(new Request(all, { method: 'POST', body: new URLSearchParams({ 'List-Unsubscribe': 'One-Click' }) }), ENV, f);
+  assert.deepEqual(f.calls.map((c) => JSON.parse(c.init.body)[0].scope), ['mm', 'all']);
+});
+
+test('v2: explicit scope equal to the list is per-app; any other scope value is the generic 400', async () => {
+  const f = fakeFetch();
+  assert.equal((await run(new Request(link2(g2.e, g2.list, g2.s, '&scope=mm'), { method: 'POST' }), ENV, f)).status, 200);
+  assert.equal(bodyOf(f).scope, 'mm');
+  for (const sc of ['sa', 'ALL', '', 'all,mm']) {
+    resetRateLimit();
+    assert.equal((await run(new Request(link2(g2.e, g2.list, g2.s, `&scope=${encodeURIComponent(sc)}`), { method: 'POST' }), ENV, f)).status, 400, sc);
+  }
+  assert.equal(f.calls.length, 1);
+});
+
+test('signatures do not cross versions: v1 sig with v=2, v2 sig without v, unknown v are all 400', async () => {
+  const f = fakeFetch();
+  for (const u of [link2(good.e, good.list, good.s), link(g2.e, g2.list, g2.s), `${goodUrl}&v=3`, `${goodUrl}&v=1`, link2(g2.e, 'sa', g2.s)]) {
+    resetRateLimit();
+    assert.equal((await run(new Request(u, { method: 'POST' }), ENV, f)).status, 400, u);
+  }
+  assert.equal(f.calls.length, 0);
+});
+
+test('legacy v1 links stay global, show one global button, and may not be narrowed with scope=', async () => {
+  const f = fakeFetch();
+  const page = await (await run(new Request(goodUrl), ENV, f)).text();
+  assert.equal(actions(page).length, 1);
+  assert.match(page, /Stop all our emails/);
+  assert.doesNotMatch(page, /Stop MeetingMind emails/);
+  assert.equal((await run(new Request(`${goodUrl}&scope=mm`, { method: 'POST' }), ENV, f)).status, 400);
+  assert.equal((await run(new Request(`${goodUrl}&scope=all`, { method: 'POST' }), ENV, f)).status, 200);
+  assert.equal(bodyOf(f).scope, 'all');
+});
+
+test('legacy v1 links work through 2027-03-31 UTC and are the generic 400 from 2027-04-01; v2 links keep working', async () => {
+  const at = (iso) => (req, f) => handleUnsubscribe(req, ENV, { fetchImpl: f, now: () => new Date(iso), log: () => {} });
+  const f = fakeFetch();
+  assert.equal(LEGACY_LINKS_UNTIL, Date.parse('2027-04-01T00:00:00Z'));
+  assert.equal((await at('2027-03-31T23:59:59Z')(new Request(goodUrl, { method: 'POST' }), f)).status, 200);
+  resetRateLimit();
+  assert.equal((await at('2027-04-01T00:00:00Z')(new Request(goodUrl, { method: 'POST' }), f)).status, 400);
+  assert.equal((await at('2027-04-01T00:00:00Z')(new Request(goodUrl), f)).status, 400);
+  assert.equal((await at('2028-01-01T00:00:00Z')(new Request(good2, { method: 'POST' }), f)).status, 200);
+  assert.deepEqual(f.calls.map((c) => JSON.parse(c.init.body)[0].scope), ['all', 'mm']);
+});
+
+test('v2 pages are ASCII only and never show the full email', async () => {
+  const f = fakeFetch();
+  for (const r of [await run(new Request(good2), ENV, f), await run(new Request(good2, { method: 'POST' }), ENV, f), await run(new Request(link2(g2.e, g2.list, g2.s, '&scope=all'), { method: 'POST' }), ENV, f)]) {
+    const t = await r.text();
+    assert.doesNotMatch(t, /[^\x00-\x7f]/);
+    assert.ok(!t.includes(g2.normalized));
+  }
 });

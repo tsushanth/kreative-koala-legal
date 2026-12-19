@@ -90,5 +90,29 @@
       "s": "MUd0wqYeSXzGSdkqFot_md5jsFavl6bqJOPDdFkntbM",
       "url": "https://kreativekoala.llc/unsubscribe?e=Z3JhY2VAZXhhbXBsZS5jb20&l=sy&s=MUd0wqYeSXzGSdkqFot_md5jsFavl6bqJOPDdFkntbM"
     }
-  ]
+  ],
+  "vectors_v2": [
+    {
+      "email": "alice@example.com",
+      "normalized": "alice@example.com",
+      "list": "mm",
+      "e": "YWxpY2VAZXhhbXBsZS5jb20",
+      "s": "jC1CmnLx0YmcZCxUzAkFj9J7Rp2f4YzczPNZCEDQpnc"
+    },
+    {
+      "email": "bob.smith+news@example.com",
+      "normalized": "bob.smith+news@example.com",
+      "list": "sa",
+      "e": "Ym9iLnNtaXRoK25ld3NAZXhhbXBsZS5jb20",
+      "s": "IBRTmaeTHAfSETyrrg74AvnVO2nBJusLGt1zDhdlfb8"
+    },
+    {
+      "email": "carol_d-e@sub.example.org",
+      "normalized": "carol_d-e@sub.example.org",
+      "list": "rv",
+      "e": "Y2Fyb2xfZC1lQHN1Yi5leGFtcGxlLm9yZw",
+      "s": "oOWyYTSFcU2_HPxdpEeEvErVrqvML7kaVWZuYh4Q05U"
+    }
+  ],
+  "notes_v2": "v2 links: s = base64url(HMAC-SHA256(secret, \"v2|\" + list + \"|\" + normalized)), link carries &v=2. Computed with Python hmac, independent of the Worker."
 }

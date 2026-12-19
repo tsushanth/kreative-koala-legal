@@ -172,7 +172,28 @@ export async function countSince(base, auth, sinceIso, fetchImpl) {
 /**
  * The route. env: SUPABASE_URL, SUPABASE_SERVICE_KEY, FEEDBACK_IP_SALT (secrets), FEEDBACK_RL (optional rate limiter).
  */
-export async function handleFeedback(request, env, { fetchImpl = fetch, nowMs = () => Date.now() } = {}) {
+// CORS for our own extensions only: the rating card's "Enjoying?" answer is posted from the extension popup / side panel
+// (origin chrome-extension://<id>), which has no host permission for this site. Only ids in EXTENSION_IDS get the
+// headers (and a 204 to the preflight); every other origin is answered exactly as before.
+const EXT_ORIGIN_RE = /^chrome-extension:\/\/([a-p]{32})$/;
+export function extensionCors(origin) {
+  const m = EXT_ORIGIN_RE.exec(origin || '');
+  if (!m || !EXTENSION_IDS.has(m[1])) return null;
+  return { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'POST', 'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Max-Age': '86400', Vary: 'Origin' };
+}
+
+export async function handleFeedback(request, env, opts = {}) {
+  const cors = extensionCors(request.headers.get('Origin'));
+  if (cors && request.method === 'OPTIONS') return reply(204, cors);
+  const res = await handleFeedbackInner(request, env, opts);
+  if (!cors) return res;
+  const headers = new Headers(res.headers);
+  for (const [k, v] of Object.entries(cors)) headers.set(k, v);
+  return new Response(res.body, { status: res.status, headers });
+}
+
+async function handleFeedbackInner(request, env, { fetchImpl = fetch, nowMs = () => Date.now() } = {}) {
   if (request.method !== 'POST') return reply(405, { Allow: 'POST' });
   if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_KEY || !env.FEEDBACK_IP_SALT) {
     console.error('feedback: not configured');

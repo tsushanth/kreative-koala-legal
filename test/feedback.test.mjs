@@ -266,3 +266,28 @@ test('/uninstalled is served as a page with the CSP (assets binding)', async () 
   assert.match(res.headers.get('content-security-policy'), /script-src 'self'/);
   assert.match(res.headers.get('content-security-policy'), /connect-src 'self'/);
 });
+
+// ---- CORS for our extensions (rating card in the popup / side panel) ----
+import { extensionCors } from '../src/feedback.mjs';
+test('extensionCors: only our extension ids get CORS headers', () => {
+  assert.equal(extensionCors('chrome-extension://plghflfobpneelpjmmomlpnmaeldiioa')['Access-Control-Allow-Origin'], 'chrome-extension://plghflfobpneelpjmmomlpnmaeldiioa');
+  assert.equal(extensionCors('chrome-extension://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'), null);
+  assert.equal(extensionCors('https://evil.example'), null);
+  assert.equal(extensionCors(null), null);
+});
+test('handleFeedback: preflight from our extension is 204 with CORS; from others still 405', async () => {
+  const env = { SUPABASE_URL: 'https://x.supabase.co', SUPABASE_SERVICE_KEY: 'k', FEEDBACK_IP_SALT: 's' };
+  const ok = await handleFeedback(new Request('https://kreativekoala.llc/api/feedback', { method: 'OPTIONS', headers: { Origin: 'chrome-extension://pfoeoaeneabfdhdiibejegemmfcdlgij' } }), env);
+  assert.equal(ok.status, 204);
+  assert.equal(ok.headers.get('Access-Control-Allow-Origin'), 'chrome-extension://pfoeoaeneabfdhdiibejegemmfcdlgij');
+  assert.equal(ok.headers.get('Access-Control-Allow-Headers'), 'Content-Type');
+  const other = await handleFeedback(new Request('https://kreativekoala.llc/api/feedback', { method: 'OPTIONS', headers: { Origin: 'https://evil.example' } }), env);
+  assert.equal(other.status, 405);
+  assert.equal(other.headers.get('Access-Control-Allow-Origin'), null);
+});
+test('handleFeedback: a POST from our extension carries the CORS header on the answer', async () => {
+  const env = { SUPABASE_URL: 'https://x.supabase.co', SUPABASE_SERVICE_KEY: 'k', FEEDBACK_IP_SALT: 's' };
+  const res = await handleFeedback(new Request('https://kreativekoala.llc/api/feedback', { method: 'POST', headers: { Origin: 'chrome-extension://pfoeoaeneabfdhdiibejegemmfcdlgij', 'Content-Type': 'text/plain' }, body: '{}' }), env);
+  assert.equal(res.status, 400);
+  assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'chrome-extension://pfoeoaeneabfdhdiibejegemmfcdlgij');
+});

@@ -17,7 +17,7 @@ Content-Type: application/json
 | 400 | not JSON / not `application/json`, package not allowed, a field missing or of the wrong type or shape |
 | 405 | not POST |
 | 413 | body over 16 KB |
-| 429 | more than 10 requests a minute from one caller (any outcome counts) |
+| 429 | more than 10 requests a minute from one caller (any outcome counts), or 5,000 rows already stored this UTC day across all apps (`DAILY_CAP`; `Retry-After` = seconds to UTC midnight) |
 | 503 | storage not configured or Supabase refused the insert |
 
 Apps fire and forget. No CORS (apps are not browsers). Unknown extra fields are ignored.
@@ -36,6 +36,16 @@ The Worker writes with the existing secrets `SUPABASE_URL` + `SUPABASE_SERVICE_K
 The raw IP is never stored: `ip_hash` = first 32 hex chars of HMAC-SHA256(`FEEDBACK_IP_SALT`, "feedback|" + IP).
 `FEEDBACK_IP_SALT` is a Worker secret (random 32 bytes, added 2026-12-19, value not recorded anywhere). The same hash
 is the key for the platform rate limiter binding `FEEDBACK_RL` (wrangler.toml, 10 a minute).
+
+Daily cap: before each insert the Worker asks Supabase for the number of rows created since 00:00 UTC
+(HEAD + `Prefer: count=exact`, index `app_feedback_created_idx`, added 2026-12-19). At 5,000 or more it returns 429
+and stores nothing. It is a soft cap (simultaneous posts can overshoot by a few); if the count request fails the
+insert is still tried.
+
+Retention: the privacy policy (section 31, "Enjoying the app?" card) says answers are kept for up to 24 months. Nothing
+deletes old rows automatically yet (pg_cron is not enabled in this project and the Worker has no cron trigger). Before
+2028-12-19 add a purge, e.g. `delete from public.app_feedback where created_at < now() - interval '24 months'`.
+Deletion requests by email: find the row by package, day and text, then delete it by id.
 
 ## Reading
 

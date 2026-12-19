@@ -21,21 +21,30 @@ private ops repo, `harness/lib/unsubscribe/`).
 
 ## Link format
 
+Current (v2, from 2026-12-18; per-app plus global opt-out, owner decision 2026-12-18):
+
 ```
-https://kreativekoala.llc/unsubscribe?e=<base64url(email, trimmed + lowercased)>&l=<list id>&s=<base64url(HMAC-SHA256(UNSUB_SECRET, list + "|" + email))>
+https://kreativekoala.llc/unsubscribe?e=<base64url(email, trimmed + lowercased)>&l=<list id>&v=2&s=<base64url(HMAC-SHA256(UNSUB_SECRET, "v2|" + list + "|" + email))>
 ```
+
+Legacy (v1, no `v=`): `s = base64url(HMAC-SHA256(UNSUB_SECRET, list + "|" + email))`. Accepted until 2027-03-31 UTC
+(`LEGACY_LINKS_UNTIL`), always as a global opt-out, exactly as before; from 2027-04-01 it gets the generic 400 page.
+The `v2|` prefix means a v1 signature can never be presented as a v2 link (or the reverse).
 
 * base64url: RFC 4648 section 5 alphabet, no `=` padding. The Worker accepts only the canonical encoding.
 * `email` in the MAC input is the lowercased, trimmed address. `list` is the list id, then a literal `|`.
-* Golden vectors shared with the sender libraries live in `test/vectors.json`. Every implementation (this Worker, the
+* Golden vectors shared with the sender libraries live in `test/vectors.json` (`vectors` for v1, `vectors_v2` for v2). Every implementation (this Worker, the
   Node and Python signers) must reproduce them byte for byte.
 
 ## Behaviour
 
 | Request | Result |
 |---|---|
-| `GET` valid link | Confirmation page with an Unsubscribe button. Never writes (mail scanners and Apple Mail privacy prefetch GET links). |
-| `POST` valid link (form button, or RFC 8058 body `List-Unsubscribe=One-Click`) | Inserts `(email, 'unsubscribed', 'one-click link <list> <YYYY-MM-DD>')`, shows a confirmation. Idempotent: `INSERT ... ON CONFLICT DO NOTHING` through PostgREST (`Prefer: resolution=ignore-duplicates`, no `on_conflict` column, so the primary key and any other unique index arbitrate), so a repeat or a race is still success. The body is not read. |
+| `GET` valid v2 link | Confirmation page with two buttons: "Stop <App> emails" and "Stop all our emails". Never writes (mail scanners and Apple Mail privacy prefetch GET links). |
+| `GET` valid v1 link | Confirmation page with one "Stop all our emails" button (v1 was always global). Never writes. |
+| `POST` valid v2 link without `scope` (RFC 8058 body `List-Unsubscribe=One-Click` from the `List-Unsubscribe` header, or the first button) | Per-app: inserts `(email, scope=<list id>, 'unsubscribed', 'one-click link v2 <list> <YYYY-MM-DD>')`. The done page offers "Stop all our emails". |
+| `POST` valid v2 link with `&scope=all` in the query (second button) | Global: inserts `scope='all'`. `scope=<own list id>` is per-app; any other `scope` value is the generic 400. |
+| `POST` valid v1 link (until 2027-03-31) | Global: inserts `scope='all'`, as before. A `scope=` other than `all` is the generic 400. Idempotent: `INSERT ... ON CONFLICT DO NOTHING` through PostgREST (`Prefer: resolution=ignore-duplicates`, no `on_conflict` column, so the primary key and any other unique index arbitrate), so a repeat or a race is still success. The body is not read. |
 | Any bad link (missing or unknown list, tampered email, bad signature, garbage) | The same generic 400 page for every cause (no enumeration). No database call. |
 | Backend unavailable or misconfigured | 503 with a "reply unsubscribe" fallback line; never reported as success. A missing or short `UNSUB_SECRET` fails closed. |
 | Other methods | 405 |
@@ -45,8 +54,13 @@ only a list id, an outcome and the first 8 hex characters of SHA-256(email). Rat
 memory: 10 failed signatures per IP per minute, 120 requests per IP per minute (failures are limited tightly,
 successes loosely, because mailbox providers' one-click POSTs can share IPs).
 
-Suppression is global in v1: every list id maps to the same table, and sender audience queries exclude by address only.
-Unsubscribing from one list therefore suppresses all lists. The list id is kept in `notes`.
+Scope (since 2026-12-18, migration `migrations/2026-12-18-suppression-scope.sql`): the table key is `(email, scope)`.
+`scope = 'all'` is a global opt-out; `scope = <list id>` stops only that app. Every row that existed before the
+migration became `'all'`, so nobody was re-subscribed. Writers that do not send `scope` (Resend webhook bounces and
+complaints, the old per-app Workers) get the default `'all'`.
+
+**Sender rule:** suppress an address for app X when a row exists with `scope = 'all'` or `scope = <X's list id>`.
+A sender that still ignores `scope` treats a per-app opt-out as global: that over-suppresses, which is safe.
 
 ## Secrets (set after the PR is merged, or before: secrets are per Worker, not per version)
 

@@ -1,6 +1,7 @@
 // Thin wrapper around the static assets: HTTP -> HTTPS, security headers, /account-deletion alias,
 // the signed one-click /unsubscribe route (src/unsubscribe.mjs; docs/unsubscribe/README.md) and the anonymous
-// once-a-day extension usage count /v1/ext-ping (src/extping.mjs; docs/ext-ping/README.md).
+// once-a-day extension usage count /v1/ext-ping (src/extping.mjs; docs/ext-ping/README.md), and CORS on /changelog/*
+// (changelog/README.md).
 import { handleUnsubscribe, isUnsubscribePath } from './src/unsubscribe.mjs';
 import { handleExtPing, isExtPingPath } from './src/extping.mjs';
 
@@ -40,6 +41,11 @@ export default {
     headers.set('X-Content-Type-Options', 'nosniff');
     headers.set('X-Frame-Options', 'DENY');
     headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+    if (url.pathname.startsWith('/changelog/')) {
+      // Changelog feeds are read by web apps and extensions on other origins; short cache so a new entry shows within minutes.
+      headers.set('Access-Control-Allow-Origin', '*');
+      headers.set('Cache-Control', 'public, max-age=300');
+    }
     if ((headers.get('Content-Type') || '').startsWith('text/html')) {
       headers.set('Content-Security-Policy', CSP);
     }

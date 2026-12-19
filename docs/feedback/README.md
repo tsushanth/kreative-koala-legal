@@ -8,8 +8,12 @@ Code: `src/feedback.mjs` (route) and `src/feedback-purge.mjs` (daily retention p
 ```
 POST https://kreativekoala.llc/api/feedback
 Content-Type: application/json
-{"package": str, "versionName": str, "versionCode": int, "locale": str, "answer": "yes"|"no", "text": str|null}
+{"package": str, "versionName": str, "versionCode": int, "locale": str, "answer": "yes"|"no", "text": str|null, "placement": str}
 ```
+
+`placement` (optional, added 2026-12-19) says where in the app the question was shown, e.g. `after_export` or
+`settings`: lowercase letters, digits and `_`, 1 to 40 characters. It never causes a 400: missing or null is stored as
+null (app versions sent before placement existed), any other invalid value is stored as `unknown`.
 
 | Status | When |
 |---|---|
@@ -54,6 +58,7 @@ Deletion requests by email: find the row by package, day and text, then delete i
 
 ## Reading
 
-- `node scripts/feedback.mjs [--days 7] [--package <id>] [--all] [--json]`: per-app yes/no counts and the "No" texts.
+- `node scripts/feedback.mjs [--days 7] [--package <id>] [--placement <name>] [--all] [--json]`: yes/no counts per app
+  and placement, and the "No" texts with their placement. `--placement none` shows rows without one.
   Key from the macOS Keychain entry `OUTREACH_SUPABASE_KEY` (or that env var); never printed.
 - Supabase dashboard: project mlofjzlmncgnhxbiuemf > Table Editor > `app_feedback`.

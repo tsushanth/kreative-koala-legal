@@ -1,7 +1,7 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { handleFeedback, validate, cleanText, packageAllowed, hashIp, _resetMemoryLimit, MAX_TEXT_CHARS, DAILY_CAP, utcDayStart } from '../src/feedback.mjs';
+import { handleFeedback, validate, cleanText, cleanPlacement, packageAllowed, hashIp, _resetMemoryLimit, MAX_TEXT_CHARS, DAILY_CAP, utcDayStart } from '../src/feedback.mjs';
 import worker from '../worker.js';
 
 const URL_ = 'https://kreativekoala.llc/api/feedback';
@@ -41,7 +41,8 @@ test('valid answer: 204, one insert with snake_case columns, salted ip hash, no 
   assert.equal(f.calls[0].url, 'https://example.supabase.co/rest/v1/app_feedback');
   assert.equal(f.calls[0].init.headers.Prefer, 'return=minimal');
   const b = f.calls[0].body;
-  assert.deepEqual(Object.keys(b).sort(), ['answer', 'ip_hash', 'locale', 'package', 'text', 'version_code', 'version_name']);
+  assert.deepEqual(Object.keys(b).sort(), ['answer', 'ip_hash', 'locale', 'package', 'placement', 'text', 'version_code', 'version_name']);
+  assert.equal(b.placement, null);
   assert.equal(b.ip_hash, await hashIp('203.0.113.7', 'salt'));
   assert.match(b.ip_hash, /^[0-9a-f]{32}$/);
   assert.ok(!JSON.stringify(b).includes('203.0.113.7'));
@@ -149,4 +150,50 @@ test('daily cap: a failed count does not block the insert (fail open); bad input
   assert.equal((await handleFeedback(post({ ...good, answer: 'maybe' }, { ip: '192.0.2.73' }), ENV, { fetchImpl: g })).status, 400);
   assert.equal(g.counts.length, 0);
   assert.equal(utcDayStart(Date.parse('2026-12-31T23:59:59Z')), '2026-12-31T00:00:00Z');
+});
+
+test('placement: valid is stored as sent', async () => {
+  for (const p of ['after_export', 'settings', 'a', 'x'.repeat(40), 'step_2']) {
+    _resetMemoryLimit();
+    const f = fakeFetch();
+    const res = await handleFeedback(post({ ...good, placement: p }), ENV, { fetchImpl: f });
+    assert.equal(res.status, 204, p);
+    assert.equal(f.calls[0].body.placement, p);
+  }
+});
+
+test('placement: invalid is stored as "unknown", never a 400', async () => {
+  for (const p of ['After_Export', 'after-export', 'x'.repeat(41), '', ' settings', 'a b', 42, true, {}, ['settings'], 'café']) {
+    _resetMemoryLimit();
+    const f = fakeFetch();
+    const res = await handleFeedback(post({ ...good, placement: p }), ENV, { fetchImpl: f });
+    assert.equal(res.status, 204, JSON.stringify(p));
+    assert.equal(f.calls.length, 1);
+    assert.equal(f.calls[0].body.placement, 'unknown', JSON.stringify(p));
+  }
+});
+
+test('placement: missing or null is stored as null (older app versions)', async () => {
+  const { placement, ...noPlacement } = { ...good, placement: 'x' };
+  for (const b of [noPlacement, { ...good, placement: null }]) {
+    _resetMemoryLimit();
+    const f = fakeFetch();
+    assert.equal((await handleFeedback(post(b), ENV, { fetchImpl: f })).status, 204);
+    assert.equal(f.calls[0].body.placement, null);
+  }
+  assert.equal(cleanPlacement(undefined), null);
+  assert.equal(cleanPlacement('home'), 'home');
+  assert.equal(cleanPlacement('Home'), 'unknown');
+});
+
+test('placement: an invalid placement does not rescue an otherwise bad body', async () => {
+  const f = fakeFetch();
+  assert.equal((await handleFeedback(post({ ...good, answer: 'maybe', placement: 'settings' }), ENV, { fetchImpl: f })).status, 400);
+  assert.equal(f.calls.length, 0);
+});
+
+test('privacy section 31 says where the question was shown is sent', () => {
+  const html = readFileSync(new URL('../privacy.html', import.meta.url), 'utf8');
+  const sec = html.slice(html.indexOf('id="enjoying-card"'), html.indexOf('id="laneready"'));
+  assert.match(sec, /where in the app the question was shown/);
 });

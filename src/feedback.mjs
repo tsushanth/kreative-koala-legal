@@ -2,7 +2,11 @@
 // "What could be better?" text).
 //
 //   POST application/json {"package": str, "versionName": str, "versionCode": int, "locale": str,
-//                          "answer": "yes"|"no", "text": str|null}
+//                          "answer": "yes"|"no", "text": str|null, "placement": str (optional)}
+//
+// placement: where in the app the question was shown (e.g. "after_export"), ^[a-z0-9_]{1,40}$. Optional and never a
+// reason to reject: missing or null is stored as null (app versions from before placement), anything else that breaks the
+// pattern is stored as "unknown", so no app version loses an answer over it.
 //
 // Answers: 204 stored | 400 bad input | 405 wrong method | 413 too large | 429 rate limited or daily cap reached |
 // 503 storage failed.
@@ -15,7 +19,8 @@
 // MAX_ROWS_PER_DAY, so a flood from many addresses cannot fill the table. Before each insert the Worker asks Supabase
 // for today's row count (HEAD + Prefer: count=exact, index app_feedback_created_idx); at or over the cap the answer is
 // 429 and nothing is stored. Soft cap: concurrent posts can overshoot by a few. If the count fails, the insert is tried.
-// Unknown extra fields are ignored so a newer library cannot lose answers; the six contract fields are validated.
+// Unknown extra fields are ignored so a newer library cannot lose answers; the six contract fields are validated
+// (placement is optional and is never a reason for a 400, see above).
 // Reading: scripts/feedback.mjs, or the Supabase table editor. Docs: docs/feedback/README.md.
 
 export const MAX_BODY_BYTES = 16 * 1024;
@@ -23,6 +28,8 @@ export const MAX_TEXT_CHARS = 2000;
 export const RATE_LIMIT_PER_MIN = 10;
 export const TABLE = 'app_feedback';
 export const DAILY_CAP = 5000;
+export const PLACEMENT_RE = /^[a-z0-9_]{1,40}$/;
+export const PLACEMENT_UNKNOWN = 'unknown';
 
 /** Start of the UTC day containing nowMs, as an ISO timestamp (YYYY-MM-DDT00:00:00Z). */
 export const utcDayStart = (nowMs) => `${new Date(nowMs).toISOString().slice(0, 10)}T00:00:00Z`;
@@ -54,6 +61,12 @@ export function cleanText(text) {
   return chars.length > MAX_TEXT_CHARS ? chars.slice(0, MAX_TEXT_CHARS).join('').trimEnd() : cleaned;
 }
 
+/** Pure: missing/null placement is null; a valid one is kept; anything else becomes "unknown". Never rejects. */
+export function cleanPlacement(placement) {
+  if (placement === undefined || placement === null) return null;
+  return typeof placement === 'string' && PLACEMENT_RE.test(placement) ? placement : PLACEMENT_UNKNOWN;
+}
+
 /** Pure: the row to store (without ip_hash), or null when the input breaks the contract. */
 export function validate(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
@@ -67,7 +80,7 @@ export function validate(input) {
   if (answer !== 'yes' && answer !== 'no') return null;
   const text = cleanText(input.text);
   if (text === undefined) return null;
-  return { package: pkg, version_name: vName, version_code: versionCode, locale, answer, text };
+  return { package: pkg, version_name: vName, version_code: versionCode, locale, answer, text, placement: cleanPlacement(input.placement) };
 }
 
 /** HMAC-SHA256(salt, ip) as 32 hex chars. */

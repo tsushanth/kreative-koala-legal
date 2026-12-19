@@ -2,9 +2,11 @@
 // the signed one-click /unsubscribe route (src/unsubscribe.mjs; docs/unsubscribe/README.md) and the anonymous
 // once-a-day extension usage count /v1/ext-ping (src/extping.mjs; docs/ext-ping/README.md), and CORS on /changelog/*
 // (changelog/README.md), and the in-app feedback endpoint /api/feedback (src/feedback.mjs; docs/feedback/README.md).
+// scheduled: the daily cron in wrangler.toml [triggers] deletes app_feedback rows older than 24 months (src/feedback-purge.mjs).
 import { handleUnsubscribe, isUnsubscribePath } from './src/unsubscribe.mjs';
 import { handleExtPing, isExtPingPath } from './src/extping.mjs';
 import { handleFeedback, isFeedbackPath } from './src/feedback.mjs';
+import { purgeOldFeedback } from './src/feedback-purge.mjs';
 
 const CSP = [
   "default-src 'self'",
@@ -54,5 +56,12 @@ export default {
       headers.set('Content-Security-Policy', CSP);
     }
     return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+  },
+
+  // Cron Triggers (wrangler.toml [triggers]). One cron today: "17 9 * * *" = the app_feedback retention purge.
+  // A failed purge throws so the run shows as an error in the dashboard's Cron events; tomorrow's run retries.
+  async scheduled(controller, env, ctx) {
+    const result = await purgeOldFeedback(env);
+    if (!result.ok) throw new Error('feedback-purge failed');
   },
 };

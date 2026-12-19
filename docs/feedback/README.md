@@ -1,7 +1,7 @@
 # In-app feedback (`/api/feedback`)
 
 The shared "Enjoying <App>? Yes / No" card in our Android apps (on No: "What could be better?") posts here.
-Code: `src/feedback.mjs`, wired in `worker.js`. Tests: `test/feedback.test.mjs`.
+Code: `src/feedback.mjs` (route) and `src/feedback-purge.mjs` (daily retention purge), wired in `worker.js`. Tests: `test/feedback.test.mjs`, `test/feedback-purge.test.mjs`.
 
 ## Contract
 
@@ -42,9 +42,14 @@ Daily cap: before each insert the Worker asks Supabase for the number of rows cr
 and stores nothing. It is a soft cap (simultaneous posts can overshoot by a few); if the count request fails the
 insert is still tried.
 
-Retention: the privacy policy (section 31, "Enjoying the app?" card) says answers are kept for up to 24 months. Nothing
-deletes old rows automatically yet (pg_cron is not enabled in this project and the Worker has no cron trigger). Before
-2028-12-19 add a purge, e.g. `delete from public.app_feedback where created_at < now() - interval '24 months'`.
+Retention: the privacy policy (section 31, "Enjoying the app?" card) says answers are kept for up to 24 months. The
+purge is automatic (since 2026-12-19): the Worker's cron trigger `17 9 * * *` (daily 09:17 UTC, `wrangler.toml`
+`[triggers]`) runs the `scheduled` handler in `worker.js`, which calls `src/feedback-purge.mjs`:
+`DELETE /rest/v1/app_feedback?created_at=lt.<now minus 24 calendar months>` with the same `SUPABASE_URL` +
+`SUPABASE_SERVICE_KEY` secrets (pg_cron is not enabled in this project, so the purge lives in the Worker). It logs
+`feedback-purge: deleted N row(s) older than <cutoff>` (Workers Logs / `npx wrangler tail`); a failed run throws, so it
+shows as an error under the Worker's Cron events, and the next day's run retries. Tests: `test/feedback-purge.test.mjs`.
+If more crons are added, put them in the same `crons` list and branch on `controller.cron` in `scheduled`.
 Deletion requests by email: find the row by package, day and text, then delete it by id.
 
 ## Reading

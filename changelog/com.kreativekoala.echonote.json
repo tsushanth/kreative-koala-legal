@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 63,
+      "versionName": "1.15.14",
+      "date": "2026-12-19",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Recordings that have sound are no longer reported as having no audio when you transcribe them.",
+          "The subscription check tries Google Play again by itself when it is slow to answer."
+        ]
+      }
+    },
+    {
       "versionCode": 62,
       "versionName": "1.15.13",
       "date": "2026-12-16",

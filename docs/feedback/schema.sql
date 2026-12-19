@@ -1,0 +1,16 @@
+-- public.app_feedback, Supabase project mlofjzlmncgnhxbiuemf (outreach / SummaryAI). Applied 2026-12-19 as migration "app_feedback".
+create table if not exists public.app_feedback (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  package text not null check (char_length(package) between 3 and 128),
+  version_name text not null check (char_length(version_name) <= 64),
+  version_code integer not null check (version_code >= 0),
+  locale text not null check (char_length(locale) <= 35),
+  answer text not null check (answer in ('yes','no')),
+  text text check (text is null or char_length(text) <= 2000),
+  ip_hash text check (ip_hash is null or char_length(ip_hash) <= 64)
+);
+comment on table public.app_feedback is 'In-app "Enjoying <App>?" answers, written by the kreativekoala.llc Worker (/api/feedback) with the service key. ip_hash is a salted HMAC of the caller IP; the raw IP is never stored.';
+create index if not exists app_feedback_package_created_idx on public.app_feedback (package, created_at desc);
+alter table public.app_feedback enable row level security;  -- no policies: only the service key can read or write
+revoke all on public.app_feedback from anon, authenticated;

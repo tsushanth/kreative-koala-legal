@@ -1,0 +1,115 @@
+import { test, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { handleFeedback, validate, cleanText, packageAllowed, hashIp, _resetMemoryLimit, MAX_TEXT_CHARS } from '../src/feedback.mjs';
+import worker from '../worker.js';
+
+const URL_ = 'https://kreativekoala.llc/api/feedback';
+const good = { package: 'com.kreativekoala.riddleverse', versionName: '201.3', versionCode: 2013, locale: 'en-US', answer: 'no', text: 'More levels' };
+const ENV = { SUPABASE_URL: 'https://example.supabase.co/', SUPABASE_SERVICE_KEY: 'svc', FEEDBACK_IP_SALT: 'salt' };
+
+function fakeFetch(status = 201) {
+  const calls = [];
+  const f = async (url, init) => { calls.push({ url, init, body: JSON.parse(init.body) }); return new Response(null, { status }); };
+  f.calls = calls;
+  return f;
+}
+const post = (body, { ip = '203.0.113.7', ctype = 'application/json' } = {}) => new Request(URL_, {
+  method: 'POST',
+  headers: { 'content-type': ctype, 'CF-Connecting-IP': ip },
+  body: typeof body === 'string' ? body : JSON.stringify(body),
+});
+
+beforeEach(() => _resetMemoryLimit());
+
+test('valid answer: 204, one insert with snake_case columns, salted ip hash, no raw IP', async () => {
+  const f = fakeFetch();
+  const res = await handleFeedback(post(good), ENV, { fetchImpl: f });
+  assert.equal(res.status, 204);
+  assert.equal(res.headers.get('access-control-allow-origin'), null);
+  assert.equal(f.calls.length, 1);
+  assert.equal(f.calls[0].url, 'https://example.supabase.co/rest/v1/app_feedback');
+  assert.equal(f.calls[0].init.headers.Prefer, 'return=minimal');
+  const b = f.calls[0].body;
+  assert.deepEqual(Object.keys(b).sort(), ['answer', 'ip_hash', 'locale', 'package', 'text', 'version_code', 'version_name']);
+  assert.equal(b.ip_hash, await hashIp('203.0.113.7', 'salt'));
+  assert.match(b.ip_hash, /^[0-9a-f]{32}$/);
+  assert.ok(!JSON.stringify(b).includes('203.0.113.7'));
+  assert.notEqual(await hashIp('203.0.113.7', 'other'), b.ip_hash);
+});
+
+test('through worker.js the route is reached', async () => {
+  const res = await worker.fetch(new Request(URL_, { method: 'GET' }), ENV);
+  assert.equal(res.status, 405);
+});
+
+test('bad input is 400 and not stored', async () => {
+  const bad = [
+    { ...good, package: 'com.evil.app' },
+    { ...good, package: 'com.kreativekoala' },
+    { ...good, answer: 'maybe' },
+    { ...good, versionCode: '12' },
+    { ...good, versionCode: 1.5 },
+    { ...good, versionCode: -1 },
+    { ...good, versionName: '' },
+    { ...good, versionName: 'x'.repeat(65) },
+    { ...good, locale: 'not a locale' },
+    { ...good, text: 42 },
+    { package: good.package },
+    [good],
+  ];
+  for (const b of bad) {
+    const f = fakeFetch();
+    const res = await handleFeedback(post(b, { ip: `198.51.100.${bad.indexOf(b)}` }), ENV, { fetchImpl: f });
+    assert.equal(res.status, 400, JSON.stringify(b));
+    assert.equal(f.calls.length, 0);
+  }
+  const f = fakeFetch();
+  assert.equal((await handleFeedback(post('{not json', { ip: '198.51.100.200' }), ENV, { fetchImpl: f })).status, 400);
+  assert.equal((await handleFeedback(post(good, { ip: '198.51.100.201', ctype: 'text/plain' }), ENV, { fetchImpl: f })).status, 400);
+  assert.equal(f.calls.length, 0);
+});
+
+test('text: control characters stripped, capped at 2000, empty becomes null, missing is null', () => {
+  assert.equal(cleanText('a\u0000b\u0007c\u202Ed\r\ne\tf'), 'abcd\ne\tf');
+  assert.equal(cleanText('   \u0001  '), null);
+  assert.equal(cleanText(null), null);
+  assert.equal(Array.from(cleanText('😀'.repeat(2500))).length, MAX_TEXT_CHARS);
+  const { text, ...noText } = good;
+  assert.equal(validate(noText).text, null);
+  assert.equal(validate({ ...good, extra: 1 }).package, good.package); // unknown fields ignored
+});
+
+test('allowlist covers the required ids and every changelog feed', () => {
+  for (const p of ['com.kreativekoala.riddleverse', 'com.listenai', 'com.listenai.describe', 'com.appfactory.calcmasterpro', 'com.voxkey.ime',
+    'com.securevox.app', 'com.leanhealthmd.leanhealth', 'com.launcher.ai', 'ai.simplyapply.app']) assert.ok(packageAllowed(p), p);
+  for (const p of ['com.voxkey.ime2', 'com.launcher', 'org.kreativekoala.x', 'com.kreativekoala.', 'COM.listenai']) assert.ok(!packageAllowed(p), p);
+  const dir = new URL('../changelog/', import.meta.url);
+  for (const f of readdirSync(dir).filter((n) => n.endsWith('.json'))) {
+    const pkg = JSON.parse(readFileSync(new URL(f, dir), 'utf8')).package;
+    assert.ok(packageAllowed(pkg), `changelog ${f} package ${pkg} not allowed`);
+  }
+});
+
+test('rate limit: 11th request in a minute from one IP is 429 (memory fallback)', async () => {
+  const f = fakeFetch();
+  const statuses = [];
+  for (let i = 0; i < 12; i++) statuses.push((await handleFeedback(post(good, { ip: '192.0.2.9' }), ENV, { fetchImpl: f, nowMs: () => 1_000_000 + i })).status);
+  assert.deepEqual(statuses, [...Array(10).fill(204), 429, 429]);
+  assert.equal((await handleFeedback(post(good, { ip: '192.0.2.10' }), ENV, { fetchImpl: f, nowMs: () => 1_000_020 })).status, 204);
+  assert.equal((await handleFeedback(post(good, { ip: '192.0.2.9' }), ENV, { fetchImpl: f, nowMs: () => 1_061_000 })).status, 204);
+});
+
+test('platform limiter is keyed by the ip hash, not the raw IP', async () => {
+  const keys = [];
+  const env = { ...ENV, FEEDBACK_RL: { limit: async ({ key }) => { keys.push(key); return { success: false }; } } };
+  const res = await handleFeedback(post(good), env, { fetchImpl: fakeFetch() });
+  assert.equal(res.status, 429);
+  assert.equal(keys[0], await hashIp('203.0.113.7', 'salt'));
+});
+
+test('oversized body 413; storage failure 503; missing config 503', async () => {
+  assert.equal((await handleFeedback(post({ ...good, text: 'x'.repeat(20000) }), ENV, { fetchImpl: fakeFetch() })).status, 413);
+  assert.equal((await handleFeedback(post(good, { ip: '192.0.2.50' }), ENV, { fetchImpl: fakeFetch(500) })).status, 503);
+  assert.equal((await handleFeedback(post(good, { ip: '192.0.2.51' }), { SUPABASE_URL: 'x' }, { fetchImpl: fakeFetch() })).status, 503);
+});

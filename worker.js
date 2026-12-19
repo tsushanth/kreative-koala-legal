@@ -1,9 +1,10 @@
 // Thin wrapper around the static assets: HTTP -> HTTPS, security headers, /account-deletion alias,
 // the signed one-click /unsubscribe route (src/unsubscribe.mjs; docs/unsubscribe/README.md) and the anonymous
 // once-a-day extension usage count /v1/ext-ping (src/extping.mjs; docs/ext-ping/README.md), and CORS on /changelog/*
-// (changelog/README.md).
+// (changelog/README.md), and the in-app feedback endpoint /api/feedback (src/feedback.mjs; docs/feedback/README.md).
 import { handleUnsubscribe, isUnsubscribePath } from './src/unsubscribe.mjs';
 import { handleExtPing, isExtPingPath } from './src/extping.mjs';
+import { handleFeedback, isFeedbackPath } from './src/feedback.mjs';
 
 const CSP = [
   "default-src 'self'",
@@ -34,6 +35,9 @@ export default {
     }
     if (isExtPingPath(url.pathname)) {
       return handleExtPing(request, env);
+    }
+    if (isFeedbackPath(url.pathname)) {
+      return handleFeedback(request, env);
     }
     const res = await env.ASSETS.fetch(request);
     const headers = new Headers(res.headers);

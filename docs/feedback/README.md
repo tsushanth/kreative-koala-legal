@@ -8,8 +8,21 @@ Code: `src/feedback.mjs` (route) and `src/feedback-purge.mjs` (daily retention p
 ```
 POST https://kreativekoala.llc/api/feedback
 Content-Type: application/json
-{"package": str, "versionName": str, "versionCode": int, "locale": str, "answer": "yes"|"no", "text": str|null, "placement": str}
+{"package": str, "versionName": str, "versionCode": int, "locale": str, "answer": "yes"|"no"|"uninstall", "text": str|null, "placement": str, "reasons": [str]}
 ```
+
+### Chrome extension uninstall page (added 2026-12-19)
+
+Each published Chrome extension calls `chrome.runtime.setUninstallURL("https://kreativekoala.llc/uninstalled?p=<CWS item id>&v=<version>")`
+on install and startup. Chrome opens that page after the extension is removed. `uninstalled.html` + `uninstalled.js`
+(static, no inline script) show "Sorry to see you go. What went wrong?", six checkboxes and an optional note (2000
+characters), and post only on Send: `{"package": <p>, "versionName": <v>, "versionCode": 0, "locale": navigator.language,
+"answer": "uninstall", "placement": "uninstall", "reasons": [...], "text": ...}`. The 19 CWS item ids are in
+`EXTENSION_IDS` (src/feedback.mjs) and the page's name map (a test keeps both in sync). Reason ids (`REASONS`):
+`didnt_work_on_site`, `too_slow`, `missing_feature`, `found_better`, `privacy_concern`, `only_needed_once`. `reasons` is
+optional and never causes a 400: unknown ids and duplicates are dropped, a missing, empty or non-array value is stored as
+null. Column `reasons text[]` and the widened `answer` check: migration `app_feedback_reasons`. Privacy: section 31,
+end of the "Enjoying the app?" card paragraph. A new extension needs its id in both lists before it ships the URL.
 
 `placement` (optional, added 2026-12-19) says where in the app the question was shown, e.g. `after_export` or
 `settings`: lowercase letters, digits and `_`, 1 to 40 characters. It never causes a 400: missing or null is stored as
@@ -27,7 +40,7 @@ null (app versions sent before placement existed), any other invalid value is st
 Apps fire and forget. No CORS (apps are not browsers). Unknown extra fields are ignored.
 
 Rules: package must match `com.kreativekoala.*`, `com.listenai*`, `com.appfactory.*`, `ai.simplyappl*` or be one of
-`com.voxkey.ime`, `com.securevox.app`, `com.leanhealthmd.leanhealth`, `com.launcher.ai` (a test checks every
+`com.voxkey.ime`, `com.securevox.app`, `com.leanhealthmd.leanhealth`, `com.launcher.ai`, or one of the 19 Chrome Web Store ids in `EXTENSION_IDS` (a test checks every
 `changelog/*.json` package is allowed; add new ids to `PACKAGE_EXACT`/`PACKAGE_PREFIXES`). `text` has control
 characters (except newline and tab) and bidi overrides removed, is trimmed, cut to 2000 characters, and empty becomes null.
 
@@ -58,7 +71,7 @@ Deletion requests by email: find the row by package, day and text, then delete i
 
 ## Reading
 
-- `node scripts/feedback.mjs [--days 7] [--package <id>] [--placement <name>] [--all] [--json]`: yes/no counts per app
-  and placement, and the "No" texts with their placement. `--placement none` shows rows without one.
+- `node scripts/feedback.mjs [--days 7] [--package <id>] [--placement <name>] [--all] [--json]`: yes/no/uninstall counts
+  per app and placement, uninstall reason counts per extension, and the texts with their placement and reasons. `--placement none` shows rows without one.
   Key from the macOS Keychain entry `OUTREACH_SUPABASE_KEY` (or that env var); never printed.
 - Supabase dashboard: project mlofjzlmncgnhxbiuemf > Table Editor > `app_feedback`.

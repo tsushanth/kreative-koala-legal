@@ -2,7 +2,13 @@
 // "What could be better?" text).
 //
 //   POST application/json {"package": str, "versionName": str, "versionCode": int, "locale": str,
-//                          "answer": "yes"|"no", "text": str|null, "placement": str (optional)}
+//                          "answer": "yes"|"no"|"uninstall", "text": str|null, "placement": str (optional),
+//                          "reasons": [str] (optional)}
+//
+// answer "uninstall" comes from the /uninstalled page (uninstalled.html) that our Chrome extensions open through
+// chrome.runtime.setUninstallURL; package is then the extension's Chrome Web Store id (EXTENSION_IDS), versionCode 0.
+// reasons: optional list of fixed ids (REASONS). Unknown ids, duplicates and non-strings are dropped and a missing,
+// empty or non-array value is stored as null, so a reasons problem never costs an answer.
 //
 // placement: where in the app the question was shown (e.g. "after_export"), ^[a-z0-9_]{1,40}$. Optional and never a
 // reason to reject: missing or null is stored as null (app versions from before placement), anything else that breaks the
@@ -20,7 +26,7 @@
 // for today's row count (HEAD + Prefer: count=exact, index app_feedback_created_idx); at or over the cap the answer is
 // 429 and nothing is stored. Soft cap: concurrent posts can overshoot by a few. If the count fails, the insert is tried.
 // Unknown extra fields are ignored so a newer library cannot lose answers; the six contract fields are validated
-// (placement is optional and is never a reason for a 400, see above).
+// (placement and reasons are optional and are never a reason for a 400, see above).
 // Reading: scripts/feedback.mjs, or the Supabase table editor. Docs: docs/feedback/README.md.
 
 export const MAX_BODY_BYTES = 16 * 1024;
@@ -30,6 +36,9 @@ export const TABLE = 'app_feedback';
 export const DAILY_CAP = 5000;
 export const PLACEMENT_RE = /^[a-z0-9_]{1,40}$/;
 export const PLACEMENT_UNKNOWN = 'unknown';
+export const ANSWERS = new Set(['yes', 'no', 'uninstall']);
+// Fixed reason ids for the uninstall page. Keep in sync with uninstalled.html and the reasons check in docs/feedback/schema.sql.
+export const REASONS = ['didnt_work_on_site', 'too_slow', 'missing_feature', 'found_better', 'privacy_concern', 'only_needed_once'];
 
 /** Start of the UTC day containing nowMs, as an ISO timestamp (YYYY-MM-DDT00:00:00Z). */
 export const utcDayStart = (nowMs) => `${new Date(nowMs).toISOString().slice(0, 10)}T00:00:00Z`;
@@ -37,6 +46,28 @@ export const utcDayStart = (nowMs) => `${new Date(nowMs).toISOString().slice(0, 
 // Package allowlist: exact ids and prefixes. Every changelog/*.json package must match (test/feedback.test.mjs).
 export const PACKAGE_PREFIXES = ['com.kreativekoala.', 'com.listenai', 'com.appfactory.', 'ai.simplyappl'];
 export const PACKAGE_EXACT = new Set(['com.voxkey.ime', 'com.securevox.app', 'com.leanhealthmd.leanhealth', 'com.launcher.ai']);
+// Our published Chrome Web Store items (publisher Kreative Koala, 19 live on 2026-12-19), for the /uninstalled page.
+export const EXTENSION_IDS = new Map([
+  ['plghflfobpneelpjmmomlpnmaeldiioa', 'Site Narrator'],
+  ['pfoeoaeneabfdhdiibejegemmfcdlgij', 'VoxKey'],
+  ['ocdeebjeffdjmfgmclnlphkhfdcdpdkf', 'SimplyApply'],
+  ['miljjdgnpjdhpphaiamjemkbmnfldeph', 'Dayanchor'],
+  ['agofopgagmemehdojkmbdfeidmpihaha', 'Hookshelf'],
+  ['enfpjldiffojfogjccodfahgcebjgfnm', 'Inbox Drawer'],
+  ['fdfjgfcekbdpdcokbjpfflbbopkgnabk', 'Onceshow'],
+  ['nlgjllhhcmkejpegdiocdekhdimbfehe', 'SurfSense'],
+  ['ipiaffdekmfoblckjodflbihaioiaklo', 'ScribeAI for YouTube'],
+  ['cpmpiefmdemmkdpcbkaleflgghbkalac', 'No Code Chrome Extension builder'],
+  ['mopeagkehpihcmcpdlkmmniofdiebllb', 'RiddleBot'],
+  ['lncjhmkmfegldahlpoonaiikpdkbilnk', 'NotifyPal'],
+  ['jnpnjhacafeofnnfckcldoopodnnbmck', 'GMail Buddy'],
+  ['mdamjldjbmeephpegkdpjpfmmeflmjbe', 'Doc Buddy'],
+  ['bjkjnfmcdmpjgfbmjbdenmoclbiegmoc', 'Sheet Buddy'],
+  ['dookfnnmbamolfmbpbmggnbddddpemnf', 'Smart Job Assistant'],
+  ['plncjkkpnlndknkpncaiimmlcpdcmoff', 'Smart Product Comparator'],
+  ['akeffdjmhbagmfcpdchmgbkhbiieagak', 'Site Buddy'],
+  ['fngihnfceggicjldpcjkaningfcpjlfh', 'Shop Buddy'],
+]);
 const PACKAGE_RE = /^[a-z][a-z0-9_]*(\.[a-zA-Z0-9_]+)+$/;
 const LOCALE_RE = /^[A-Za-z]{2,8}([-_][A-Za-z0-9#]{1,8}){0,4}$/;
 // Control characters except tab and newline; also C1 controls and bidi overrides/isolates.
@@ -47,6 +78,7 @@ export const isFeedbackPath = (pathname) => pathname === '/api/feedback' || path
 const reply = (status, extra) => new Response(null, { status, headers: { 'Cache-Control': 'no-store', ...extra } });
 
 export function packageAllowed(pkg) {
+  if (typeof pkg === 'string' && EXTENSION_IDS.has(pkg)) return true;
   if (typeof pkg !== 'string' || pkg.length > 128 || !PACKAGE_RE.test(pkg)) return false;
   return PACKAGE_EXACT.has(pkg) || PACKAGE_PREFIXES.some((p) => pkg.startsWith(p));
 }
@@ -67,6 +99,13 @@ export function cleanPlacement(placement) {
   return typeof placement === 'string' && PLACEMENT_RE.test(placement) ? placement : PLACEMENT_UNKNOWN;
 }
 
+/** Pure: known reason ids in REASONS order, or null when there are none. Never rejects. */
+export function cleanReasons(reasons) {
+  if (!Array.isArray(reasons)) return null;
+  const picked = REASONS.filter((r) => reasons.includes(r));
+  return picked.length ? picked : null;
+}
+
 /** Pure: the row to store (without ip_hash), or null when the input breaks the contract. */
 export function validate(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
@@ -77,10 +116,10 @@ export function validate(input) {
   if (!vName || vName.length > 64) return null;
   if (!Number.isInteger(versionCode) || versionCode < 0 || versionCode > 2147483647) return null;
   if (typeof locale !== 'string' || locale.length > 35 || !LOCALE_RE.test(locale)) return null;
-  if (answer !== 'yes' && answer !== 'no') return null;
+  if (!ANSWERS.has(answer)) return null;
   const text = cleanText(input.text);
   if (text === undefined) return null;
-  return { package: pkg, version_name: vName, version_code: versionCode, locale, answer, text, placement: cleanPlacement(input.placement) };
+  return { package: pkg, version_name: vName, version_code: versionCode, locale, answer, text, placement: cleanPlacement(input.placement), reasons: cleanReasons(input.reasons) };
 }
 
 /** HMAC-SHA256(salt, ip) as 32 hex chars. */

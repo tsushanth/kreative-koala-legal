@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sorry to see you go</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1f2328;--muted:#59636e;--line:#d1d9e0;--accent:#2563eb;--box:#f6f8fa}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--line:#30363d;--accent:#4c8dff;--box:#161b22}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:24px;margin:0 0 4px}
+p{margin:8px 0}
+.muted{color:var(--muted);font-size:14px}
+fieldset{border:0;padding:0;margin:20px 0 0}
+legend{font-weight:600;margin-bottom:8px}
+label.reason{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:8px;margin:8px 0;background:var(--box);cursor:pointer}
+label.reason input{width:20px;height:20px;margin:1px 0 0;flex:none}
+textarea{width:100%;min-height:110px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;resize:vertical}
+.count{text-align:right}
+button{margin-top:16px;width:100%;padding:14px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:600 16px system-ui,sans-serif;cursor:pointer}
+button[disabled]{opacity:.6;cursor:default}
+#status{min-height:1.5em;margin-top:12px}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<h1>Sorry to see you go.</h1>
+<p id="intro">What went wrong? Your answer helps us fix it.</p>
+<form id="form" novalidate>
+<fieldset>
+<legend>Pick any that apply</legend>
+<label class="reason"><input type="checkbox" name="reason" value="didnt_work_on_site"><span>It didn't work on a site I use</span></label>
+<label class="reason"><input type="checkbox" name="reason" value="too_slow"><span>Too slow</span></label>
+<label class="reason"><input type="checkbox" name="reason" value="missing_feature"><span>Missing a feature I need</span></label>
+<label class="reason"><input type="checkbox" name="reason" value="found_better"><span>I found something better</span></label>
+<label class="reason"><input type="checkbox" name="reason" value="privacy_concern"><span>Privacy concern</span></label>
+<label class="reason"><input type="checkbox" name="reason" value="only_needed_once"><span>I only needed it once</span></label>
+</fieldset>
+<p><label for="text"><strong>Anything else?</strong> <span class="muted">(optional)</span></label></p>
+<textarea id="text" name="text" maxlength="2000" placeholder="Which site, which feature, what happened..."></textarea>
+<div class="muted count"><span id="left">2000</span> characters left</div>
+<button id="send" type="submit">Send</button>
+<div id="status" role="status" aria-live="polite"></div>
+</form>
+<p class="muted">We get only what you pick or type here, plus the extension's name and version and your browser's language. No account, no ID. Please don't include personal details. <a href="/privacy#enjoying-card">Privacy</a></p>
+</main>
+<script src="/uninstalled.js"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { handleFeedback, validate, cleanText, cleanPlacement, packageAllowed, hashIp, _resetMemoryLimit, MAX_TEXT_CHARS, DAILY_CAP, utcDayStart } from '../src/feedback.mjs';
+import { handleFeedback, validate, cleanText, cleanPlacement, cleanReasons, packageAllowed, hashIp, _resetMemoryLimit, MAX_TEXT_CHARS, DAILY_CAP, utcDayStart, REASONS, EXTENSION_IDS } from '../src/feedback.mjs';
 import worker from '../worker.js';
 
 const URL_ = 'https://kreativekoala.llc/api/feedback';
@@ -41,8 +41,9 @@ test('valid answer: 204, one insert with snake_case columns, salted ip hash, no 
   assert.equal(f.calls[0].url, 'https://example.supabase.co/rest/v1/app_feedback');
   assert.equal(f.calls[0].init.headers.Prefer, 'return=minimal');
   const b = f.calls[0].body;
-  assert.deepEqual(Object.keys(b).sort(), ['answer', 'ip_hash', 'locale', 'package', 'placement', 'text', 'version_code', 'version_name']);
+  assert.deepEqual(Object.keys(b).sort(), ['answer', 'ip_hash', 'locale', 'package', 'placement', 'reasons', 'text', 'version_code', 'version_name']);
   assert.equal(b.placement, null);
+  assert.equal(b.reasons, null);
   assert.equal(b.ip_hash, await hashIp('203.0.113.7', 'salt'));
   assert.match(b.ip_hash, /^[0-9a-f]{32}$/);
   assert.ok(!JSON.stringify(b).includes('203.0.113.7'));
@@ -196,4 +197,72 @@ test('privacy section 31 says where the question was shown is sent', () => {
   const html = readFileSync(new URL('../privacy.html', import.meta.url), 'utf8');
   const sec = html.slice(html.indexOf('id="enjoying-card"'), html.indexOf('id="laneready"'));
   assert.match(sec, /where in the app the question was shown/);
+});
+
+const UNINSTALL = { package: 'plghflfobpneelpjmmomlpnmaeldiioa', versionName: '4.0.1', versionCode: 0, locale: 'de-DE', answer: 'uninstall',
+  placement: 'uninstall', reasons: ['too_slow', 'didnt_work_on_site'], text: 'Did not read PDFs' };
+
+test('uninstall answer from an extension id: 204, reasons stored in fixed order', async () => {
+  const f = fakeFetch();
+  const res = await handleFeedback(post(UNINSTALL), ENV, { fetchImpl: f });
+  assert.equal(res.status, 204);
+  const b = f.calls[0].body;
+  assert.equal(b.answer, 'uninstall');
+  assert.equal(b.package, 'plghflfobpneelpjmmomlpnmaeldiioa');
+  assert.equal(b.placement, 'uninstall');
+  assert.deepEqual(b.reasons, ['didnt_work_on_site', 'too_slow']);
+  assert.equal(b.text, 'Did not read PDFs');
+  assert.equal(b.version_code, 0);
+});
+
+test('reasons: unknown, duplicate and non-string ids dropped; empty, missing or non-array is null; never a 400', async () => {
+  assert.deepEqual(cleanReasons(['found_better', 'found_better', 'nope', 3, null, 'privacy_concern']), ['found_better', 'privacy_concern']);
+  for (const r of [undefined, null, [], ['nope'], 'too_slow', { too_slow: true }, 7]) assert.equal(cleanReasons(r), null, JSON.stringify(r));
+  for (const r of [['nope'], 'too_slow', 7]) {
+    _resetMemoryLimit();
+    const f = fakeFetch();
+    assert.equal((await handleFeedback(post({ ...UNINSTALL, reasons: r }), ENV, { fetchImpl: f })).status, 204, JSON.stringify(r));
+    assert.equal(f.calls[0].body.reasons, null);
+  }
+  assert.deepEqual(cleanReasons([...REASONS].reverse()), REASONS);
+  assert.equal(REASONS.length, 6);
+});
+
+test('extension ids: all 19 allowed exactly; near misses are not', () => {
+  assert.equal(EXTENSION_IDS.size, 19);
+  for (const id of EXTENSION_IDS.keys()) { assert.match(id, /^[a-p]{32}$/); assert.ok(packageAllowed(id), id); }
+  for (const p of ['plghflfobpneelpjmmomlpnmaeldiiob', 'PLGHFLFOBPNEELPJMMOMLPNMAELDIIOA', 'plghflfobpneelpjmmomlpnmaeldiioa ', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa']) {
+    assert.ok(!packageAllowed(p), p);
+  }
+  assert.equal(validate({ ...UNINSTALL, package: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' }), null);
+  assert.equal(validate({ ...UNINSTALL, answer: 'Uninstall' }), null);
+});
+
+test('uninstalled page: reasons and extension ids match the server lists; posts to /api/feedback with answer uninstall', () => {
+  const html = readFileSync(new URL('../uninstalled.html', import.meta.url), 'utf8');
+  const js = readFileSync(new URL('../uninstalled.js', import.meta.url), 'utf8');
+  const pageReasons = [...html.matchAll(/name="reason" value="([a-z_]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(pageReasons, REASONS);
+  const pageIds = [...js.matchAll(/([a-p]{32}): '([^']+)'/g)].map((m) => [m[1], m[2]]);
+  assert.deepEqual(new Map(pageIds), EXTENSION_IDS);
+  assert.match(html, /maxlength="2000"/);
+  assert.match(html, /<script src="\/uninstalled.js"><\/script>/);
+  assert.ok(!/<script>/.test(html), 'no inline script (CSP script-src self)');
+  assert.match(js, /answer: 'uninstall'/);
+  assert.match(js, /placement: 'uninstall'/);
+  assert.match(js, /fetch\('\/api\/feedback'/);
+});
+
+test('privacy section 31 mentions the uninstall page', () => {
+  const html = readFileSync(new URL('../privacy.html', import.meta.url), 'utf8');
+  const sec = html.slice(html.indexOf('id="enjoying-card"'), html.indexOf('id="laneready"'));
+  assert.match(sec, /kreativekoala\.llc\/uninstalled/);
+});
+
+test('/uninstalled is served as a page with the CSP (assets binding)', async () => {
+  const env = { ...ENV, ASSETS: { fetch: async () => new Response('<html></html>', { headers: { 'Content-Type': 'text/html' } }) } };
+  const res = await worker.fetch(new Request('https://kreativekoala.llc/uninstalled?p=x&v=1'), env);
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-security-policy'), /script-src 'self'/);
+  assert.match(res.headers.get('content-security-policy'), /connect-src 'self'/);
 });

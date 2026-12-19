@@ -6,13 +6,30 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 119,
+      "versionName": "2.15.6",
+      "date": "2026-12-19",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Fixed: reading in Chinese, Ukrainian and other languages with your phone's own voice could stop with no sound.",
+          "A \"What's new\" card shows what changed after an update.",
+          "The upgrade screen shows the real free-trial length.",
+          "A smaller, faster app."
+        ]
+      }
+    },
+    {
       "versionCode": 118,
       "versionName": "2.15.5",
       "date": "2026-12-18",
       "status": "live",
       "importance": "normal",
       "notes": {
-        "en": ["Small fixes and improvements."]
+        "en": [
+          "Small fixes and improvements."
+        ]
       }
     },
     {
@@ -22,7 +39,9 @@
       "status": "live",
       "importance": "normal",
       "notes": {
-        "en": ["A few optional one-tap questions help us improve ReadAloud. Skip any of them, or turn them off in Settings."]
+        "en": [
+          "A few optional one-tap questions help us improve ReadAloud. Skip any of them, or turn them off in Settings."
+        ]
       }
     },
     {

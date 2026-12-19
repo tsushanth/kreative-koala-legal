@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 16,
+      "versionName": "1.3.7",
+      "date": "2026-12-19",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Small improvements, and a quick way to tell us what to fix: after you log a meal, the app may ask once if you are enjoying it."
+        ]
+      }
+    },
+    {
       "versionCode": 15,
       "versionName": "1.3.6",
       "date": "2026-12-18",

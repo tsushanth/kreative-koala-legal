@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "app": "TidyMail",
+  "package": "com.kreativekoala.tidymail",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 31,
+      "versionName": "2.12.7",
+      "date": "2026-12-19",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Search now offers a Reconnect button when your mailbox needs reconnecting, instead of showing an error code.",
+          "When your mail service is busy, search tells you to try again in a minute."
+        ],
+        "de": [
+          "Die Suche zeigt jetzt die Schaltfläche „Neu verbinden“, wenn dein Postfach neu verbunden werden muss, statt eines Fehlercodes.",
+          "Ist dein E-Mail-Dienst ausgelastet, bittet dich die Suche, es in einer Minute erneut zu versuchen."
+        ],
+        "zh-CN": [
+          "当邮箱需要重新连接时，搜索现在会显示“重新连接”按钮，而不是错误代码。",
+          "邮件服务繁忙时，搜索会提示你一分钟后再试。"
+        ],
+        "fr": [
+          "La recherche propose désormais un bouton « Reconnecter » quand votre boîte mail doit être reconnectée, au lieu d’afficher un code d’erreur.",
+          "Quand votre service de messagerie est surchargé, la recherche vous invite à réessayer dans une minute."
+        ],
+        "ja": [
+          "メールボックスの再接続が必要なとき、検索にエラーコードではなく「再接続」ボタンが表示されるようになりました。",
+          "メールサービスが混み合っているときは、1分後にもう一度試すよう検索が案内します。"
+        ],
+        "es": [
+          "La búsqueda ahora muestra el botón «Volver a conectar» cuando tu buzón necesita reconectarse, en lugar de un código de error.",
+          "Si tu servicio de correo está saturado, la búsqueda te indica que lo intentes de nuevo en un minuto."
+        ],
+        "hi": [
+          "जब आपके मेलबॉक्स को फिर से कनेक्ट करना हो, तो सर्च अब एरर कोड की जगह \"फिर से कनेक्ट करें\" बटन दिखाता है।",
+          "जब आपकी मेल सेवा व्यस्त हो, तो सर्च आपको एक मिनट बाद फिर से कोशिश करने के लिए कहता है।"
+        ],
+        "it": [
+          "Quando la tua casella di posta va ricollegata, la ricerca ora mostra il pulsante «Ricollega» invece di un codice di errore.",
+          "Se il servizio di posta è sovraccarico, la ricerca ti chiede di riprovare tra un minuto."
+        ],
+        "pt-BR": [
+          "A busca agora mostra o botão \"Reconectar\" quando sua caixa de e-mail precisa ser reconectada, em vez de um código de erro.",
+          "Quando o serviço de e-mail estiver ocupado, a busca pede para você tentar de novo em um minuto."
+        ],
+        "ko": [
+          "메일함을 다시 연결해야 할 때 검색에 오류 코드 대신 '다시 연결' 버튼이 표시됩니다.",
+          "메일 서비스가 혼잡할 때는 검색에서 1분 후 다시 시도하라고 안내합니다."
+        ],
+        "ru": [
+          "Если почтовый ящик нужно подключить заново, поиск теперь показывает кнопку «Подключить заново» вместо кода ошибки.",
+          "Если почтовый сервис перегружен, поиск предложит повторить попытку через минуту."
+        ],
+        "ar": [
+          "عندما يحتاج صندوق بريدك إلى إعادة الربط، يعرض البحث الآن زر \"إعادة الربط\" بدلًا من رمز خطأ.",
+          "عندما تكون خدمة البريد مشغولة، يطلب منك البحث المحاولة مرة أخرى بعد دقيقة."
+        ],
+        "cs": [
+          "Když je potřeba schránku znovu připojit, vyhledávání teď místo chybového kódu nabídne tlačítko „Znovu připojit“.",
+          "Když je e-mailová služba přetížená, vyhledávání vás požádá, abyste to zkusili znovu za minutu."
+        ],
+        "el": [
+          "Όταν το γραμματοκιβώτιό σας χρειάζεται επανασύνδεση, η αναζήτηση δείχνει πλέον το κουμπί «Επανασύνδεση» αντί για κωδικό σφάλματος.",
+          "Όταν η υπηρεσία email είναι απασχολημένη, η αναζήτηση σας ζητά να δοκιμάσετε ξανά σε ένα λεπτό."
+        ],
+        "fi": [
+          "Kun postilaatikko pitää yhdistää uudelleen, haku näyttää nyt Yhdistä uudelleen -painikkeen virhekoodin sijaan.",
+          "Kun sähköpostipalvelu on ruuhkainen, haku pyytää yrittämään uudelleen minuutin kuluttua."
+        ],
+        "fil": [
+          "Kapag kailangang ikonekta muli ang mailbox mo, may button na \"Ikonekta muli\" na ngayon sa search sa halip na error code.",
+          "Kapag abala ang serbisyo ng email mo, sasabihin ng search na subukang muli pagkalipas ng isang minuto."
+        ],
+        "hu": [
+          "Ha a postafiókot újra kell csatlakoztatni, a keresés mostantól hibakód helyett Újracsatlakoztatás gombot mutat.",
+          "Ha a levelezőszolgáltatás túlterhelt, a keresés megkér, hogy egy perc múlva próbáld újra."
+        ],
+        "id": [
+          "Saat kotak surat Anda perlu dihubungkan kembali, pencarian kini menampilkan tombol \"Hubungkan kembali\", bukan kode error.",
+          "Saat layanan email sedang sibuk, pencarian meminta Anda mencoba lagi dalam satu menit."
+        ],
+        "ms": [
+          "Apabila peti mel anda perlu disambung semula, carian kini memaparkan butang \"Sambung semula\" dan bukannya kod ralat.",
+          "Apabila perkhidmatan e-mel sibuk, carian meminta anda mencuba lagi dalam seminit."
+        ],
+        "nl": [
+          "Als je mailbox opnieuw verbonden moet worden, toont zoeken nu de knop 'Opnieuw verbinden' in plaats van een foutcode.",
+          "Als je e-maildienst het druk heeft, vraagt zoeken je het over een minuut opnieuw te proberen."
+        ],
+        "pl": [
+          "Gdy skrzynkę trzeba połączyć ponownie, wyszukiwanie pokazuje teraz przycisk „Połącz ponownie” zamiast kodu błędu.",
+          "Gdy usługa poczty jest przeciążona, wyszukiwanie poprosi o ponowną próbę za minutę."
+        ],
+        "ro": [
+          "Când căsuța de e-mail trebuie reconectată, căutarea afișează acum butonul „Reconectează” în loc de un cod de eroare.",
+          "Când serviciul de e-mail este aglomerat, căutarea îți cere să încerci din nou peste un minut."
+        ],
+        "sv": [
+          "När din brevlåda behöver anslutas igen visar sökningen nu knappen Anslut igen i stället för en felkod.",
+          "När e-posttjänsten är överbelastad ber sökningen dig försöka igen om en minut."
+        ],
+        "th": [
+          "เมื่อต้องเชื่อมต่อกล่องจดหมายใหม่ การค้นหาจะแสดงปุ่ม \"เชื่อมต่ออีกครั้ง\" แทนรหัสข้อผิดพลาด",
+          "เมื่อบริการอีเมลไม่ว่าง การค้นหาจะแจ้งให้คุณลองใหม่ในอีกหนึ่งนาที"
+        ],
+        "tr": [
+          "Posta kutunuzun yeniden bağlanması gerektiğinde arama artık hata kodu yerine \"Yeniden bağla\" düğmesini gösteriyor.",
+          "E-posta hizmeti yoğun olduğunda arama, bir dakika sonra yeniden denemenizi söylüyor."
+        ],
+        "uk": [
+          "Коли поштову скриньку треба під’єднати знову, пошук тепер показує кнопку «Під’єднати знову» замість коду помилки.",
+          "Коли поштовий сервіс перевантажений, пошук запропонує спробувати ще раз за хвилину."
+        ],
+        "vi": [
+          "Khi hộp thư cần kết nối lại, tìm kiếm giờ hiển thị nút \"Kết nối lại\" thay vì mã lỗi.",
+          "Khi dịch vụ email đang bận, tìm kiếm sẽ nhắc bạn thử lại sau một phút."
+        ],
+        "pt": [
+          "Quando a sua caixa de correio precisa de ser ligada novamente, a pesquisa mostra agora o botão \"Voltar a conectar\" em vez de um código de erro.",
+          "Quando o serviço de email está ocupado, a pesquisa pede-lhe que tente novamente dentro de um minuto."
+        ]
+      }
+    }
+  ]
+}

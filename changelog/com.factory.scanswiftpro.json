@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "app": "ScanSwift Pro",
+  "package": "com.factory.scanswiftpro",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 4,
+      "versionName": "1.1.1",
+      "date": "2026-12-20",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Scan documents to PDF with your camera. Unlimited single-page scans are free. Premium includes multi-page documents and extra filters."
+        ]
+      }
+    }
+  ]
+}

@@ -13,7 +13,100 @@
       "importance": "normal",
       "notes": {
         "en": [
-          "Tell us what you think: a quick question after a few puzzles"
+          "Faster start on older phones, no ads, and a quick way to tell us what to improve."
+        ],
+        "ar": [
+          "تشغيل أسرع على الهواتف القديمة، بدون إعلانات، وطريقة سريعة لتخبرنا بما يجب تحسينه."
+        ],
+        "bn": [
+          "পুরনো ফোনে দ্রুত চালু হয়, কোনো বিজ্ঞাপন নেই, আর কী উন্নত করা দরকার তা আমাদের জানানোর একটি সহজ উপায়।"
+        ],
+        "cs": [
+          "Rychlejší spuštění na starších telefonech, žádné reklamy a rychlý způsob, jak nám říct, co zlepšit."
+        ],
+        "de": [
+          "Schnellerer Start auf älteren Handys, keine Werbung und eine schnelle Möglichkeit, uns zu sagen, was wir verbessern sollen."
+        ],
+        "el": [
+          "Ταχύτερη εκκίνηση σε παλαιότερα κινητά, χωρίς διαφημίσεις και ένας γρήγορος τρόπος να μας πείτε τι να βελτιώσουμε."
+        ],
+        "es": [
+          "Inicio más rápido en móviles antiguos, sin anuncios y una forma rápida de decirnos qué mejorar."
+        ],
+        "es-419": [
+          "Inicio más rápido en teléfonos antiguos, sin anuncios y una forma rápida de decirnos qué mejorar."
+        ],
+        "fa": [
+          "اجرای سریع‌تر روی گوشی‌های قدیمی‌تر، بدون تبلیغات، و راهی سریع برای اینکه به ما بگویید چه چیزی را بهتر کنیم."
+        ],
+        "fi": [
+          "Nopeampi käynnistys vanhemmissa puhelimissa, ei mainoksia ja nopea tapa kertoa meille, mitä parantaa."
+        ],
+        "fil": [
+          "Mas mabilis na pagbukas sa mas lumang phone, walang ads, at mabilis na paraan para sabihin sa amin kung ano ang dapat pagbutihin."
+        ],
+        "fr": [
+          "Démarrage plus rapide sur les anciens téléphones, sans publicité, et un moyen rapide de nous dire ce qu'il faut améliorer."
+        ],
+        "hi": [
+          "पुराने फ़ोन पर तेज़ शुरुआत, कोई विज्ञापन नहीं, और हमें यह बताने का आसान तरीका कि क्या बेहतर करें।"
+        ],
+        "hu": [
+          "Gyorsabb indulás régebbi telefonokon, nincsenek hirdetések, és egy gyors mód arra, hogy elmondd, min javítsunk."
+        ],
+        "id": [
+          "Mulai lebih cepat di ponsel lama, tanpa iklan, dan cara cepat untuk memberi tahu kami apa yang perlu diperbaiki."
+        ],
+        "it": [
+          "Avvio più rapido sui telefoni meno recenti, nessuna pubblicità e un modo veloce per dirci cosa migliorare."
+        ],
+        "ja": [
+          "古いスマートフォンでの起動が速くなり、広告がなくなりました。改善してほしい点を手軽にお知らせいただけるようにもなりました。"
+        ],
+        "ko": [
+          "오래된 휴대폰에서 더 빠르게 시작되고, 광고가 없으며, 개선할 점을 간편하게 알려 주실 수 있습니다."
+        ],
+        "ms": [
+          "Mula lebih pantas pada telefon lama, tiada iklan, dan cara cepat untuk memberitahu kami apa yang perlu diperbaiki."
+        ],
+        "nl": [
+          "Sneller opstarten op oudere telefoons, geen advertenties en een snelle manier om ons te laten weten wat beter kan."
+        ],
+        "pl": [
+          "Szybsze uruchamianie na starszych telefonach, brak reklam i szybki sposób, by powiedzieć nam, co poprawić."
+        ],
+        "pt": [
+          "Arranque mais rápido em telemóveis mais antigos, sem anúncios e uma forma rápida de nos dizer o que melhorar."
+        ],
+        "pt-BR": [
+          "Abertura mais rápida em celulares mais antigos, sem anúncios e um jeito rápido de nos dizer o que melhorar."
+        ],
+        "ro": [
+          "Pornire mai rapidă pe telefoanele mai vechi, fără reclame și o modalitate rapidă de a ne spune ce să îmbunătățim."
+        ],
+        "ru": [
+          "Более быстрый запуск на старых телефонах, никакой рекламы и быстрый способ сообщить нам, что улучшить."
+        ],
+        "sv": [
+          "Snabbare start på äldre telefoner, inga annonser och ett snabbt sätt att berätta vad vi kan förbättra."
+        ],
+        "th": [
+          "เปิดเร็วขึ้นบนโทรศัพท์รุ่นเก่า ไม่มีโฆษณา และมีวิธีง่ายๆ ในการบอกเราว่าควรปรับปรุงอะไร"
+        ],
+        "tr": [
+          "Eski telefonlarda daha hızlı açılış, reklam yok ve neyi geliştirmemiz gerektiğini bize hızlıca söylemenin bir yolu."
+        ],
+        "uk": [
+          "Швидший запуск на старих телефонах, жодної реклами та швидкий спосіб розповісти нам, що покращити."
+        ],
+        "ur": [
+          "پرانے فونز پر تیز آغاز، کوئی اشتہار نہیں، اور ہمیں یہ بتانے کا آسان طریقہ کہ کیا بہتر بنائیں۔"
+        ],
+        "vi": [
+          "Khởi động nhanh hơn trên điện thoại cũ, không có quảng cáo và một cách nhanh chóng để cho chúng tôi biết cần cải thiện điều gì."
+        ],
+        "zh": [
+          "在旧手机上启动更快，没有广告，还能快速告诉我们需要改进的地方。"
         ]
       }
     },

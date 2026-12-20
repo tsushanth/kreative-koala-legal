@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 35,
+      "versionName": "0.9.7",
+      "date": "2026-12-20",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "The bubble menu stays on screen in right-to-left layouts. Optional feedback questions let you tell us what to improve."
+        ]
+      }
+    },
+    {
       "versionCode": 34,
       "versionName": "0.9.6",
       "date": "2026-12-18",

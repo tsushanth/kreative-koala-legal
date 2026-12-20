@@ -6,6 +6,105 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 120,
+      "versionName": "2.15.7",
+      "date": "2026-12-19",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Small improvements and a quick way to tell us what to fix."
+        ],
+        "ar": [
+          "تحسينات صغيرة وطريقة سريعة لإخبارنا بما يجب إصلاحه."
+        ],
+        "bn": [
+          "ছোটখাটো উন্নতি এবং কী ঠিক করতে হবে তা আমাদের জানানোর একটি দ্রুত উপায়।"
+        ],
+        "cs": [
+          "Drobná vylepšení a rychlý způsob, jak nám sdělit, co opravit."
+        ],
+        "de": [
+          "Kleine Verbesserungen und ein schneller Weg, uns zu sagen, was wir beheben sollen."
+        ],
+        "el": [
+          "Μικρές βελτιώσεις και ένας γρήγορος τρόπος να μας πείτε τι να διορθώσουμε."
+        ],
+        "es": [
+          "Pequeñas mejoras y una forma rápida de decirnos qué arreglar."
+        ],
+        "fi": [
+          "Pieniä parannuksia ja nopea tapa kertoa meille, mitä korjata."
+        ],
+        "fil": [
+          "Maliliit na pagpapahusay at mabilis na paraan para sabihin sa amin kung ano ang dapat ayusin."
+        ],
+        "fr": [
+          "Petites améliorations et un moyen rapide de nous dire quoi corriger."
+        ],
+        "hi": [
+          "छोटे सुधार और हमें यह बताने का एक आसान तरीका कि क्या ठीक करना है।"
+        ],
+        "hu": [
+          "Apró fejlesztések, és egy gyors mód, hogy elmondd, mit javítsunk."
+        ],
+        "id": [
+          "Peningkatan kecil dan cara cepat untuk memberi tahu kami apa yang perlu diperbaiki."
+        ],
+        "it": [
+          "Piccoli miglioramenti e un modo rapido per dirci cosa sistemare."
+        ],
+        "ja": [
+          "細かな改善と、直してほしい点をすぐに伝えられる方法を追加しました。"
+        ],
+        "ko": [
+          "작은 개선 사항과 고쳐야 할 점을 빠르게 알려 주실 수 있는 방법이 추가되었습니다."
+        ],
+        "ms": [
+          "Penambahbaikan kecil dan cara pantas untuk memberitahu kami perkara yang perlu dibaiki."
+        ],
+        "nl": [
+          "Kleine verbeteringen en een snelle manier om ons te laten weten wat we moeten oplossen."
+        ],
+        "pl": [
+          "Drobne usprawnienia i szybki sposób, by powiedzieć nam, co poprawić."
+        ],
+        "pt": [
+          "Pequenas melhorias e uma forma rápida de nos dizer o que corrigir."
+        ],
+        "pt-BR": [
+          "Pequenas melhorias e um jeito rápido de nos dizer o que corrigir."
+        ],
+        "ro": [
+          "Mici îmbunătățiri și o modalitate rapidă de a ne spune ce să reparăm."
+        ],
+        "ru": [
+          "Небольшие улучшения и быстрый способ сообщить нам, что исправить."
+        ],
+        "sv": [
+          "Små förbättringar och ett snabbt sätt att berätta vad vi ska åtgärda."
+        ],
+        "th": [
+          "ปรับปรุงเล็กน้อย และมีวิธีที่รวดเร็วในการบอกเราว่าควรแก้ไขอะไร"
+        ],
+        "tr": [
+          "Küçük iyileştirmeler ve neyi düzeltmemiz gerektiğini bize hızlıca söylemenin bir yolu."
+        ],
+        "uk": [
+          "Невеликі покращення та швидкий спосіб повідомити нам, що виправити."
+        ],
+        "ur": [
+          "چھوٹی بہتریاں اور ہمیں یہ بتانے کا ایک فوری طریقہ کہ کیا ٹھیک کرنا ہے۔"
+        ],
+        "vi": [
+          "Một số cải tiến nhỏ và cách nhanh để cho chúng tôi biết cần sửa gì."
+        ],
+        "zh": [
+          "细节改进，并新增一种快速告诉我们需要修复什么的方式。"
+        ]
+      }
+    },
+    {
       "versionCode": 119,
       "versionName": "2.15.6",
       "date": "2026-12-19",

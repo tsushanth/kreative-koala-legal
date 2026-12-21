@@ -92,13 +92,23 @@ test('text: control characters stripped, capped at 2000, empty becomes null, mis
   assert.equal(validate({ ...good, extra: 1 }).package, good.package); // unknown fields ignored
 });
 
-test('allowlist covers the required ids and every changelog feed', () => {
+test('every changelog feed has an explicit feedback policy', () => {
+  // These apps open a mail draft. Keep the HTTP endpoint closed to them.
+  const emailOnly = new Set([
+    'com.factory.babychronoinfantcaretracker',
+    'com.factory.momentsofexpectancy',
+    'com.factory.nutriwiseaidietcoach',
+    'com.factory.scanswiftpro',
+  ]);
+  for (const pkg of emailOnly) assert.equal(packageAllowed(pkg), false, pkg);
+  assert.equal(packageAllowed('com.factory.unknown'), false);
   for (const p of ['com.kreativekoala.riddleverse', 'com.listenai', 'com.listenai.describe', 'com.appfactory.calcmasterpro', 'com.voxkey.ime',
     'com.securevox.app', 'com.leanhealthmd.leanhealth', 'com.launcher.ai', 'ai.simplyapply.app']) assert.ok(packageAllowed(p), p);
   for (const p of ['com.voxkey.ime2', 'com.launcher', 'org.kreativekoala.x', 'com.kreativekoala.', 'COM.listenai']) assert.ok(!packageAllowed(p), p);
   const dir = new URL('../changelog/', import.meta.url);
   for (const f of readdirSync(dir).filter((n) => n.endsWith('.json'))) {
     const pkg = JSON.parse(readFileSync(new URL(f, dir), 'utf8')).package;
+    if (emailOnly.has(pkg)) continue;
     assert.ok(packageAllowed(pkg), `changelog ${f} package ${pkg} not allowed`);
   }
 });

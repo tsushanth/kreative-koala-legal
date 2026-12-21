@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 68,
+      "versionName": "12.16.4",
+      "date": "2026-12-21",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Connecting Calendar alone no longer marks Gmail as connected.",
+          "Audexa now prompts you to use the same Google account for both services."
+        ]
+      }
+    },
+    {
       "versionCode": 67,
       "versionName": "12.16.3",
       "date": "2026-12-19",

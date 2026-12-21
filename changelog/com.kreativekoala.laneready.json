@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 3,
+      "versionName": "1.0.2",
+      "date": "2026-12-21",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "The app links to the official sources and says clearly that it is not a government app.",
+          "If you stop using the app for a while, you can tell us why."
+        ]
+      }
+    },
+    {
       "versionCode": 2,
       "versionName": "1.0.1",
       "date": "2026-12-19",

@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 5,
+      "versionName": "1.0.4",
+      "date": "2026-12-21",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Settings now links to the official pages the questions were checked against.",
+          "Every mode is free, with no locked features.",
+          "If you stop using the app for a while, you can tell us why."
+        ]
+      }
+    },
+    {
       "versionCode": 4,
       "versionName": "1.0.3",
       "date": "2026-12-21",

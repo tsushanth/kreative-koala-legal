@@ -43,7 +43,7 @@ export const REASONS = ['didnt_work_on_site', 'too_slow', 'missing_feature', 'fo
 /** Start of the UTC day containing nowMs, as an ISO timestamp (YYYY-MM-DDT00:00:00Z). */
 export const utcDayStart = (nowMs) => `${new Date(nowMs).toISOString().slice(0, 10)}T00:00:00Z`;
 
-// Package allowlist: exact ids and prefixes. Every changelog/*.json package must match (test/feedback.test.mjs).
+// Package allowlist: exact ids and prefixes. Email-only changelog packages must stay excluded (test/feedback.test.mjs).
 export const PACKAGE_PREFIXES = ['com.kreativekoala.', 'com.listenai', 'com.appfactory.', 'ai.simplyappl'];
 export const PACKAGE_EXACT = new Set(['com.voxkey.ime', 'com.securevox.app', 'com.leanhealthmd.leanhealth', 'com.launcher.ai']);
 // Our published Chrome Web Store items (publisher Kreative Koala, 19 live on 2026-12-19), for the /uninstalled page.

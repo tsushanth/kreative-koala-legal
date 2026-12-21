@@ -37,11 +37,14 @@ null (app versions sent before placement existed), any other invalid value is st
 | 429 | more than 10 requests a minute from one caller (any outcome counts), or 5,000 rows already stored this UTC day across all apps (`DAILY_CAP`; `Retry-After` = seconds to UTC midnight) |
 | 503 | storage not configured or Supabase refused the insert |
 
-Apps fire and forget. No CORS (apps are not browsers). Unknown extra fields are ignored.
+BabyChrono, Moments of Expectancy, NutriWise and ScanSwift Pro use email drafts for feedback.
+Keep their four package IDs outside the HTTP allowlist. The coverage test checks those exclusions and requires
+every other changelog package to be allowed. Review the feedback destination before adding a new package.
+
+Apps using HTTP fire and forget. No CORS (apps are not browsers). Unknown extra fields are ignored.
 
 Rules: package must match `com.kreativekoala.*`, `com.listenai*`, `com.appfactory.*`, `ai.simplyappl*` or be one of
-`com.voxkey.ime`, `com.securevox.app`, `com.leanhealthmd.leanhealth`, `com.launcher.ai`, or one of the 19 Chrome Web Store ids in `EXTENSION_IDS` (a test checks every
-`changelog/*.json` package is allowed; add new ids to `PACKAGE_EXACT`/`PACKAGE_PREFIXES`). `text` has control
+`com.voxkey.ime`, `com.securevox.app`, `com.leanhealthmd.leanhealth`, `com.launcher.ai`, or one of the 19 Chrome Web Store ids in `EXTENSION_IDS` (see the coverage test). `text` has control
 characters (except newline and tab) and bidi overrides removed, is trimmed, cut to 2000 characters, and empty becomes null.
 
 ## Storage

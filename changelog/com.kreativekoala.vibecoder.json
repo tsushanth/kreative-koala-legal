@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 98,
+      "versionName": "2.7.22",
+      "date": "2026-12-21",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Template cards grow with larger text, so titles and labels are easier to read."
+        ]
+      }
+    },
+    {
       "versionCode": 97,
       "versionName": "2.7.21",
       "date": "2026-12-19",

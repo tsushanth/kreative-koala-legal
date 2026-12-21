@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "app": "SecureVox",
+  "package": "com.securevox.app",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 53,
+      "versionName": "1.7.8",
+      "date": "2026-12-21",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Small improvements and a quick way to tell us what to fix."
+        ]
+      }
+    }
+  ]
+}

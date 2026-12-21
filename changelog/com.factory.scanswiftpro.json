@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 5,
+      "versionName": "1.1.2",
+      "date": "2026-12-21",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "After saving several PDFs, you can share feedback from the documents screen. If you write a comment, you choose whether to send it in your email app."
+        ]
+      }
+    },
+    {
       "versionCode": 4,
       "versionName": "1.1.1",
       "date": "2026-12-20",

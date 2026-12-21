@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 36,
+      "versionName": "0.9.8",
+      "date": "2026-12-21",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "VoxKey may ask once whether you are enjoying it. If something is not right, you can tell us in a few words."
+        ]
+      }
+    },
+    {
       "versionCode": 35,
       "versionName": "0.9.7",
       "date": "2026-12-20",

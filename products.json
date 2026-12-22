@@ -191,6 +191,12 @@
       "url": "https://vibebuild.cc"
     },
     {
+      "name": "GymLog",
+      "icon": "G",
+      "url": "/apps/gymlog/",
+      "platform": "Android"
+    },
+    {
       "name": "Serene Sleep Sounds",
       "icon": "S",
       "url": null,

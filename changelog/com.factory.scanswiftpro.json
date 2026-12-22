@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 9,
+      "versionName": "1.1.6",
+      "date": "2026-12-22",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "You can now send us feedback from Settings."
+        ]
+      }
+    },
+    {
       "versionCode": 8,
       "versionName": "1.1.5",
       "date": "2026-12-22",

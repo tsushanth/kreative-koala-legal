@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 8,
+      "versionName": "1.0.4",
+      "date": "2026-12-22",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "You can now send us feedback from the menu on the Gallery screen."
+        ]
+      }
+    },
+    {
       "versionCode": 7,
       "versionName": "1.0.3",
       "date": "2026-12-22",

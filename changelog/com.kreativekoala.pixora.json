@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 33,
+      "versionName": "1.21.9",
+      "date": "2026-12-22",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Buying a plan is more reliable.",
+          "Unhappy with something? You can now email us for a reply."
+        ]
+      }
+    },
+    {
       "versionCode": 31,
       "versionName": "1.21.7",
       "date": "2026-12-19",

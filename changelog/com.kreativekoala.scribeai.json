@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 107,
+      "versionName": "58.46",
+      "date": "2026-12-22",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Subscriptions pick the right plan and free trial.",
+          "A What's new card shows what changed after an update."
+        ]
+      }
+    },
+    {
       "versionCode": 106,
       "versionName": "58.45",
       "date": "2026-12-18",

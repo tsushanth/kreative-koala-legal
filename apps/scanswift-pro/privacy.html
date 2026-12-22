@@ -20,16 +20,19 @@ nav a{margin-right:14px}
 <main>
 <nav><a href="privacy">Privacy policy</a><a href="terms">Terms of use</a></nav>
 <h1 id="scanswift-pro-privacy-policy">ScanSwift Pro: Privacy Policy</h1>
-<p class="muted">Effective 2026-12-11. Last updated 2026-12-19. Operator: KreativeKoalaSolutions LLC. Contact:
+<p class="muted">Effective 2026-12-11. Last updated 2026-12-21. Operator: KreativeKoalaSolutions LLC. Contact:
 <a
 href="mailto:support@kreativekoala.llc">support@kreativekoala.llc</a>.
 Covers the ScanSwift Pro Android app (package com.factory.scanswiftpro),
 version 1.0.1 and later.</p>
 <h2 id="in-short">In short</h2>
 <p>ScanSwift Pro scans documents with your phone's camera and saves them
-as PDFs on your phone. We run no server for the app. We do not receive
-your scans, your PDFs or any information about you. The app has no
-account, no ads, no analytics and no crash reporting.</p>
+as PDFs on your phone. We do not receive your scans, your PDFs or any
+information about you. The app has no account, no ads and no crash
+reporting. From version 1.1.3 it can ask one optional feedback question
+and sends anonymous daily counts of how often that question was shown and
+answered (see Feedback question and anonymous daily counts). Neither
+carries any ID or any of your documents.</p>
 <h2 id="what-the-app-handles-and-where-it-stays">What the app handles,
 and where it stays</h2>
 <table>
@@ -70,10 +73,37 @@ similar)</td>
 you can scan. It uses the camera only on the scan screen. It does not
 read your photo gallery or your files.</p>
 <p><strong>Not collected.</strong> Name, email address, phone number,
-location, contacts, device identifiers, advertising ID, usage
-statistics, crash reports and the contents of your documents. The app
+location, contacts, device identifiers, advertising ID, crash reports
+and the contents of your documents. The app
 does not text-read (OCR) your pages, so it does not know what is written
 on them.</p>
+<h2 id="feedback-question-and-anonymous-daily-counts">Feedback question
+and anonymous daily counts</h2>
+<p>From version 1.1.3, if you open ScanSwift Pro again after 14 days or
+more without using it, the app may ask once, "Welcome back. What kept you
+away?", with a short list of answers. You can close it with "Not now",
+and "Don't ask again" stops it. If you pick an answer and tap Send, the
+app sends only the answer you picked, which question it was, the app
+version, your Android version, your phone's language setting and a rough
+number of days since the app first ran this feature (for example
+"8-14"). There is no text field.</p>
+<p>The app also sends anonymous daily counts of how often that question
+was shown, answered, closed or left without an answer. Each count holds
+only the app name, the date (UTC), which of these happened and how many
+times that day. "Don't ask again" also stops the counts.</p>
+<p>Neither an answer nor a count carries a name, email address, account,
+install, device or advertising ID, or any of your scans, PDFs or document
+names, so it cannot be linked to you or your phone. Both go over an
+encrypted connection to a database we run on Supabase in the United
+States. Answers are kept for 540 days. We use them only to find out what
+to fix, and we do not share or sell them. As with any web request, our
+server sees your IP address; we use it only to limit abuse and do not
+store it with the answer. More detail is in Section 31 of the <a
+href="https://kreativekoala.llc/privacy#feedback-questions">Kreative Koala
+privacy policy</a>.</p>
+<p>The "Enjoying ScanSwift Pro?" card sends nothing to us itself. If you
+tap No and choose to write to us, it opens your email app with a message
+addressed to us, which you can edit, send or discard.</p>
 <h2 id="sharing">Sharing</h2>
 <p>The app sends a PDF to another app only when you tap Share and pick
 where it goes in Android's share sheet. That app, or the service you
@@ -91,16 +121,18 @@ receive them, and the app sends no purchase information to a server of
 ours. Cancel a subscription in Google Play; Google keeps its own purchase
 records.</p>
 <h2 id="the-internet">The internet</h2>
-<p>The app has no server of its own and its code does not send your
-documents or any data about you anywhere. The app uses the internet
-for Google Play Billing (from version 1.1.0, see Purchases), and it opens links (this policy,
+<p>The app's code does not send your documents or any data about you
+anywhere. The app uses the internet for Google Play Billing (from version
+1.1.0, see Purchases) and for the feedback answers and anonymous daily
+counts described above (from version 1.1.3), and it opens links (this policy,
 the Terms, its Google Play page) in your browser or the Play Store app
 when you tap them. The app opts out of Android's automatic app
 backup, so your scans are not copied to your Google account by that
 backup.</p>
 <h2 id="code-from-others-in-the-app">Code from others in the app</h2>
-<p>The app is built with standard Android libraries (Android's camera and PDF tools, among others) and Google's Play Billing library. In versions before 1.1.0 the billing library is switched off and does not connect to Google Play; from version 1.1.0 it handles Premium purchases as described above. None of the libraries are added by us to collect analytics,
-show ads or report crashes.</p>
+<p>The app is built with standard Android libraries (Android's camera and PDF tools, among others) and Google's Play Billing library. In versions before 1.1.0 the billing library is switched off and does not connect to Google Play; from version 1.1.0 it handles Premium purchases as described above. From version 1.1.3 it also includes our own small feedback library,
+which sends only the feedback answers and daily counts described above.
+None of the libraries are added by us to show ads or report crashes.</p>
 <h2 id="deleting-your-data">Deleting your data</h2>
 <ul>
 <li>To delete a document, delete it in the app's document list. This
@@ -112,13 +144,14 @@ uninstall the app. Uninstalling removes all of the app's data from your
 phone.</li>
 <li>Copies you shared with other apps or services are outside the app.
 Delete them there.</li>
-<li>We hold none of your data, so there is nothing for us to delete.
-There is no account to close.</li>
+<li>We hold none of your documents. Feedback answers and counts carry no
+ID, so we cannot tell which are yours. There is no account to close.</li>
 </ul>
 <h2 id="children">Children</h2>
 <p>ScanSwift Pro is not directed at children under 13 and is not meant
-for them. We do not knowingly collect information from anyone, including
-children, because the app does not collect any.</p>
+for them. We do not knowingly collect personal information from anyone,
+including children: the only things the app sends are the anonymous
+feedback answers and counts described above.</p>
 <h2 id="changes">Changes</h2>
 <p>If this policy changes, the new version will be posted at this
 address with a new effective date. If a later version of the app starts

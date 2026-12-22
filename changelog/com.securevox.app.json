@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 55,
+      "versionName": "1.7.10",
+      "date": "2026-12-22",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Small fixes and improvements."
+        ]
+      }
+    },
+    {
       "versionCode": 54,
       "versionName": "1.7.9",
       "date": "2026-12-22",

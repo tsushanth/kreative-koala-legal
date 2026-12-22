@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 5,
+      "versionName": "1.0.3",
+      "date": "2026-12-22",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Small improvements to how the app asks for your feedback."
+        ]
+      }
+    },
+    {
       "versionCode": 4,
       "versionName": "1.0.2",
       "date": "2026-12-22",

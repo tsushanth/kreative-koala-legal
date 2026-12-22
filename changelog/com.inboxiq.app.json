@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "app": "com.inboxiq.app",
+  "app": "InboxIQ",
   "package": "com.inboxiq.app",
   "platform": "android",
   "minSupportedVersionCode": 0,

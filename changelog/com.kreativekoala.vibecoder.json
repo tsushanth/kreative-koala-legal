@@ -6,8 +6,8 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
-      "versionCode": 101,
-      "versionName": "2.8.1",
+      "versionCode": 102,
+      "versionName": "2.8.2",
       "date": "2026-12-22",
       "status": "pending",
       "importance": "normal",
@@ -15,8 +15,9 @@
         "en": [
           "Plan steps now show in full instead of being cut short",
           "The Skip the plan button fits on one line",
-          "Saving your app's code as a ZIP brings you back to the same page",
-          "The version label on a new app's preview opens its history, so you can restore an earlier version"
+          "Saving your app's code as a ZIP always saves the file and brings you back to the same page",
+          "The version label on a new app's preview opens its history, so you can restore an earlier version",
+          "Select in the preview works again after you have made a change"
         ]
       }
     },

@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 34,
+      "versionName": "1.21.10",
+      "date": "2026-12-22",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Fixes a crash that could happen when opening the purchase screen on some devices.",
+          "Sign-in now retries automatically after a brief server hiccup and always shows a clear message if it fails."
+        ]
+      }
+    },
+    {
       "versionCode": 33,
       "versionName": "1.21.9",
       "date": "2026-12-22",

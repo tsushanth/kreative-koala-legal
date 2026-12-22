@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 207,
+      "versionName": "207.0",
+      "date": "2026-12-22",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Linkup on Easy now starts with the trickiest group already solved.",
+          "Crowns starts new players on smaller 5x5 boards until they've won twice.",
+          "A new 'New community puzzles' switch in Settings turns off the daily notification about new player-made puzzles."
+        ]
+      }
+    },
+    {
       "versionCode": 206,
       "versionName": "206.0",
       "date": "2026-12-22",

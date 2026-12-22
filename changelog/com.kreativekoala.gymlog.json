@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 25,
+      "versionName": "0.4.12",
+      "date": "2026-12-22",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "After you tell us something isn't right, you can now email us and get a reply."
+        ]
+      }
+    },
+    {
       "versionCode": 23,
       "versionName": "0.4.10",
       "date": "2026-12-19",

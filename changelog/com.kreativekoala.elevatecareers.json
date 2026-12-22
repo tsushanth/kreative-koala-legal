@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 11,
+      "versionName": "3.0.7",
+      "date": "2026-12-22",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Fixes a crash that could happen when the Google sign-in screen reopened.",
+          "Stability improvements."
+        ]
+      }
+    },
+    {
       "versionCode": 10,
       "versionName": "3.0.6",
       "date": "2026-12-19",

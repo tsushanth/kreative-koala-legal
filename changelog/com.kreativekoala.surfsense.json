@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 27,
+      "versionName": "10.2.12",
+      "date": "2026-12-22",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "If usage access is off, the Week screen now explains why it's needed and has a button to turn it on."
+        ]
+      }
+    },
+    {
       "versionCode": 26,
       "versionName": "10.2.11",
       "date": "2026-12-22",

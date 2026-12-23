@@ -22,6 +22,19 @@
       }
     },
     {
+      "versionCode": 209,
+      "versionName": "209.0",
+      "date": "2026-12-23",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Unique Object now lets you keep looking until you find it or run out of hearts.",
+          "Code Cracker and Crowns have new step-by-step guides; tap ? in the game to see them again."
+        ]
+      }
+    },
+    {
       "versionCode": 208,
       "versionName": "208.0",
       "date": "2026-12-23",

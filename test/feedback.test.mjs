@@ -1,7 +1,7 @@
 import { test, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { handleFeedback, validate, cleanText, cleanPlacement, cleanReasons, packageAllowed, hashIp, _resetMemoryLimit, MAX_TEXT_CHARS, DAILY_CAP, utcDayStart, REASONS, EXTENSION_IDS } from '../src/feedback.mjs';
+import { handleFeedback, cleanPromptId, validate, cleanText, cleanPlacement, cleanReasons, packageAllowed, hashIp, _resetMemoryLimit, MAX_TEXT_CHARS, DAILY_CAP, utcDayStart, REASONS, EXTENSION_IDS } from '../src/feedback.mjs';
 import worker from '../worker.js';
 
 const URL_ = 'https://kreativekoala.llc/api/feedback';
@@ -300,4 +300,32 @@ test('handleFeedback: a POST from our extension carries the CORS header on the a
   const res = await handleFeedback(new Request('https://kreativekoala.llc/api/feedback', { method: 'POST', headers: { Origin: 'chrome-extension://pfoeoaeneabfdhdiibejegemmfcdlgij', 'Content-Type': 'text/plain' }, body: '{}' }), env);
   assert.equal(res.status, 400);
   assert.equal(res.headers.get('Access-Control-Allow-Origin'), 'chrome-extension://pfoeoaeneabfdhdiibejegemmfcdlgij');
+});
+
+test('prompt_id: the tap-time No is insert-or-nothing, the text post merges into the same row', async () => {
+  const id = '0B6F7C1E-1111-4A2B-9C3D-123456789ABC';
+  const f = fakeFetch();
+  assert.equal((await handleFeedback(post({ ...good, text: null, prompt_id: id }), ENV, { fetchImpl: f })).status, 204);
+  assert.equal((await handleFeedback(post({ ...good, text: 'More levels', prompt_id: id }), ENV, { fetchImpl: f })).status, 204);
+  assert.equal(f.calls.length, 2);
+  for (const c of f.calls) {
+    assert.equal(c.url, 'https://example.supabase.co/rest/v1/app_feedback?on_conflict=prompt_id');
+    assert.equal(c.body.prompt_id, id.toLowerCase());
+  }
+  assert.equal(f.calls[0].init.headers.Prefer, 'return=minimal,resolution=ignore-duplicates');
+  assert.equal(f.calls[0].body.text, null);
+  assert.equal(f.calls[1].init.headers.Prefer, 'return=minimal,resolution=merge-duplicates');
+  assert.equal(f.calls[1].body.text, 'More levels');
+});
+
+test('prompt_id: missing or invalid is ignored (plain insert, never a 400)', async () => {
+  for (const bad of [undefined, null, '', 'not-a-uuid', 42, '0b6f7c1e-1111-4a2b-9c3d-123456789abcd']) {
+    const f = fakeFetch();
+    const res = await handleFeedback(post({ ...good, prompt_id: bad }), ENV, { fetchImpl: f });
+    assert.equal(res.status, 204, String(bad));
+    assert.equal(f.calls[0].url, 'https://example.supabase.co/rest/v1/app_feedback');
+    assert.equal(f.calls[0].init.headers.Prefer, 'return=minimal');
+    assert.ok(!('prompt_id' in f.calls[0].body));
+  }
+  assert.equal(cleanPromptId('0b6f7c1e-1111-4a2b-9c3d-123456789abc'), '0b6f7c1e-1111-4a2b-9c3d-123456789abc');
 });

@@ -3,7 +3,7 @@
 //
 //   POST application/json {"package": str, "versionName": str, "versionCode": int, "locale": str,
 //                          "answer": "yes"|"no"|"uninstall", "text": str|null, "placement": str (optional),
-//                          "reasons": [str] (optional)}
+//                          "reasons": [str] (optional), "prompt_id": uuid (optional)}
 //
 // answer "uninstall" comes from the /uninstalled page (uninstalled.html) that our Chrome extensions open through
 // chrome.runtime.setUninstallURL; package is then the extension's Chrome Web Store id (EXTENSION_IDS), versionCode 0.
@@ -13,6 +13,12 @@
 // placement: where in the app the question was shown (e.g. "after_export"), ^[a-z0-9_]{1,40}$. Optional and never a
 // reason to reject: missing or null is stored as null (app versions from before placement), anything else that breaks the
 // pattern is stored as "unknown", so no app version loses an answer over it.
+//
+// prompt_id (2026-12-23, RatingKit-Android :enjoy): a random UUID per showing of the card, never a user or install id. The
+// app posts a No the moment it is tapped (text null) and, if the person then sends text, posts again with the same prompt_id.
+// The table keeps one row per prompt_id (unique index): a post without text inserts or does nothing if the row exists
+// (PostgREST on_conflict + resolution=ignore-duplicates); a post with text inserts or merges into it (merge-duplicates), so
+// the order of the two posts (retries) never matters and a No is never counted twice. Invalid or missing: ignored, plain insert.
 //
 // Answers: 204 stored | 400 bad input | 405 wrong method | 413 too large | 429 rate limited or daily cap reached |
 // 503 storage failed.
@@ -36,6 +42,7 @@ export const TABLE = 'app_feedback';
 export const DAILY_CAP = 5000;
 export const PLACEMENT_RE = /^[a-z0-9_]{1,40}$/;
 export const PLACEMENT_UNKNOWN = 'unknown';
+export const PROMPT_ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const ANSWERS = new Set(['yes', 'no', 'uninstall']);
 // Fixed reason ids for the uninstall page. Keep in sync with uninstalled.html and the reasons check in docs/feedback/schema.sql.
 export const REASONS = ['didnt_work_on_site', 'too_slow', 'missing_feature', 'found_better', 'privacy_concern', 'only_needed_once'];
@@ -106,6 +113,11 @@ export function cleanReasons(reasons) {
   return picked.length ? picked : null;
 }
 
+/** Pure: a UUID prompt id in lower case, or null (missing or invalid; never a reason to reject). */
+export function cleanPromptId(id) {
+  return typeof id === 'string' && PROMPT_ID_RE.test(id) ? id.toLowerCase() : null;
+}
+
 /** Pure: the row to store (without ip_hash), or null when the input breaks the contract. */
 export function validate(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
@@ -119,7 +131,10 @@ export function validate(input) {
   if (!ANSWERS.has(answer)) return null;
   const text = cleanText(input.text);
   if (text === undefined) return null;
-  return { package: pkg, version_name: vName, version_code: versionCode, locale, answer, text, placement: cleanPlacement(input.placement), reasons: cleanReasons(input.reasons) };
+  const row = { package: pkg, version_name: vName, version_code: versionCode, locale, answer, text, placement: cleanPlacement(input.placement), reasons: cleanReasons(input.reasons) };
+  const promptId = cleanPromptId(input.prompt_id);
+  if (promptId) row.prompt_id = promptId;
+  return row;
 }
 
 /** HMAC-SHA256(salt, ip) as 32 hex chars. */
@@ -226,9 +241,12 @@ async function handleFeedbackInner(request, env, { fetchImpl = fetch, nowMs = ()
   }
 
   try {
-    const res = await fetchImpl(base, {
+    // One row per prompt_id: without text insert-or-nothing, with text insert-or-merge (see the header).
+    const url = row.prompt_id ? `${base}?on_conflict=prompt_id` : base;
+    const prefer = row.prompt_id ? `return=minimal,resolution=${row.text ? 'merge-duplicates' : 'ignore-duplicates'}` : 'return=minimal';
+    const res = await fetchImpl(url, {
       method: 'POST',
-      headers: { ...auth, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      headers: { ...auth, 'Content-Type': 'application/json', Prefer: prefer },
       body: JSON.stringify({ ...row, ip_hash: ipHash }),
     });
     if (!res.ok) {

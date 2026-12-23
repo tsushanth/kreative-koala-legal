@@ -19,3 +19,6 @@ alter table public.app_feedback enable row level security;  -- no policies: only
 revoke all on public.app_feedback from anon, authenticated;
 comment on column public.app_feedback.placement is 'Where in the app the question was shown (e.g. after_export). Null = sent by an app version without placement; unknown = the app sent an invalid value.';
 comment on column public.app_feedback.reasons is 'Uninstall page (/uninstalled) reason ids, fixed list in src/feedback.mjs REASONS. Null when none were ticked or for in-app card answers.';
+alter table public.app_feedback add column if not exists prompt_id uuid;  -- applied 2026-12-23 as migration "app_feedback_prompt_id"
+create unique index if not exists app_feedback_prompt_id_key on public.app_feedback (prompt_id);  -- nulls stay distinct: old rows and posts without it are unaffected
+comment on column public.app_feedback.prompt_id is 'Random UUID per showing of the Enjoying card (RatingKit-Android :enjoy, 2026-12-23), never a user or install id. The No is posted at the tap and its later text merges into the same row (Worker upsert on this column).';

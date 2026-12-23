@@ -78,3 +78,12 @@ Deletion requests by email: find the row by package, day and text, then delete i
   per app and placement, uninstall reason counts per extension, and the texts with their placement and reasons. `--placement none` shows rows without one.
   Key from the macOS Keychain entry `OUTREACH_SUPABASE_KEY` (or that env var); never printed.
 - Supabase dashboard: project mlofjzlmncgnhxbiuemf > Table Editor > `app_feedback`.
+
+## prompt_id (2026-12-23)
+
+RatingKit-Android `:enjoy` (from the 2026-12-23 library change) posts a No the moment it is tapped, with `text` null, and,
+if the person then sends text, posts again with the same `prompt_id` (random UUID per showing of the card, never a user or
+install id). Column `prompt_id uuid` with unique index `app_feedback_prompt_id_key` (migration `app_feedback_prompt_id`,
+applied before the Worker change). The Worker upserts on it: no text = insert or nothing (`resolution=ignore-duplicates`),
+text = insert or merge (`resolution=merge-duplicates`), so one row per prompt whatever order the posts arrive in. Posts
+without a valid `prompt_id` (older app versions, extensions, the uninstall page) are plain inserts as before.

@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 21,
+      "versionName": "1.1.12",
+      "date": "2026-12-23",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "You can now tell us how the app is going with one tap, right after you finish something."
+        ]
+      }
+    },
+    {
       "versionCode": 20,
       "versionName": "1.1.11",
       "date": "2026-12-22",

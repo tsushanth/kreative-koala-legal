@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 209,
+      "versionName": "209.0",
+      "date": "2026-12-23",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Trail: you can now finish with squares left uncovered, for a lower score. Clearer messages.",
+          "How to play button in every puzzle game: Tube Tint, Pixel Logic, Piece Pack, Crate Shift, Conduit, Trail and Crowns.",
+          "Unique Object waits for your right pick or your last heart. Tube Tint colours stay inside their tubes."
+        ]
+      }
+    },
+    {
       "versionCode": 208,
       "versionName": "208.0",
       "date": "2026-12-23",

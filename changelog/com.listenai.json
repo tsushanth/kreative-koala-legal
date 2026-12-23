@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 124,
+      "versionName": "2.15.11",
+      "date": "2026-12-23",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Privacy: in regions that ask for consent, nothing is sent until you choose."
+        ]
+      }
+    },
+    {
       "versionCode": 123,
       "versionName": "2.15.10",
       "date": "2026-12-23",

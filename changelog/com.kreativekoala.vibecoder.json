@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 104,
+      "versionName": "2.8.4",
+      "date": "2026-12-23",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "The version label on the preview shows v1 right after your first build, matching the version history"
+        ]
+      }
+    },
+    {
       "versionCode": 103,
       "versionName": "2.8.3",
       "date": "2026-12-23",

@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 73,
+      "versionName": "12.16.9",
+      "date": "2026-12-23",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "If an episode you ask for can't be made, the reason is now shown in your language. You also get a notification when your episode is ready."
+        ]
+      }
+    },
+    {
       "versionCode": 72,
       "versionName": "12.16.8",
       "date": "2026-12-22",

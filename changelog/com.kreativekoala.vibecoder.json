@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 103,
+      "versionName": "2.8.3",
+      "date": "2026-12-23",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "You can now report content you think is harmful."
+        ]
+      }
+    },
+    {
       "versionCode": 102,
       "versionName": "2.8.2",
       "date": "2026-12-22",

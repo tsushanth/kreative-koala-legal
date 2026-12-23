@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 8,
+      "versionName": "1.0.7",
+      "date": "2026-12-23",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "See the official source for every topic: open Settings, then Sources and disclaimer.",
+          "Each answer explanation now links to its official source."
+        ]
+      }
+    },
+    {
       "versionCode": 7,
       "versionName": "1.0.6",
       "date": "2026-12-22",

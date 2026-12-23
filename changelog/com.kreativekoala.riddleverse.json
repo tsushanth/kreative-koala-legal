@@ -6,6 +6,22 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 210,
+      "versionName": "210.0",
+      "date": "2026-12-23",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "The daily puzzle is now Easy for every game, and still the same board for everyone.",
+          "Word games have a How to play button, and the rules show once on your first game.",
+          "Your first Pixel Logic, Linkup and Medium Crowns boards are gentler.",
+          "Trail: you can now finish with squares left uncovered, for a lower score.",
+          "How to play button in every puzzle game: Tube Tint, Pixel Logic, Piece Pack, Crate Shift, Conduit, Trail and Crowns. Tube Tint colours stay inside their tubes."
+        ]
+      }
+    },
+    {
       "versionCode": 208,
       "versionName": "208.0",
       "date": "2026-12-23",

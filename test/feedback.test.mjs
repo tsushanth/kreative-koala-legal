@@ -329,3 +329,28 @@ test('prompt_id: missing or invalid is ignored (plain insert, never a 400)', asy
   }
   assert.equal(cleanPromptId('0b6f7c1e-1111-4a2b-9c3d-123456789abc'), '0b6f7c1e-1111-4a2b-9c3d-123456789abc');
 });
+
+// In-app No step (2026-12-23): one-tap reasons, optional text, context; merges into the No tap row.
+const PID = '0f8fad5b-d9cb-469f-a165-70867728950e';
+test('in-app No step: app reasons stored in fixed order, context kept, merge into the tap row', async () => {
+  const f = fakeFetch();
+  const body = { ...good, text: null, prompt_id: PID, reasons: ['other', 'something_broke', 'bogus', 'too_slow'], last_action: 'workout_finished', error_code: 'http_503' };
+  assert.equal((await handleFeedback(post(body), ENV, { fetchImpl: f })).status, 204);
+  const c = f.calls[0];
+  assert.deepEqual(c.body.reasons, ['too_slow', 'something_broke', 'other']);
+  assert.equal(c.body.last_action, 'workout_finished');
+  assert.equal(c.body.error_code, 'http_503');
+  assert.match(c.init.headers.Prefer, /merge-duplicates/);
+});
+
+test('in-app No step: bare tap still ignore-duplicates; invalid context dropped, never a 400', async () => {
+  const f = fakeFetch();
+  assert.equal((await handleFeedback(post({ ...good, text: null, prompt_id: PID }), ENV, { fetchImpl: f })).status, 204);
+  assert.match(f.calls[0].init.headers.Prefer, /ignore-duplicates/);
+  const g = fakeFetch();
+  const bad = { ...good, text: null, prompt_id: PID, last_action: 'Has Spaces!', error_code: 'x'.repeat(41) };
+  assert.equal((await handleFeedback(post(bad), ENV, { fetchImpl: g })).status, 204);
+  assert.equal('last_action' in g.calls[0].body, false);
+  assert.equal('error_code' in g.calls[0].body, false);
+  assert.match(g.calls[0].init.headers.Prefer, /ignore-duplicates/);
+});

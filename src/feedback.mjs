@@ -3,7 +3,8 @@
 //
 //   POST application/json {"package": str, "versionName": str, "versionCode": int, "locale": str,
 //                          "answer": "yes"|"no"|"uninstall", "text": str|null, "placement": str (optional),
-//                          "reasons": [str] (optional), "prompt_id": uuid (optional)}
+//                          "reasons": [str] (optional), "prompt_id": uuid (optional),
+//                          "last_action": str (optional), "error_code": str (optional)}
 //
 // answer "uninstall" comes from the /uninstalled page (uninstalled.html) that our Chrome extensions open through
 // chrome.runtime.setUninstallURL; package is then the extension's Chrome Web Store id (EXTENSION_IDS), versionCode 0.
@@ -14,11 +15,17 @@
 // reason to reject: missing or null is stored as null (app versions from before placement), anything else that breaks the
 // pattern is stored as "unknown", so no app version loses an answer over it.
 //
+// In-app No step (2026-12-23, owner-approved, RatingKit-Android :enjoy): after "No" the card offers one-tap reasons
+// (APP_REASONS), optional text and Send. Send posts the same prompt_id again with reasons, text and two context fields:
+// last_action (the last finished action the app recorded, ^[a-z0-9_]{1,40}$) and error_code (a failure code noted in the
+// 10 minutes before, ^[A-Za-z0-9_.:-]{1,40}$). Both are optional and never a reason to reject: invalid values are dropped.
+//
 // prompt_id (2026-12-23, RatingKit-Android :enjoy): a random UUID per showing of the card, never a user or install id. The
 // app posts a No the moment it is tapped (text null) and, if the person then sends text, posts again with the same prompt_id.
 // The table keeps one row per prompt_id (unique index): a post without text inserts or does nothing if the row exists
 // (PostgREST on_conflict + resolution=ignore-duplicates); a post with text inserts or merges into it (merge-duplicates), so
-// the order of the two posts (retries) never matters and a No is never counted twice. Invalid or missing: ignored, plain insert.
+// the order of the two posts (retries) never matters and a No is never counted twice. A post that carries reasons or context
+// but no text merges the same way. Invalid or missing: ignored, plain insert.
 //
 // Answers: 204 stored | 400 bad input | 405 wrong method | 413 too large | 429 rate limited or daily cap reached |
 // 503 storage failed.
@@ -46,6 +53,13 @@ export const PROMPT_ID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0
 export const ANSWERS = new Set(['yes', 'no', 'uninstall']);
 // Fixed reason ids for the uninstall page. Keep in sync with uninstalled.html and the reasons check in docs/feedback/schema.sql.
 export const REASONS = ['didnt_work_on_site', 'too_slow', 'missing_feature', 'found_better', 'privacy_concern', 'only_needed_once'];
+// Fixed reason ids for the in-app No step ("Something broke" / "Too slow" / "Results were wrong" / "Missing something I need" /
+// "Other"). too_slow and missing_feature are shared with the uninstall page. Keep in sync with RatingKit-Android :enjoy and
+// the reasons check in docs/feedback/schema.sql.
+export const APP_REASONS = ['something_broke', 'too_slow', 'wrong_results', 'missing_feature', 'other'];
+export const ALL_REASONS = [...REASONS, ...APP_REASONS.filter((r) => !REASONS.includes(r))];
+export const LAST_ACTION_RE = /^[a-z0-9_]{1,40}$/;
+export const ERROR_CODE_RE = /^[A-Za-z0-9_.:-]{1,40}$/;
 
 /** Start of the UTC day containing nowMs, as an ISO timestamp (YYYY-MM-DDT00:00:00Z). */
 export const utcDayStart = (nowMs) => `${new Date(nowMs).toISOString().slice(0, 10)}T00:00:00Z`;
@@ -106,16 +120,21 @@ export function cleanPlacement(placement) {
   return typeof placement === 'string' && PLACEMENT_RE.test(placement) ? placement : PLACEMENT_UNKNOWN;
 }
 
-/** Pure: known reason ids in REASONS order, or null when there are none. Never rejects. */
+/** Pure: known reason ids in ALL_REASONS order (uninstall ids first), or null when there are none. Never rejects. */
 export function cleanReasons(reasons) {
   if (!Array.isArray(reasons)) return null;
-  const picked = REASONS.filter((r) => reasons.includes(r));
+  const picked = ALL_REASONS.filter((r) => reasons.includes(r));
   return picked.length ? picked : null;
 }
 
 /** Pure: a UUID prompt id in lower case, or null (missing or invalid; never a reason to reject). */
 export function cleanPromptId(id) {
   return typeof id === 'string' && PROMPT_ID_RE.test(id) ? id.toLowerCase() : null;
+}
+
+/** Pure: a context id matching re, or null (missing or invalid; never a reason to reject). */
+export function cleanContext(value, re) {
+  return typeof value === 'string' && re.test(value) ? value : null;
 }
 
 /** Pure: the row to store (without ip_hash), or null when the input breaks the contract. */
@@ -134,6 +153,10 @@ export function validate(input) {
   const row = { package: pkg, version_name: vName, version_code: versionCode, locale, answer, text, placement: cleanPlacement(input.placement), reasons: cleanReasons(input.reasons) };
   const promptId = cleanPromptId(input.prompt_id);
   if (promptId) row.prompt_id = promptId;
+  const lastAction = cleanContext(input.last_action, LAST_ACTION_RE);
+  if (lastAction) row.last_action = lastAction;
+  const errorCode = cleanContext(input.error_code, ERROR_CODE_RE);
+  if (errorCode) row.error_code = errorCode;
   return row;
 }
 
@@ -241,9 +264,10 @@ async function handleFeedbackInner(request, env, { fetchImpl = fetch, nowMs = ()
   }
 
   try {
-    // One row per prompt_id: without text insert-or-nothing, with text insert-or-merge (see the header).
+    // One row per prompt_id: a bare tap is insert-or-nothing; text, reasons or context is insert-or-merge (see the header).
     const url = row.prompt_id ? `${base}?on_conflict=prompt_id` : base;
-    const prefer = row.prompt_id ? `return=minimal,resolution=${row.text ? 'merge-duplicates' : 'ignore-duplicates'}` : 'return=minimal';
+    const carries = row.text || row.reasons || row.last_action || row.error_code;
+    const prefer = row.prompt_id ? `return=minimal,resolution=${carries ? 'merge-duplicates' : 'ignore-duplicates'}` : 'return=minimal';
     const res = await fetchImpl(url, {
       method: 'POST',
       headers: { ...auth, 'Content-Type': 'application/json', Prefer: prefer },

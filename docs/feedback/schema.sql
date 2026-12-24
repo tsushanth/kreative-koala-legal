@@ -22,3 +22,8 @@ comment on column public.app_feedback.reasons is 'Uninstall page (/uninstalled) 
 alter table public.app_feedback add column if not exists prompt_id uuid;  -- applied 2026-12-23 as migration "app_feedback_prompt_id"
 create unique index if not exists app_feedback_prompt_id_key on public.app_feedback (prompt_id);  -- nulls stay distinct: old rows and posts without it are unaffected
 comment on column public.app_feedback.prompt_id is 'Random UUID per showing of the Enjoying card (RatingKit-Android :enjoy, 2026-12-23), never a user or install id. The No is posted at the tap and its later text merges into the same row (Worker upsert on this column).';
+-- applied 2026-12-23 as migration "app_feedback_app_reasons" (in-app No step: one-tap reasons + context):
+alter table public.app_feedback drop constraint app_feedback_reasons_check;
+alter table public.app_feedback add constraint app_feedback_reasons_check check (reasons is null or (cardinality(reasons) between 1 and 9 and reasons <@ array['didnt_work_on_site','too_slow','missing_feature','found_better','privacy_concern','only_needed_once','something_broke','wrong_results','other']::text[]));
+alter table public.app_feedback add column if not exists last_action text check (last_action is null or last_action ~ '^[a-z0-9_]{1,40}$');
+alter table public.app_feedback add column if not exists error_code text check (error_code is null or error_code ~ '^[A-Za-z0-9_.:-]{1,40}$');

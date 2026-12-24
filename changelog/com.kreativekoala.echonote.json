@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 68,
+      "versionName": "1.15.19",
+      "date": "2026-12-24",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Quiet recordings now come back with text, and you can retry with a boost.",
+          "Tell us what isn't working from Settings, Send feedback."
+        ]
+      }
+    },
+    {
       "versionCode": 67,
       "versionName": "1.15.18",
       "date": "2026-12-23",

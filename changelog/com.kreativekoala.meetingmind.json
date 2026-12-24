@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 90,
+      "versionName": "1.7.37",
+      "date": "2026-12-24",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "You can now tell us how the app is going with one tap, right after you finish something.",
+          "If your microphone picks up no sound, for example during a call, the app now tells you.",
+          "Choose whether the app joins meetings from your calendar."
+        ]
+      }
+    },
+    {
       "versionCode": 89,
       "versionName": "1.7.36",
       "date": "2026-12-23",

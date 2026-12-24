@@ -24,6 +24,12 @@ const CSP = [
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    // One host for search: www.kreativekoala.llc served every page as a copy with no canonical.
+    if (url.hostname === 'www.kreativekoala.llc') {
+      url.hostname = 'kreativekoala.llc';
+      url.protocol = 'https:';
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.protocol === 'http:') {
       url.protocol = 'https:';
       return Response.redirect(url.toString(), 301);

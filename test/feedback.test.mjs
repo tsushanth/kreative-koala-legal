@@ -93,14 +93,11 @@ test('text: control characters stripped, capped at 2000, empty becomes null, mis
 });
 
 test('every changelog feed has an explicit feedback policy', () => {
-  // These apps open a mail draft. Keep the HTTP endpoint closed to them.
-  const emailOnly = new Set([
-    'com.factory.babychronoinfantcaretracker',
-    'com.factory.momentsofexpectancy',
-    'com.factory.nutriwiseaidietcoach',
-    'com.factory.scanswiftpro',
-  ]);
-  for (const pkg of emailOnly) assert.equal(packageAllowed(pkg), false, pkg);
+  // Apps that only open a mail draft stay closed to the HTTP endpoint. None today: the four factory apps send from
+  // their next version (owner 2026-12-24).
+  const emailOnly = new Set([]);
+  for (const pkg of ['com.factory.babychronoinfantcaretracker', 'com.factory.momentsofexpectancy', 'com.factory.nutriwiseaidietcoach',
+    'com.factory.scanswiftpro']) assert.ok(packageAllowed(pkg), pkg);
   assert.equal(packageAllowed('com.factory.unknown'), false);
   for (const p of ['com.kreativekoala.riddleverse', 'com.listenai', 'com.listenai.describe', 'com.appfactory.calcmasterpro', 'com.voxkey.ime',
     'com.securevox.app', 'com.leanhealthmd.leanhealth', 'com.launcher.ai', 'ai.simplyapply.app']) assert.ok(packageAllowed(p), p);

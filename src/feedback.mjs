@@ -66,7 +66,9 @@ export const utcDayStart = (nowMs) => `${new Date(nowMs).toISOString().slice(0, 
 
 // Package allowlist: exact ids and prefixes. Email-only changelog packages must stay excluded (test/feedback.test.mjs).
 export const PACKAGE_PREFIXES = ['com.kreativekoala.', 'com.listenai', 'com.appfactory.', 'ai.simplyappl'];
-export const PACKAGE_EXACT = new Set(['com.voxkey.ime', 'com.securevox.app', 'com.leanhealthmd.leanhealth', 'com.launcher.ai']);
+export const PACKAGE_EXACT = new Set(['com.voxkey.ime', 'com.securevox.app', 'com.leanhealthmd.leanhealth', 'com.launcher.ai',
+  // Factory apps that send the Enjoying? answer from their next version (owner 2026-12-24: Send with no email step).
+  'com.factory.babychronoinfantcaretracker', 'com.factory.momentsofexpectancy', 'com.factory.nutriwiseaidietcoach', 'com.factory.scanswiftpro']);
 // Our published Chrome Web Store items (publisher Kreative Koala, 19 live on 2026-12-19), for the /uninstalled page.
 export const EXTENSION_IDS = new Map([
   ['plghflfobpneelpjmmomlpnmaeldiioa', 'Site Narrator'],

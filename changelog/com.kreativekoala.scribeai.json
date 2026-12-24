@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 110,
+      "versionName": "58.49",
+      "date": "2026-12-24",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "You can now tell us how the app is going with one tap, right after you finish something.",
+          "Signing in with Google works again if you leave the app or turn your phone mid sign-in.",
+          "Tell us what isn't working from the menu, Send feedback."
+        ]
+      }
+    },
+    {
       "versionCode": 109,
       "versionName": "58.48",
       "date": "2026-12-23",

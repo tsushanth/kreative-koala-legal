@@ -351,3 +351,39 @@ test('in-app No step: bare tap still ignore-duplicates; invalid context dropped,
   assert.equal('error_code' in g.calls[0].body, false);
   assert.match(g.calls[0].init.headers.Prefer, /ignore-duplicates/);
 });
+
+// ---- device fields for robot filtering (2026-12-25)
+test('device fields: absent = row unchanged; present = passed through; robot_suspect recomputed', async () => {
+  const { cleanDevice, knownRobotModel } = await import('../src/feedback.mjs');
+  const plain = validate(good);
+  for (const k of ['device_model', 'sdk_int', 'installer', 'is_test_lab', 'robot_suspect', 'prtest']) assert.equal(k in plain, false);
+  const row = validate({ ...good, device_model: 'SM-S901U', sdk_int: 34, installer: 'com.android.vending', is_test_lab: false, robot_suspect: false, prtest: 'true' });
+  assert.deepEqual([row.device_model, row.sdk_int, row.installer, row.is_test_lab, row.robot_suspect, row.prtest], ['SM-S901U', 34, 'com.android.vending', false, false, true]);
+  assert.equal(validate({ ...good, device_model: 'OnePlus OnePlus8Pro', sdk_int: 30, robot_suspect: false }).robot_suspect, true);
+  assert.equal(validate({ ...good, installer: 'com.google.android.packageinstaller' }).robot_suspect, true);
+  assert.equal(validate({ ...good, is_test_lab: true }).robot_suspect, true);
+  assert.deepEqual(cleanDevice({ device_model: 'a\nb', sdk_int: '34', installer: 'not a pkg', is_test_lab: 'maybe' }), {});
+  assert.equal(knownRobotModel('Pixel 8 Pro', 34), false);
+  assert.equal(knownRobotModel('Google Pixel 8 Pro', 33), true);
+});
+
+test('device fields: a malformed value never costs the answer, and the insert body carries only the present fields', async () => {
+  const f = fakeFetch();
+  const res = await handleFeedback(post({ ...good, device_model: 42, sdk_int: 31, robot_suspect: 'nope' }), ENV, { fetchImpl: f });
+  assert.equal(res.status, 204);
+  assert.equal(f.calls[0].body.sdk_int, 31);
+  assert.equal('device_model' in f.calls[0].body, false);
+  assert.equal('robot_suspect' in f.calls[0].body, false);
+});
+
+test('device migration: every column nullable, view with security_invoker and the package filters, rollback drops them', () => {
+  const m = readFileSync(new URL('../docs/feedback/migrations/20261225_app_feedback_device_columns.sql', import.meta.url), 'utf8');
+  const r = readFileSync(new URL('../docs/feedback/migrations/20261225_app_feedback_device_columns.rollback.sql', import.meta.url), 'utf8');
+  for (const c of ['device_model', 'sdk_int', 'installer', 'is_test_lab', 'robot_suspect', 'prtest']) {
+    assert.match(m, new RegExp(`add column if not exists ${c} `));
+    assert.match(r, new RegExp(`drop column if exists ${c};`));
+  }
+  assert.doesNotMatch(m, /(text|integer|boolean) not null/i);
+  assert.match(m, /security_invoker = on/);
+  for (const p of ["'%.prtest%'", "'%.debug'", "'%.dev'"]) assert.ok(m.includes(p), p);
+});

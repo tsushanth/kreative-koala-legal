@@ -40,6 +40,11 @@
 // 429 and nothing is stored. Soft cap: concurrent posts can overshoot by a few. If the count fails, the insert is tried.
 // Unknown extra fields are ignored so a newer library cannot lose answers; the six contract fields are validated
 // (placement and reasons are optional and are never a reason for a 400, see above).
+// Device fields (2026-12-25, owner-approved, robot filtering): device_model, sdk_int, installer, is_test_lab, robot_suspect,
+// prtest at the top level of the body, all optional and never a reason to reject (a malformed value is dropped). Only the
+// fields that are present are written, so the second post of a prompt (text merge) never blanks the first post's values.
+// robot_suspect is stored as the app's guess OR Test Lab OR an installer other than Google Play OR a known store robot model.
+// View public.app_feedback_real leaves those rows and .prtest/.debug/.dev packages out (docs/feedback/migrations/).
 // Reading: scripts/feedback.mjs, or the Supabase table editor. Docs: docs/feedback/README.md.
 
 export const MAX_BODY_BYTES = 16 * 1024;
@@ -139,6 +144,41 @@ export function cleanContext(value, re) {
   return typeof value === 'string' && re.test(value) ? value : null;
 }
 
+const MODEL_RE = /^[\x20-\x7E]{1,64}$/;
+const flag = (v) => (v === true || v === 'true' ? true : v === false || v === 'false' ? false : null);
+
+/** Known store robot models (owner rule 2026-12-25), Build.MODEL alone or after the manufacturer. Keep in step with the view. */
+export function knownRobotModel(model, sdk) {
+  if (!model) return false;
+  const d = model.toLowerCase();
+  const is = (m) => d === m.toLowerCase() || d.endsWith(` ${m.toLowerCase()}`);
+  const word = (p) => d.startsWith(p) || d.includes(` ${p}`);
+  if (sdk === 30 && ['OnePlus8Pro', 'IN2025', 'IN2023'].some(is)) return true;
+  if ([30, 33, 35].includes(sdk) && is('Pixel 8 Pro')) return true;
+  if (['HRY-LX1T', 'A0001'].some(is)) return true;
+  return word('sdk_gphone') || word('generic') || word('qemu') || d.includes('emulator');
+}
+
+/** Pure: the device fields that are present and valid (snake_case columns); {} for an app that sends none. Never rejects. */
+export function cleanDevice(input) {
+  const out = {};
+  const model = typeof input.device_model === 'string' && MODEL_RE.test(input.device_model.trim()) ? input.device_model.trim() : null;
+  const sdk = Number.isInteger(input.sdk_int) && input.sdk_int >= 1 && input.sdk_int <= 99 ? input.sdk_int : null;
+  const installer = typeof input.installer === 'string' && input.installer.length <= 100 && PACKAGE_RE.test(input.installer) ? input.installer : null;
+  const testLab = flag(input.is_test_lab);
+  const prtest = flag(input.prtest);
+  const client = flag(input.robot_suspect);
+  if (model !== null) out.device_model = model;
+  if (sdk !== null) out.sdk_int = sdk;
+  if (installer !== null) out.installer = installer;
+  if (testLab !== null) out.is_test_lab = testLab;
+  if (prtest !== null) out.prtest = prtest;
+  const robot = client === true || testLab === true || (installer !== null && installer !== 'com.android.vending') || knownRobotModel(model, sdk);
+  if (robot) out.robot_suspect = true;
+  else if (client === false || model !== null || installer !== null) out.robot_suspect = false;
+  return out;
+}
+
 /** Pure: the row to store (without ip_hash), or null when the input breaks the contract. */
 export function validate(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
@@ -159,6 +199,7 @@ export function validate(input) {
   if (lastAction) row.last_action = lastAction;
   const errorCode = cleanContext(input.error_code, ERROR_CODE_RE);
   if (errorCode) row.error_code = errorCode;
+  Object.assign(row, cleanDevice(input));
   return row;
 }
 

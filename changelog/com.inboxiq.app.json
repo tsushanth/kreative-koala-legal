@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 27,
+      "versionName": "0.6.13",
+      "date": "2026-12-24",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "If something isn't working, you can now pick a reason and add a short note to your feedback email.",
+          "Feedback and crash report emails now open already filled in."
+        ]
+      }
+    },
+    {
       "versionCode": 26,
       "versionName": "0.6.12",
       "date": "2026-12-23",

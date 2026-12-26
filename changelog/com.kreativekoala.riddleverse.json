@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 220,
+      "versionName": "220.0",
+      "date": "2026-12-26",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Every game now has its own picture of the board on Home, Categories and start screens.",
+          "Your daily reminder now arrives at the hour you chose, not hours later.",
+          "Game names on the Try these next cards are easier to read."
+        ]
+      }
+    },
+    {
       "versionCode": 219,
       "versionName": "219.0",
       "date": "2026-12-26",

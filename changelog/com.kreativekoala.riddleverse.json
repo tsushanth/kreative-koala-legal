@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 219,
+      "versionName": "219.0",
+      "date": "2026-12-26",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Total play time in Progress & Stats now shows the real time you played; it was showing far too many hours.",
+          "Top 10 scores now lists your real best scores.",
+          "Start screens update right after a game, without reopening them."
+        ]
+      }
+    },
+    {
       "versionCode": 218,
       "versionName": "218.0",
       "date": "2026-12-26",

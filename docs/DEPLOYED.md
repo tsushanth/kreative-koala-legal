@@ -2,6 +2,7 @@
 
 | Date | main SHA | Worker version | What went live | Checked |
 |---|---|---|---|---|
+| 2026-12-26 | 9c452dc | Workers Builds auto-deploy (version id not read) | NutriWise feature-use counts item adds "tapping a recipe (from version 1.0.12)" (PR #327, fe-g7) | live /privacy shows the new phrase (curl) |
 | 2026-12-26 | 8ce8626 | Workers Builds auto-deploy (version id not read) | LaneReady 1.0.8 counts (PR #323, feature events fe-g9, privacy approval standing): section 32 now says internet access for anonymous counts only, new-user counts and feature-use counts items; section 31 email-answer item adjusted | kreativekoala.llc/privacy byte-equal to main 8ce8626 (curl + cmp). Rollback: revert #323. |
 | 2026-12-26 | 08b5a8e | Workers Builds auto-deploy (version id not read) | Feature-use events (PR #312, feature events fe-g4, privacy approval standing): section 11 VoxKey 0.9.14 sentence, section 19 Pixora 1.21.14/1.21.15 feature events, section 13 SurfSense 10.2.17 "Screens and features used" item | live /privacy shows all three (curl grep, 3 matches) |
 | 2026-12-26 | fd92c9a | Workers Builds auto-deploy (version id not read) | Feature-use counts items (PR #311, feature events fe-g7, privacy approval standing): /privacy Sketchly 1.0.11, BabyChrono 1.0.11, Moments of Expectancy 1.0.10, NutriWise 1.0.11 | live /privacy shows the 4 new items (curl, 8 feature-use items total) |

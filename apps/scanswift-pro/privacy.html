@@ -110,6 +110,13 @@ which of these happened and how many times that day: no ID, no app version
 and none of your documents. These counts are always on in release builds;
 test builds send nothing. They go to the same database as the answers above
 and are not shared or sold.</p>
+<p>From version 1.1.11, the app also adds 1 to an anonymous daily count,
+once per installation, the first time the app is opened and the first time
+you save a scan, so we can see whether new users reach a saved scan.
+Installations from before that version are counted under separate names.
+These counts carry the same device facts as the app's other records (device
+model, Android version, install source and whether the phone looks like an
+automated test device) and no ID and none of your documents.</p>
 <p>The "Enjoying ScanSwift Pro?" card: up to version 1.1.7 it sent nothing to
 us itself, apart from those counts, and tapping No opened your email app. From
 version 1.1.8, your Yes or No answer, and after No the reasons you tap (Something

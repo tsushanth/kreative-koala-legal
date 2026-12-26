@@ -2,6 +2,7 @@
 
 | Date | main SHA | Worker version | What went live | Checked |
 |---|---|---|---|---|
+| 2026-12-26 | fd92c9a | Workers Builds auto-deploy (version id not read) | Feature-use counts items (PR #311, feature events fe-g7, privacy approval standing): /privacy Sketchly 1.0.11, BabyChrono 1.0.11, Moments of Expectancy 1.0.10, NutriWise 1.0.11 | live /privacy shows the 4 new items (curl, 8 feature-use items total) |
 | 2026-12-26 | 1f0f79a | Workers Builds auto-deploy (version id not read) | Feature-use counts items (PR #316, feature events fe-g8, privacy approval standing): /privacy SmartSpace 1.1.17, Exam Ace 1.0.9, ScanSwift Pro 1.1.12, PDFGenius 1.0.10; /apps/scanswift-pro/privacy same paragraph, last updated 2026-12-26. | kreativekoala.llc/privacy and /apps/scanswift-pro/privacy byte-equal to main (checked after the merge) and contain the new items. Rollback: revert #316. |
 | 2026-12-26 | 4f463fc | Workers Builds auto-deploy (version id not read; check run passed) | NotifyPal Feature counts item (PR #315, feature events fe-g5, privacy approval standing): section 12 lists 6.4.18 notification counts and 6.4.19 screen/watcher/change counts | curl https://kreativekoala.llc/privacy shows "Feature counts (version 6.4.18 and later)" |
 | 2026-12-26 | a72cef0 | Workers Builds auto-deploy (version id not read) | Feature counts items (PR #313, feature events, privacy approval standing): section 16 CalcMaster Pro 1.4.6, section 18 Lullaby Haven 1.2.17 | live /privacy shows both "Feature counts" items |

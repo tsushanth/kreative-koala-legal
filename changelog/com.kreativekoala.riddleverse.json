@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 218,
+      "versionName": "218.0",
+      "date": "2026-12-26",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "The level you pick on the start screen now applies in 22 more games, including Unique Object, Symmetry, Memory Match and Number Sequence.",
+          "Wins and losses are now recorded correctly, so streaks, scores and stats match how each round really went.",
+          "Each round now counts once in your stats; some games were counting it twice."
+        ]
+      }
+    },
+    {
       "versionCode": 211,
       "versionName": "211.0",
       "date": "2026-12-23",

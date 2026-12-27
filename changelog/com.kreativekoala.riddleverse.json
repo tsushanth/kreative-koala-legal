@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 223,
+      "versionName": "223.0",
+      "date": "2026-12-27",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "The streak card now says your streak bonus goes to your XP, instead of showing a score multiplier that was never applied.",
+          "The streak counter during a game now shows just your streak."
+        ]
+      }
+    },
+    {
       "versionCode": 222,
       "versionName": "222.0",
       "date": "2026-12-27",

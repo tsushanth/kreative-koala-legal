@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 221,
+      "versionName": "221.0",
+      "date": "2026-12-27",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Points shown after each right answer now add up to the total you earn for the round.",
+          "Your total score now grows by the right amount for each correct answer.",
+          "A round of puzzles now counts as one game in your wins and stats, not five."
+        ]
+      }
+    },
+    {
       "versionCode": 220,
       "versionName": "220.0",
       "date": "2026-12-26",

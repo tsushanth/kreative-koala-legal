@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 222,
+      "versionName": "222.0",
+      "date": "2026-12-27",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Games you open from Explore now start in your browser instead of sending you back to the app home screen.",
+          "Sharing your daily result no longer closes the app if the share menu fails to open."
+        ]
+      }
+    },
+    {
       "versionCode": 221,
       "versionName": "221.0",
       "date": "2026-12-26",

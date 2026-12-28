@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 224,
+      "versionName": "224.0",
+      "date": "2026-12-27",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Trail: touching your drawn line no longer erases it by accident. Dragging off an older part of the line now asks before cutting it back.",
+          "The day streak card now reminds you to play tomorrow to keep your streak going."
+        ]
+      }
+    },
+    {
       "versionCode": 223,
       "versionName": "223.0",
       "date": "2026-12-27",

@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 226,
+      "versionName": "226.0",
+      "date": "2026-12-28",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Sudoku and the other grid puzzles: the points on the Solved popup now match what you earn.",
+          "Leveling up now adds the bonus points shown on the level-up card to your score.",
+          "The points breakdown now says Streak points, so it reads apart from the streak XP bonus."
+        ]
+      }
+    },
+    {
       "versionCode": 225,
       "versionName": "225.0",
       "date": "2026-12-28",

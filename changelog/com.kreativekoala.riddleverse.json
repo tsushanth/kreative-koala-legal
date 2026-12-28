@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 227,
+      "versionName": "227.0",
+      "date": "2026-12-28",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "When you create or remix a game, RiddleVerse now asks up to three quick questions first, with the best choice already picked, so one tap still builds it.",
+          "If your idea is unclear, you get a few game ideas to pick from instead of a random build."
+        ]
+      }
+    },
+    {
       "versionCode": 226,
       "versionName": "226.0",
       "date": "2026-12-28",

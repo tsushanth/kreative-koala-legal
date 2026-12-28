@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 225,
+      "versionName": "225.0",
+      "date": "2026-12-28",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Dual Card now shows one question at a time, so it's clear which card you're answering.",
+          "Categories and For You cards now show a picture of each game."
+        ]
+      }
+    },
+    {
       "versionCode": 224,
       "versionName": "224.0",
       "date": "2026-12-27",

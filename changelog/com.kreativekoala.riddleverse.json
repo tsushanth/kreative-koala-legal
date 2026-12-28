@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 228,
+      "versionName": "228.0",
+      "date": "2026-12-28",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Share a custom puzzle set and the link opens that exact set. The puzzle gallery now shows real play numbers.",
+          "Your progress chart now shows your real accuracy.",
+          "When you create a custom game, you can now pick its sound, and shared game results open straight in the app."
+        ]
+      }
+    },
+    {
       "versionCode": 227,
       "versionName": "227.0",
       "date": "2026-12-28",

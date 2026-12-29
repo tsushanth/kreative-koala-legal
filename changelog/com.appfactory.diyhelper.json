@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "app": "FixAlong",
+  "package": "com.appfactory.diyhelper",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 5,
+      "versionName": "1.0.0",
+      "date": "2026-12-29",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "First release of FixAlong: hands-free, step-by-step help for six small car and home fixes, with camera checks, a parts finder and a Fix list."
+        ]
+      }
+    }
+  ]
+}

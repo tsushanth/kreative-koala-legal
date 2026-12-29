@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "app": "RiddleRush",
+  "package": "com.kreativekoala.riddlerush",
+  "platform": "android",
+  "minSupportedVersionCode": 0,
+  "releases": [
+    {
+      "versionCode": 17,
+      "versionName": "17.0",
+      "date": "2026-12-29",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Updated for the latest Android version: screens now fit properly around the navigation bar and keyboard."
+        ]
+      }
+    }
+  ]
+}

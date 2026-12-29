@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 20,
+      "versionName": "1.0.16",
+      "date": "2026-12-29",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Small fixes and improvements."
+        ]
+      }
+    },
+    {
       "versionCode": 9,
       "versionName": "1.0.5",
       "date": "2026-12-23",

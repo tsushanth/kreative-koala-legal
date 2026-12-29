@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 42,
+      "versionName": "2.12.18",
+      "date": "2026-12-29",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Thread audio starts sooner: listening begins after the first part while the rest is prepared."
+        ]
+      }
+    },
+    {
       "versionCode": 35,
       "versionName": "2.12.11",
       "date": "2026-12-24",

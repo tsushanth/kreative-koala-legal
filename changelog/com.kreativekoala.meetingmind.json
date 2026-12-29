@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 105,
+      "versionName": "1.7.52",
+      "date": "2026-12-29",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "When a new version is out, the app can offer to update it without leaving the app.",
+          "Buttons that used to do nothing now tell you what happened, and lists that fail to load offer Retry instead of looking empty.",
+          "The share menu now says \"Record with Meeting Mind\"."
+        ]
+      }
+    },
+    {
       "versionCode": 104,
       "versionName": "1.7.51",
       "date": "2026-12-29",

@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 81,
+      "versionName": "1.15.32",
+      "date": "2026-12-29",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "When a new version is out, the app can offer to update it without leaving the app.",
+          "Buttons that used to do nothing now tell you what happened.",
+          "The transcript-ready notification switch now shows whether notifications are really allowed, with a link to turn them on."
+        ]
+      }
+    },
+    {
       "versionCode": 80,
       "versionName": "1.15.31",
       "date": "2026-12-29",

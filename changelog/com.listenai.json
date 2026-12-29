@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 136,
+      "versionName": "2.15.23",
+      "date": "2026-12-29",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "When a new version is out, the app can offer to update it without leaving the app.",
+          "Buttons that used to do nothing now tell you what happened."
+        ]
+      }
+    },
+    {
       "versionCode": 135,
       "versionName": "2.15.22",
       "date": "2026-12-29",

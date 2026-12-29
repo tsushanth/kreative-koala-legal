@@ -6,6 +6,21 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 231,
+      "versionName": "231.0",
+      "date": "2026-12-29",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Puzzle sets from the Puzzles tab now open in the right game, for example Anagrams sets open as Jumble.",
+          "Every button now responds: if something can't load, you see why and can try again.",
+          "Tutorials for shared and custom puzzle sets now match the game you play.",
+          "Image Match Hard now gives you 60 seconds per question."
+        ]
+      }
+    },
+    {
       "versionCode": 230,
       "versionName": "230.0",
       "date": "2026-12-29",

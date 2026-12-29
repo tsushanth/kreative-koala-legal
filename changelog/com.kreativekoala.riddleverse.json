@@ -6,6 +6,21 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 229,
+      "versionName": "229.0",
+      "date": "2026-12-29",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Anagram puzzles: the clue stays hidden until you tap Hint, and each tap shows one more.",
+          "Shared multiple-choice puzzle sets now open with their choices.",
+          "Making a custom puzzle set: answer a quick question or two first, then your set is built.",
+          "Made a custom game? See its history, undo a change, or bring back an earlier version."
+        ]
+      }
+    },
+    {
       "versionCode": 228,
       "versionName": "228.0",
       "date": "2026-12-28",

@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 37,
+      "versionName": "10.2.22",
+      "date": "2026-12-29",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "On Samsung phones, the usage access screen now shows where to find the switch."
+        ]
+      }
+    },
+    {
       "versionCode": 29,
       "versionName": "10.2.14",
       "date": "2026-12-23",

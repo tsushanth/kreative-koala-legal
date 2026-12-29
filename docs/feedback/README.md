@@ -47,6 +47,18 @@ Rules: package must match `com.kreativekoala.*`, `com.listenai*`, `com.appfactor
 `com.voxkey.ime`, `com.securevox.app`, `com.leanhealthmd.leanhealth`, `com.launcher.ai`, or one of the 19 Chrome Web Store ids in `EXTENSION_IDS` (see the coverage test). `text` has control
 characters (except newline and tab) and bidi overrides removed, is trimmed, cut to 2000 characters, and empty becomes null.
 
+### Answer context (`ctx`, added 2026-12-29)
+
+RatingKit-Android `:enjoy` apps that register a context provider (`SessionTrail`) add `"ctx": {...}` to the Yes / No tap post:
+`last_action`, `last_outcome` (ok/failed/cancelled), `last_error_code`, `last_duration_s`, `slowest_wait_s_session`,
+`failures_session`, `actions_session`, `secs_since_last_action`, `mins_since_install`, `session_n`, `network`, `app_build`,
+`install_hash`, `recent_actions`. Ids, outcomes, counts and timings only. Never a reason for a 400: keys must match
+`^[a-z][a-z0-9_]{0,39}$`, values are strings or numbers (stored as strings, cut to 100 chars), at most 25 keys, the rest is
+dropped. Stored in `ctx jsonb`; a valid `ctx.install_hash` (32 hex: sha256 of a random id made on the phone) also goes to
+column `install_hash` (indexed) to join an install's answers with its failures. Only written when present, so the Send merge
+never blanks it. If the Send post reaches the endpoint before the tap post (a retry), the tap's ctx is not stored (the tap is
+insert-or-nothing). Migration: `migrations/20261229_app_feedback_ctx.sql` (also rebuilds `app_feedback_real`), rollback next to it.
+
 ## Storage
 
 Table `public.app_feedback` in Supabase project `mlofjzlmncgnhxbiuemf` (outreach / SummaryAI, the same project

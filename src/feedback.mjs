@@ -45,6 +45,14 @@
 // fields that are present are written, so the second post of a prompt (text merge) never blanks the first post's values.
 // robot_suspect is stored as the app's guess OR Test Lab OR an installer other than Google Play OR a known store robot model.
 // View public.app_feedback_real leaves those rows and .prtest/.debug/.dev packages out (docs/feedback/migrations/).
+// Answer context (2026-12-29, owner request, privacy approval granted; RatingKit-Android :enjoy SessionTrail): an optional
+// "ctx" object on the Yes / No tap post with what the person just did: ids, outcomes, counts and timings (last_action,
+// last_outcome, last_error_code, last_duration_s, slowest_wait_s_session, failures_session, actions_session,
+// secs_since_last_action, mins_since_install, session_n, network, app_build, install_hash, recent_actions). Never a reason to
+// reject: keys must match ^[a-z][a-z0-9_]{0,39}$, values are strings or numbers cut to 100 characters, at most 25 keys, anything
+// else is dropped. Stored as ctx jsonb; ctx.install_hash (32 hex: sha256 of a random id made on the phone, not Android ID or an
+// ad id) is also kept in its own column install_hash so answers can be joined to an install's failures. Only written when
+// present (the text merge never blanks it).
 // Reading: scripts/feedback.mjs, or the Supabase table editor. Docs: docs/feedback/README.md.
 
 export const MAX_BODY_BYTES = 16 * 1024;
@@ -65,6 +73,10 @@ export const APP_REASONS = ['something_broke', 'too_slow', 'wrong_results', 'mis
 export const ALL_REASONS = [...REASONS, ...APP_REASONS.filter((r) => !REASONS.includes(r))];
 export const LAST_ACTION_RE = /^[a-z0-9_]{1,40}$/;
 export const ERROR_CODE_RE = /^[A-Za-z0-9_.:-]{1,40}$/;
+export const CTX_KEY_RE = /^[a-z][a-z0-9_]{0,39}$/;
+export const CTX_MAX_KEYS = 25;
+export const CTX_MAX_VALUE = 100;
+export const INSTALL_HASH_RE = /^[0-9a-f]{32}$/;
 
 /** Start of the UTC day containing nowMs, as an ISO timestamp (YYYY-MM-DDT00:00:00Z). */
 export const utcDayStart = (nowMs) => `${new Date(nowMs).toISOString().slice(0, 10)}T00:00:00Z`;
@@ -179,6 +191,23 @@ export function cleanDevice(input) {
   return out;
 }
 
+/** Pure: the cleaned ctx object, or null when there is nothing valid (missing, not an object, all keys bad). Never rejects. */
+export function cleanCtx(ctx) {
+  if (!ctx || typeof ctx !== 'object' || Array.isArray(ctx)) return null;
+  const out = {};
+  let n = 0;
+  for (const [k, v] of Object.entries(ctx)) {
+    if (n >= CTX_MAX_KEYS) break;
+    if (!CTX_KEY_RE.test(k)) continue;
+    if (typeof v !== 'string' && !(typeof v === 'number' && Number.isFinite(v))) continue;
+    const s = String(v).replace(CONTROL_RE, '').slice(0, CTX_MAX_VALUE);
+    if (!s) continue;
+    out[k] = s;
+    n++;
+  }
+  return n ? out : null;
+}
+
 /** Pure: the row to store (without ip_hash), or null when the input breaks the contract. */
 export function validate(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return null;
@@ -200,6 +229,11 @@ export function validate(input) {
   const errorCode = cleanContext(input.error_code, ERROR_CODE_RE);
   if (errorCode) row.error_code = errorCode;
   Object.assign(row, cleanDevice(input));
+  const ctx = cleanCtx(input.ctx);
+  if (ctx) {
+    row.ctx = ctx;
+    if (INSTALL_HASH_RE.test(ctx.install_hash || '')) row.install_hash = ctx.install_hash;
+  }
   return row;
 }
 

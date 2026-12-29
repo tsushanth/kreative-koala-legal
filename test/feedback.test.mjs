@@ -387,3 +387,40 @@ test('device migration: every column nullable, view with security_invoker and th
   assert.match(m, /security_invoker = on/);
   for (const p of ["'%.prtest%'", "'%.debug'", "'%.dev'"]) assert.ok(m.includes(p), p);
 });
+
+// ---- answer context (2026-12-29)
+test('ctx: absent = row unchanged; valid keys kept, bad ones dropped, install_hash copied to its column', async () => {
+  const { cleanCtx } = await import('../src/feedback.mjs');
+  const plain = validate(good);
+  assert.equal('ctx' in plain, false);
+  assert.equal('install_hash' in plain, false);
+  const h = '0123456789abcdef0123456789abcdef';
+  const row = validate({ ...good, ctx: { last_action: 'build', last_outcome: 'failed', session_n: 3, 'Bad Key': 'x', nested: { a: 1 }, long: 'y'.repeat(150), install_hash: h } });
+  assert.deepEqual(row.ctx, { last_action: 'build', last_outcome: 'failed', session_n: '3', long: 'y'.repeat(100), install_hash: h });
+  assert.equal(row.install_hash, h);
+  assert.equal(validate({ ...good, ctx: { install_hash: 'not-a-hash' } }).install_hash, undefined);
+  for (const bad of [null, 'x', [1], 42, {}, { 'A': 'b' }]) assert.equal(cleanCtx(bad), null);
+  assert.equal(Object.keys(cleanCtx(Object.fromEntries([...Array(40).keys()].map((i) => [`k${i}`, 'v'])))).length, 25);
+});
+
+test('ctx: a malformed ctx never costs the answer; a valid one reaches the insert body', async () => {
+  let f = fakeFetch();
+  let res = await handleFeedback(post({ ...good, ctx: 'nope' }), ENV, { fetchImpl: f });
+  assert.equal(res.status, 204);
+  assert.equal('ctx' in f.calls[0].body, false);
+  f = fakeFetch();
+  res = await handleFeedback(post({ ...good, text: null, prompt_id: '0b6f7c1e-1111-4a2b-9c3d-123456789abc', ctx: { last_outcome: 'ok' } }), ENV, { fetchImpl: f });
+  assert.equal(res.status, 204);
+  assert.deepEqual(f.calls[0].body.ctx, { last_outcome: 'ok' });
+});
+
+test('ctx migration: nullable columns, the view rebuilt, rollback drops them', () => {
+  const m = readFileSync(new URL('../docs/feedback/migrations/20261229_app_feedback_ctx.sql', import.meta.url), 'utf8');
+  const r = readFileSync(new URL('../docs/feedback/migrations/20261229_app_feedback_ctx.rollback.sql', import.meta.url), 'utf8');
+  for (const c of ['ctx', 'install_hash']) {
+    assert.match(m, new RegExp(`add column if not exists ${c} `));
+    assert.match(r, new RegExp(`drop column if exists ${c}`));
+  }
+  assert.match(m, /create or replace view public\.app_feedback_real with \(security_invoker = on\)/);
+  assert.match(r, /create view public\.app_feedback_real with \(security_invoker = on\)/);
+});

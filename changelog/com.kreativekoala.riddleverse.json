@@ -6,6 +6,22 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 230,
+      "versionName": "230.0",
+      "date": "2026-12-29",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "New memory game, Pair Match: flip two cards at a time and find every pair before time runs out. Pick a theme like Animals or Space.",
+          "Flow Puzzle, Image Match and Find Differences are back.",
+          "Challenge a friend with a score to beat, and see Featured games and creator pages.",
+          "Make your own game or puzzle set for free, even before you sign in.",
+          "New Focus and Geography filters, clearer game names, and fixes for For You tiles, shared puzzle sets and Subtraction."
+        ]
+      }
+    },
+    {
       "versionCode": 229,
       "versionName": "229.0",
       "date": "2026-12-29",

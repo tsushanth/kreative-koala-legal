@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 82,
+      "versionName": "12.16.18",
+      "date": "2026-12-29",
+      "status": "live",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "If topics can't load, Home now says so and gives you a Retry button instead of a blank screen.",
+          "Chat messages and topic requests on live radio now tell you when they couldn't be sent.",
+          "Tapping a link or the call-in number no longer does nothing on phones without a browser or dialer."
+        ]
+      }
+    },
+    {
       "versionCode": 81,
       "versionName": "12.16.17",
       "date": "2026-12-29",

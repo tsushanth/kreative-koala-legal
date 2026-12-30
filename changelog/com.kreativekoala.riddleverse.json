@@ -13,7 +13,7 @@
       "importance": "normal",
       "notes": {
         "en": [
-          "Your game's history page and version preview no longer sit behind the status bar or navigation bar.",
+          "The tap-to-edit page for your games and its version preview now show the close button and title, and stay clear of the status and navigation bars.",
           "The out-of-coins card in Browse now fits fully on screen.",
           "Help pages in word and spatial games now stay clear of the system bars."
         ]

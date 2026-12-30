@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 233,
+      "versionName": "233.0",
+      "date": "2026-12-30",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Your game's history page and version preview no longer sit behind the status bar or navigation bar.",
+          "The out-of-coins card in Browse now fits fully on screen.",
+          "Help pages in word and spatial games now stay clear of the system bars."
+        ]
+      }
+    },
+    {
       "versionCode": 232,
       "versionName": "232.0",
       "date": "2026-12-29",

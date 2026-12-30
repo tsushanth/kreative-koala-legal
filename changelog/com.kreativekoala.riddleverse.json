@@ -6,6 +6,21 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 232,
+      "versionName": "232.0",
+      "date": "2026-12-29",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "The Puzzles tab now tells you when it can't connect and lets you try again.",
+          "Tutorial Skip and Next buttons no longer sit behind the navigation bar.",
+          "Searching puzzle sets now finds every set, not just the ones already loaded.",
+          "Custom and shared Anagram sets now start with their own first word."
+        ]
+      }
+    },
+    {
       "versionCode": 231,
       "versionName": "231.0",
       "date": "2026-12-29",

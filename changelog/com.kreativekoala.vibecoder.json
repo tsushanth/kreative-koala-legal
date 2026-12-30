@@ -6,6 +6,21 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 122,
+      "versionName": "2.8.22",
+      "date": "2026-12-30",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "New: turn a spreadsheet into a dashboard. Pick Dashboard when you start a new app and attach a CSV or Excel file.",
+          "New: download your app for Google Play, ready to upload to your own Play Console.",
+          "A finished slide deck now stays finished after you close and reopen the app.",
+          "If you ask for a change to an app that was deleted, you now get a clear message instead of an error."
+        ]
+      }
+    },
+    {
       "versionCode": 118,
       "versionName": "2.8.18",
       "date": "2026-12-29",

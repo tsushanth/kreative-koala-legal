@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 44,
+      "versionName": "1.21.20",
+      "date": "2026-12-31",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "When you're offline, Pixora now says it couldn't reach the server and offers Retry, instead of showing a technical error.",
+          "Deleting, archiving or uploading without a connection now tells you it didn't work within about 15 seconds.",
+          "Tab names in German and other long languages now fit on one line."
+        ]
+      }
+    },
+    {
       "versionCode": 43,
       "versionName": "1.21.19",
       "date": "2026-12-31",

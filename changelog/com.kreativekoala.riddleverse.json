@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 233,
+      "versionName": "233.0",
+      "date": "2026-12-30",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "The tap-to-edit page for your games and its version preview now show the close button and title, and stay clear of the status and navigation bars.",
+          "The out-of-coins card in Browse now fits fully on screen.",
+          "Help pages in word and spatial games now stay clear of the system bars."
+        ]
+      }
+    },
+    {
       "versionCode": 232,
       "versionName": "232.0",
       "date": "2026-12-29",

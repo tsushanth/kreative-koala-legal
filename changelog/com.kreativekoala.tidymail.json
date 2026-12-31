@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 45,
+      "versionName": "2.12.21",
+      "date": "2026-12-31",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Sign-in, connecting your mailbox and Ask now explain what went wrong in plain words instead of showing technical error text.",
+          "Leaving the Connect screen while it is still working no longer leaves it stuck loading.",
+          "Sending, scheduling and saving drafts now say clearly when something didn't go through."
+        ]
+      }
+    },
+    {
       "versionCode": 42,
       "versionName": "2.12.18",
       "date": "2026-12-29",

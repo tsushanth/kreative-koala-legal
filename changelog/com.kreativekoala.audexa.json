@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 83,
+      "versionName": "12.16.19",
+      "date": "2026-12-31",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "If a topic suggestion can't be sent, the app now tells you why in your language, never a technical error code.",
+          "Linking Gmail or Calendar, voice settings and Home now show a friendly message when something goes wrong.",
+          "Topic requests use the same length limits as our servers, so a request the app accepts is never turned away."
+        ]
+      }
+    },
+    {
       "versionCode": 82,
       "versionName": "12.16.18",
       "date": "2026-12-29",

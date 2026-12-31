@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 138,
+      "versionName": "2.15.25",
+      "date": "2026-12-30",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Chinese text starts reading in about 2 seconds.",
+          "Short Chinese, Japanese or Korean text is read with the right voice."
+        ]
+      }
+    },
+    {
       "versionCode": 137,
       "versionName": "2.15.24",
       "date": "2026-12-30",

@@ -6,6 +6,23 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 15,
+      "versionName": "3.0.11",
+      "date": "2026-12-31",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Job descriptions now show as formatted text with paragraphs, bold and bullet points, including jobs that used to show stray asterisks.",
+          "Jobs without a description no longer show an empty \"About the job\" section.",
+          "Buttons at the bottom of the sign-in, welcome, resume builder and resume preview screens no longer sit behind your phone's navigation bar.",
+          "The resume builder keeps its top bar and chat box in view while you type, and greets you each time you open it.",
+          "Edit Profile no longer opens an empty page: you can sign in or upload your resume from there.",
+          "Settings now shows the app's real version number, and Sign Up lines up neatly on the sign-in screen."
+        ]
+      }
+    },
+    {
       "versionCode": 14,
       "versionName": "3.0.10",
       "date": "2026-12-31",

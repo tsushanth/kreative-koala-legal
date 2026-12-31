@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 14,
+      "versionName": "3.0.10",
+      "date": "2026-12-31",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Job descriptions now show as readable text with paragraphs, bold and bullet points, instead of raw code.",
+          "Buttons at the bottom of the sign-in, welcome, resume builder and resume preview screens no longer sit behind your phone's navigation bar.",
+          "The resume chat box now stays above the keyboard while you type."
+        ]
+      }
+    },
+    {
       "versionCode": 12,
       "versionName": "3.0.8",
       "date": "2026-12-29",

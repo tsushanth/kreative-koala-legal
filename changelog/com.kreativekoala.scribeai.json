@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 124,
+      "versionName": "58.63",
+      "date": "2026-12-31",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "On phones with on-screen navigation buttons, the Continue buttons on the welcome screens are no longer hidden behind them.",
+          "When an export, scan, chat or account deletion fails, you now see a clear message instead of a technical error code."
+        ]
+      }
+    },
+    {
       "versionCode": 122,
       "versionName": "58.61",
       "date": "2026-12-29",

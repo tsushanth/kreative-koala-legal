@@ -6,8 +6,8 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
-      "versionCode": 6,
-      "versionName": "1.0.1",
+      "versionCode": 7,
+      "versionName": "1.0.2",
       "date": "2026-12-31",
       "status": "pending",
       "importance": "normal",

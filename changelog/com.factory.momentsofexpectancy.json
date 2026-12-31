@@ -6,13 +6,15 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
-      "versionCode": 17,
-      "versionName": "1.0.16",
+      "versionCode": 18,
+      "versionName": "1.0.17",
       "date": "2026-12-31",
       "status": "pending",
       "importance": "normal",
       "notes": {
         "en": [
+          "A fresh, warm look: soft light colours on every screen, even when your phone is in dark mode.",
+          "Restore Purchases no longer closes the app.",
           "Weeks 1 to 3 and weeks after your due date now have their own text and tips.",
           "Baby size comparisons read naturally, like \"the size of an apple\"."
         ]

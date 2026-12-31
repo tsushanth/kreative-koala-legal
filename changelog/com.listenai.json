@@ -14,7 +14,8 @@
       "notes": {
         "en": [
           "Chinese text starts reading in about 2 seconds.",
-          "Short Chinese, Japanese or Korean text is read with the right voice."
+          "Short Chinese, Japanese or Korean text is read with the right voice.",
+          "Pressing a headphone or car play button while the app is closed no longer crashes it."
         ]
       }
     },

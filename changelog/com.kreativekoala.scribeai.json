@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 125,
+      "versionName": "58.64",
+      "date": "2026-12-31",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "In landscape, the onboarding buttons (Enable Notifications, Continue) can always be reached: the page scrolls.",
+          "The welcome note now shows its headings, bold text and lists formatted, not as # and ** symbols.",
+          "Sharing a note sends clean text without formatting symbols."
+        ]
+      }
+    },
+    {
       "versionCode": 124,
       "versionName": "58.63",
       "date": "2026-12-31",

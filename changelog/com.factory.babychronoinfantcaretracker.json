@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 16,
+      "versionName": "1.0.15",
+      "date": "2026-12-31",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "A fresh, warm look that is easier on the eyes.",
+          "New night look for feeds in the dark: tap the moon on the home screen.",
+          "Tap a card on the home screen to go straight to that tracker."
+        ]
+      }
+    },
+    {
       "versionCode": 14,
       "versionName": "1.0.13",
       "date": "2026-12-29",

@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 25,
+      "versionName": "1.4.10",
+      "date": "2026-12-31",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Refreshing currency rates no longer gets stuck. If new rates can't load within 15 seconds, you'll see a message and a Retry button."
+        ]
+      }
+    },
+    {
       "versionCode": 23,
       "versionName": "1.4.8",
       "date": "2026-12-29",

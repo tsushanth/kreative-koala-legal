@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 17,
+      "versionName": "1.0.16",
+      "date": "2026-12-31",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Weeks 1 to 3 and weeks after your due date now have their own text and tips.",
+          "Baby size comparisons read naturally, like \"the size of an apple\"."
+        ]
+      }
+    },
+    {
       "versionCode": 15,
       "versionName": "1.0.14",
       "date": "2026-12-29",

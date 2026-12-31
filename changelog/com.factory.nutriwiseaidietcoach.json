@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 19,
+      "versionName": "1.0.18",
+      "date": "2026-12-31",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "A brighter, warmer look: NutriWise now stays light and easy to read on every phone.",
+          "Fixed a crash when restoring purchases.",
+          "Recipes now open reliably."
+        ]
+      }
+    },
+    {
       "versionCode": 16,
       "versionName": "1.0.15",
       "date": "2026-12-29",

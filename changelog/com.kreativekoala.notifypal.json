@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 33,
+      "versionName": "6.4.23",
+      "date": "2026-12-31",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "The app no longer asks how you are enjoying it right after something failed, such as a refresh without a connection."
+        ]
+      }
+    },
+    {
       "versionCode": 31,
       "versionName": "6.4.21",
       "date": "2026-12-29",

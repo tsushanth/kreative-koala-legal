@@ -6,10 +6,23 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 8,
+      "versionName": "0.3.3",
+      "date": "2026-12-31",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Clearer wording for Canada.",
+          "Plus fixes and improvements."
+        ]
+      }
+    },
+    {
       "versionCode": 7,
       "versionName": "0.3.2",
       "date": "2026-12-30",
-      "status": "pending",
+      "status": "live",
       "importance": "normal",
       "notes": {
         "en": [

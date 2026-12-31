@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 43,
+      "versionName": "1.21.19",
+      "date": "2026-12-31",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "If albums can't load or a photo can't be added to an album, Pixora now says so in plain words instead of a technical error.",
+          "If deleting or archiving photos fails, you now see a clear message saying what happened."
+        ]
+      }
+    },
+    {
       "versionCode": 41,
       "versionName": "1.21.17",
       "date": "2026-12-29",

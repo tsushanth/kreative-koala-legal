@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 31,
+      "versionName": "0.6.17",
+      "date": "2027-01-01",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "On small phones and with large text, the inbox cards no longer push your messages off screen.",
+          "The conversation header now shows the whole phone number instead of cutting it to \"+1\".",
+          "Fixed a crash when the crash-report email could not open."
+        ]
+      }
+    },
+    {
       "versionCode": 27,
       "versionName": "0.6.13",
       "date": "2026-12-24",

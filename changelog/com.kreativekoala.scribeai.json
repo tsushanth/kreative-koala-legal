@@ -13,6 +13,7 @@
       "importance": "normal",
       "notes": {
         "en": [
+          "Fixed: the app could close by itself when you swiped back while it was moving to another screen, for example while signing out.",
           "If an upload is too large or a note can't be found, the app now tells you why in plain words, including the size limit.",
           "Error messages never show codes or technical text."
         ]

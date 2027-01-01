@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 106,
+      "versionName": "1.7.53",
+      "date": "2027-01-01",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "If you ran into a problem that we have since fixed, the app can now tell you it is fixed.",
+          "When something goes wrong while organizing or sharing a recording, the app now says so in plain words instead of showing an error code."
+        ]
+      }
+    },
+    {
       "versionCode": 105,
       "versionName": "1.7.52",
       "date": "2026-12-29",

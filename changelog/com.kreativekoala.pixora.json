@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 45,
+      "versionName": "1.21.21",
+      "date": "2027-01-01",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "If you get signed out, the gallery and settings now say so with a Sign in button, instead of showing an empty gallery.",
+          "Uploads stop and ask you to sign in again instead of failing quietly.",
+          "Closing the Google sign-in window no longer shows an error."
+        ]
+      }
+    },
+    {
       "versionCode": 44,
       "versionName": "1.21.20",
       "date": "2026-12-31",

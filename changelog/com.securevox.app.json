@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 70,
+      "versionName": "1.7.25",
+      "date": "2027-01-01",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Export, Send Feedback and Report a Problem no longer close the app when no app on your phone can handle them.",
+          "Import errors and speech-engine download problems now show a plain message instead of technical text.",
+          "Long transcript titles are no longer cut off mid-letter, and setup's buttons stay clear of the navigation bar."
+        ]
+      }
+    },
+    {
       "versionCode": 68,
       "versionName": "1.7.23",
       "date": "2026-12-29",

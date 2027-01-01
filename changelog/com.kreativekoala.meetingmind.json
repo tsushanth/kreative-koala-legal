@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 107,
+      "versionName": "1.7.54",
+      "date": "2027-01-01",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Sharing a meeting now shows a clear message if something goes wrong, and closing the share sheet no longer shows an error.",
+          "Privacy, Terms and Contact links tell you when no app on your phone can open them."
+        ]
+      }
+    },
+    {
       "versionCode": 106,
       "versionName": "1.7.53",
       "date": "2027-01-01",

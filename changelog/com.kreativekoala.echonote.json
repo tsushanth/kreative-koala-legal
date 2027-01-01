@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 84,
+      "versionName": "1.15.35",
+      "date": "2027-01-01",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Stopping a recording right after you start it no longer closes the app.",
+          "If the microphone is turned off, the app tells you and offers a button to open Settings.",
+          "When transcription fails or there is no app to share or open a link, you now get a plain message instead of error text."
+        ]
+      }
+    },
+    {
       "versionCode": 82,
       "versionName": "1.15.33",
       "date": "2027-01-01",

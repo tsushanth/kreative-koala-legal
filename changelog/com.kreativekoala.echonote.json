@@ -14,8 +14,10 @@
       "notes": {
         "en": [
           "Stopping a recording right after you start it no longer closes the app.",
+          "Fixed a crash that could lose the new copy when a folder was deleted while \"separate vocals\" was still copying a recording in it.",
           "If the microphone is turned off, the app tells you and offers a button to open Settings.",
-          "When transcription fails or there is no app to share or open a link, you now get a plain message instead of error text."
+          "When transcription fails or there is no app to share or open a link, you now get a plain message instead of error text.",
+          "Your answer to \"Enjoying?\" now also sends the last transcription's length, run time and engine."
         ]
       }
     },

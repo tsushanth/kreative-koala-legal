@@ -6,13 +6,16 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
-      "versionCode": 13,
-      "versionName": "1.0.12",
+      "versionCode": 14,
+      "versionName": "1.0.13",
       "date": "2027-01-01",
       "status": "pending",
       "importance": "normal",
       "notes": {
         "en": [
+          "If notifications are off, turning on the daily reminder now tells you and opens the setting to allow them.",
+          "Removing a bookmark now updates the Bookmarks list right away.",
+          "Only the questions you answer in a practice exam count toward today's goal.",
           "If you ran into a problem that we have since fixed, the app can now tell you it is fixed."
         ]
       }

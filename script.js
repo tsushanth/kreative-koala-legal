@@ -1,3 +1,8 @@
+// Google Play store page for a package, tagged so Play Console can attribute installs to this site
+function playUrl(pkg) {
+    return 'https://play.google.com/store/apps/details?id=' + encodeURIComponent(pkg) + '&utm_source=kreativekoala.llc&utm_medium=website';
+}
+
 // Load products from JSON file
 function loadProducts() {
     fetch('products.json')
@@ -21,9 +26,14 @@ function loadProducts() {
                         <p class="featured-description">${app.description || ''}</p>
                         <div class="featured-card-footer">
                             <div class="platforms">${platforms}</div>
-                            ${app.url ? `<span class="featured-link-arrow">Visit →</span>` : ''}
+                            ${app.url && !app.play ? `<span class="featured-link-arrow">Visit →</span>` : ''}
+                            ${app.url && app.play ? `<a href="${app.url}" target="_blank" rel="noopener noreferrer" class="featured-link-arrow">Visit →</a>` : ''}
+                            ${app.play ? `<a href="${playUrl(app.play)}" target="_blank" rel="noopener" class="play-link">Get it on Google Play</a>` : ''}
                         </div>
                     `;
+                    if (app.play) {
+                        return `<div class="featured-card">${cardContent}</div>`;
+                    }
                     if (app.url) {
                         return `<a href="${app.url}" target="_blank" rel="noopener noreferrer" class="featured-card featured-card-link">${cardContent}</a>`;
                     }
@@ -41,6 +51,10 @@ function loadProducts() {
                         <h3>${product.name}</h3>
                         ${product.suite ? '<span class="suite-badge">Buddy Suite</span>' : ''}
                     `;
+                    if (product.play) {
+                        const site = product.url ? `<a href="${product.url}" target="_blank" rel="noopener noreferrer" class="product-site-link">Website</a>` : '';
+                        return `<div class="product-card">${cardContent}<div class="product-card-links">${site}<a href="${playUrl(product.play)}" target="_blank" rel="noopener" class="play-link">Google Play</a></div></div>`;
+                    }
                     if (product.url) {
                         return `<a href="${product.url}" target="_blank" rel="noopener noreferrer" class="product-card product-card-link">${cardContent}</a>`;
                     }

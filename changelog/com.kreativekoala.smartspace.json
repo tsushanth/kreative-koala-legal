@@ -6,6 +6,21 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 32,
+      "versionName": "1.1.23",
+      "date": "2027-01-01",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "After you delete photos or videos, the Home screen shows the new counts right away, without another scan.",
+          "The space you save when picking duplicate photos is now shown correctly (it was counted twice).",
+          "Menu labels at the bottom stay on one line in longer languages like German.",
+          "The scan button no longer covers the last item on the Home screen."
+        ]
+      }
+    },
+    {
       "versionCode": 29,
       "versionName": "1.1.20",
       "date": "2026-12-29",

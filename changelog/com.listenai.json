@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 140,
+      "versionName": "2.15.27",
+      "date": "2027-01-01",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "The voice you pick in Settings is now remembered and used when you play a document.",
+          "Fixed a crash in the player.",
+          "Links on the upgrade screen no longer sit under the navigation bar."
+        ]
+      }
+    },
+    {
       "versionCode": 139,
       "versionName": "2.15.26",
       "date": "2027-01-01",

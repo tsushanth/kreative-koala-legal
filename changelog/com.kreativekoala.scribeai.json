@@ -16,7 +16,7 @@
           "Fixed: the app could close by itself when you swiped back while it was moving to another screen, for example while signing out.",
           "If an upload is too large or a note can't be found, the app now tells you why in plain words, including the size limit.",
           "Error messages never show codes or technical text.",
-          "On the subscription screen, Terms, Privacy and the close button are no longer hidden under the navigation bar."
+          "With no internet, a failed upload or recording now says so plainly."
         ]
       }
     },

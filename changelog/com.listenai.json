@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 139,
+      "versionName": "2.15.26",
+      "date": "2027-01-01",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Headphone and car media buttons now play, pause or skip without closing the app."
+        ]
+      }
+    },
+    {
       "versionCode": 138,
       "versionName": "2.15.25",
       "date": "2026-12-30",

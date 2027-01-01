@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 49,
+      "versionName": "0.9.21",
+      "date": "2027-01-01",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Say \"number one ... number two ...\" to dictate a numbered list, one item per line.",
+          "Notes and social writing styles now also work in Samsung Notes, Google Docs, Obsidian, Threads, Reddit and Bluesky."
+        ]
+      }
+    },
+    {
       "versionCode": 48,
       "versionName": "0.9.20",
       "date": "2026-12-29",

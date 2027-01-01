@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 33,
+      "versionName": "1.5.18",
+      "date": "2027-01-01",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "When you tell us a task didn't go well, we now know if it finished, failed or was stopped, so we fix the right thing.",
+          "On-device model download problems now show a plain message instead of an error code."
+        ]
+      }
+    },
+    {
       "versionCode": 30,
       "versionName": "1.5.15",
       "date": "2026-12-29",

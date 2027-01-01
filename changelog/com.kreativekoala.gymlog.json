@@ -6,6 +6,18 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 35,
+      "versionName": "0.4.22",
+      "date": "2027-01-01",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "If you ran into a problem that we have since fixed, the app can now tell you it is fixed."
+        ]
+      }
+    },
+    {
       "versionCode": 33,
       "versionName": "0.4.20",
       "date": "2026-12-29",

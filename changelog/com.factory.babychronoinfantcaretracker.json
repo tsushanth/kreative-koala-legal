@@ -6,6 +6,21 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 17,
+      "versionName": "1.0.16",
+      "date": "2027-01-01",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Started a feeding or sleep timer by mistake? You can now discard it.",
+          "Your notes now show on feeding, sleep and growth history cards.",
+          "Growth entries accept commas as decimals and catch impossible values.",
+          "Manual feeding entries can no longer end in the future."
+        ]
+      }
+    },
+    {
       "versionCode": 16,
       "versionName": "1.0.15",
       "date": "2026-12-31",

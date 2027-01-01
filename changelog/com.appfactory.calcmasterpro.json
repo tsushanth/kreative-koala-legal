@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 26,
+      "versionName": "1.4.11",
+      "date": "2027-01-01",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Share the whole tape, or just your search results, as plain text.",
+          "Deleted a tape row by mistake? Tap Undo to bring it back.",
+          "A sum you were still typing is kept if Android closes the app in the background."
+        ]
+      }
+    },
+    {
       "versionCode": 25,
       "versionName": "1.4.10",
       "date": "2026-12-31",

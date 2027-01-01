@@ -115,6 +115,21 @@
       "url": null
     },
     {
+      "name": "Inbox Drawer",
+      "icon": "I",
+      "url": "https://onceshow.com/ext/inbox-drawer/"
+    },
+    {
+      "name": "Dayanchor",
+      "icon": "D",
+      "url": "https://onceshow.com/ext/dayanchor/"
+    },
+    {
+      "name": "Hookshelf",
+      "icon": "H",
+      "url": "https://onceshow.com/ext/hookshelf/"
+    },
+    {
       "name": "SecureVox",
       "icon": "S",
       "url": null

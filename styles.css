@@ -358,6 +358,7 @@ img {
 
 .featured-card-footer {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
@@ -386,6 +387,38 @@ img {
     font-weight: 600;
     font-size: 0.9rem;
     white-space: nowrap;
+}
+
+.play-link {
+    display: inline-block;
+    background: var(--secondary-color);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.play-link:hover {
+    background: var(--primary-color);
+}
+
+.product-card-links {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 0.75rem;
+}
+
+.product-site-link {
+    color: var(--primary-color);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
 }
 
 .all-products-heading {

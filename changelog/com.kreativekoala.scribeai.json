@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 126,
+      "versionName": "58.65",
+      "date": "2027-01-01",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "If an upload is too large or a note can't be found, the app now tells you why in plain words, including the size limit.",
+          "Error messages never show codes or technical text."
+        ]
+      }
+    },
+    {
       "versionCode": 125,
       "versionName": "58.64",
       "date": "2026-12-31",

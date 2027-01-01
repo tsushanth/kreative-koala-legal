@@ -6,8 +6,8 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
-      "versionCode": 34,
-      "versionName": "1.5.19",
+      "versionCode": 35,
+      "versionName": "1.5.20",
       "date": "2027-01-01",
       "status": "pending",
       "importance": "normal",
@@ -15,7 +15,8 @@
         "en": [
           "When you tell us a task didn't go well, we now know if it finished, failed or was stopped, so we fix the right thing.",
           "On-device model download problems now show a plain message instead of an error code.",
-          "Running a saved task or \"Run again\" now finishes the task instead of stopping after one step."
+          "Running a saved task or \"Run again\" now finishes the task instead of stopping after one step.",
+          "If your connection drops during a task, the app now tells you within seconds instead of waiting."
         ]
       }
     },

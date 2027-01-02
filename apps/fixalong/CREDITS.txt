@@ -15,5 +15,10 @@ wipers.webp         Close up of a Windshield Wiper, by Jonathan Borba
                     https://www.pexels.com/photo/close-up-of-a-windshield-wiper-18894310/
 
 
+screen-home-v2.webp  App home screen over "Wrenches on the wall sorted by size", by Shixart1985, CC BY 2.0
+                    (cropped, tinted; credit also on the image), Wikimedia Commons:
+                    https://commons.wikimedia.org/wiki/File:Wrenches_on_the_wall_sorted_by_size.jpg
+                    License: https://creativecommons.org/licenses/by/2.0/
+
 App screenshots (screen-*.webp) are from the FixAlong app. Fonts: Atkinson Hyperlegible and Bricolage Grotesque
 (SIL Open Font License), served by Google Fonts. Google Play badge: Google LLC.

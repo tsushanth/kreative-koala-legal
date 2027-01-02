@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 46,
+      "versionName": "1.21.22",
+      "date": "2027-01-02",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Uploads keep going if you leave Pixora or Android closes it, and pick up again on their own when the connection comes back.",
+          "Allow Photo Access in Free Up Space opens Settings when photo access was turned off for good."
+        ]
+      }
+    },
+    {
       "versionCode": 45,
       "versionName": "1.21.21",
       "date": "2027-01-01",

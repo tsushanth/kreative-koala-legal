@@ -6,6 +6,21 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 235,
+      "versionName": "235.0",
+      "date": "2027-01-01",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Your Puzzles now shows the sets you made when you sign in with email.",
+          "Topics like \"Ocean Animals\" are no longer mistaken for random typing, and retrying a slow create no longer makes the same set twice.",
+          "Your score on Home now updates when you come back from a game.",
+          "Anagram rounds that run out of time now say \"Time's up!\", and Rate links open Google Play directly."
+        ]
+      }
+    },
+    {
       "versionCode": 234,
       "versionName": "234.0",
       "date": "2027-01-01",

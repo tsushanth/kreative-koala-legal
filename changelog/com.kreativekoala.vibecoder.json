@@ -6,6 +6,21 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 124,
+      "versionName": "2.8.24",
+      "date": "2027-01-02",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Tapping Preview or Publish on an app that is still being built now says it is still building, instead of showing an error.",
+          "When something goes wrong, you now see a plain sentence about what to do, like checking your connection, instead of a technical error.",
+          "Fixed a crash that could happen when swiping back.",
+          "My Apps now shows a Create button when you have no apps yet."
+        ]
+      }
+    },
+    {
       "versionCode": 122,
       "versionName": "2.8.22",
       "date": "2026-12-30",

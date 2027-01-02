@@ -1,0 +1,12 @@
+TaskMaster Browser page on kreativekoala.llc: photo credits
+
+Photo: Pexels license (free for commercial use, no attribution required; https://www.pexels.com/license/).
+Cropped, resized, slightly warmed and converted to WebP/JPEG. The person shown is a model, not a TaskMaster user.
+
+hero.webp, og.jpg   Man Enjoys Morning Coffee and Smartphone in Kitchen, by Vitaly Gariev
+                    https://www.pexels.com/photo/man-enjoys-morning-coffee-and-smartphone-in-kitchen-36697499/
+
+App screenshots (screen-*.webp, and the one on og.jpg) are the live TaskMaster Browser Google Play screenshots
+(demo test form), resized. icon.png is the TaskMaster Browser app icon. Fonts: Atkinson Hyperlegible and
+Bricolage Grotesque (SIL Open Font License), served by Google Fonts; og.jpg uses Atkinson Hyperlegible.
+Google Play badge: Google LLC.

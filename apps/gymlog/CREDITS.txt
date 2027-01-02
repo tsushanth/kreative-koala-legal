@@ -1,0 +1,13 @@
+GymLog page on kreativekoala.llc: photo credits
+
+hero.webp   "Female training on weight-lifting machine.jpg" by Nenad Stojkovic, CC BY 2.0
+            (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons, cropped, resized and warm-tinted.
+            https://commons.wikimedia.org/wiki/File:Female_training_on_weight-lifting_machine.jpg
+og.jpg      "Fit young man doing deadlift exercise in gym.jpg" by Nenad Stojkovic, CC BY 2.0
+            (https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons, cropped, resized, warm-tinted,
+            text added. Credit line is on the image.
+            https://commons.wikimedia.org/wiki/File:Fit_young_man_doing_deadlift_exercise_in_gym.jpg
+
+App screenshots (screen-*.jpg) are GymLog Play store screenshots with demo data. icon.png is the GymLog app icon.
+Fonts: Atkinson Hyperlegible and Bricolage Grotesque (SIL Open Font License), served by Google Fonts.
+Google Play badge: Google LLC.

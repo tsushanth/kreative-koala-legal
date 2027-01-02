@@ -3,67 +3,164 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GymLog: Gym Log &amp; Rest Timer for Android</title>
-<meta name="description" content="Free gym log: routines, rest timer, progress charts. No ads, no account.">
+<title>GymLog: Free Workout Log and Gym Workout Tracker for Android</title>
+<meta name="description" content="GymLog is a free workout log and gym workout tracker for Android: routines, fast set logging, rest timer, records and progress charts, plate calculator. No ads, no account, works offline.">
 <link rel="canonical" href="https://kreativekoala.llc/apps/gymlog/">
-<link rel="icon" type="image/png" href="icon.png">
-<meta property="og:title" content="GymLog: Gym Log &amp; Rest Timer">
-<meta property="og:description" content="Free gym log: routines, rest timer, progress charts. No ads, no account.">
+<link rel="icon" type="image/png" href="/apps/gymlog/icon.png">
+<meta name="theme-color" content="#e2580f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kreative Koala">
+<meta property="og:title" content="GymLog: a free workout log for lifters">
+<meta property="og:description" content="Routines, fast set logging, rest timer and progress charts. Free on Android, no ads, no account.">
 <meta property="og:url" content="https://kreativekoala.llc/apps/gymlog/">
-<meta property="og:image" content="https://kreativekoala.llc/apps/gymlog/icon.png">
-<style>
-:root{color-scheme:light dark;--bg:#fff;--fg:#1f2328;--muted:#59636e;--line:#d1d9e0;--accent:#ea580c}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--line:#30363d;--accent:#fb923c}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:760px;margin:0 auto;padding:24px 16px 32px}
-a{color:var(--accent)}
-.head{display:flex;gap:16px;align-items:center}
-.head img{width:96px;height:96px;border-radius:22px;border:1px solid var(--line)}
-h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin-top:32px}
-.lead{color:var(--muted);margin:0}
-.badge img{width:200px;height:auto;display:block;margin:20px 0 0 -10px}
-.shots{display:flex;gap:12px;overflow-x:auto;padding:8px 0}
-.shots img{width:220px;height:auto;border-radius:12px;border:1px solid var(--line);flex:0 0 auto}
-ul{padding-left:20px}li{margin:4px 0}
-footer{max-width:760px;margin:0 auto;padding:16px 16px 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-footer a{margin-right:14px}
-</style>
+<meta property="og:image" content="https://kreativekoala.llc/apps/gymlog/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GymLog: a free workout log for lifters">
+<meta name="twitter:description" content="Routines, fast set logging, rest timer and progress charts. Free on Android, no ads, no account.">
+<meta name="twitter:image" content="https://kreativekoala.llc/apps/gymlog/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@700;800&display=swap">
+<link rel="stylesheet" href="/apps/gymlog/gymlog.css">
+<link rel="preload" as="image" href="/apps/gymlog/img/hero.webp">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "GymLog",
+  "alternateName": "GymLog - Free Workout Log",
+  "description": "Free workout log and gym workout tracker for Android: routines, set logging with a Previous column, rest timer, workout history, record detection, progress charts, CSV import and export, plate calculator and body measurements. No ads, no account, works offline.",
+  "operatingSystem": "ANDROID",
+  "applicationCategory": "HealthApplication",
+  "applicationSubCategory": "Workout log",
+  "url": "https://kreativekoala.llc/apps/gymlog/",
+  "downloadUrl": "https://play.google.com/store/apps/details?id=com.kreativekoala.gymlog",
+  "installUrl": "https://play.google.com/store/apps/details?id=com.kreativekoala.gymlog",
+  "image": "https://kreativekoala.llc/apps/gymlog/img/og.jpg",
+  "screenshot": [
+    "https://kreativekoala.llc/apps/gymlog/img/screen-log.jpg",
+    "https://kreativekoala.llc/apps/gymlog/img/screen-routines.jpg",
+    "https://kreativekoala.llc/apps/gymlog/img/screen-charts.jpg"
+  ],
+  "featureList": ["Routines with target sets and rep ranges", "Starter routines: Push, Pull, Legs, Full Body, Upper and Lower", "140+ exercises plus custom exercises", "Previous column and next-weight suggestion", "Warm-up, failure and drop sets, optional RPE", "Supersets", "Rest timer in a notification", "Workout history and record detection", "Weight, estimated 1RM and volume charts", "CSV import and export", "Plate calculator", "Body measurements", "Camera form check for squat, hinge and push exercises", "Kilograms or pounds"],
+  "inLanguage": ["en", "cs", "de", "el", "es", "et", "fi", "fr", "hi", "hu", "id", "it", "ja", "nl", "pl", "pt", "ro", "ru", "sv", "tr", "uk"],
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free. No ads, no subscription, no account."},
+  "publisher": {"@type": "Organization", "name": "Kreative Koala", "legalName": "KreativeKoalaSolutions LLC", "url": "https://kreativekoala.llc/"},
+  "author": {"@type": "Organization", "name": "Kreative Koala", "legalName": "KreativeKoalaSolutions LLC", "url": "https://kreativekoala.llc/"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Is GymLog free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. GymLog is free on Google Play, with no ads, no subscription and no account. There is no limit on routines, custom exercises or history."}},
+    {"@type": "Question", "name": "Does GymLog work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your workout log is stored on your phone, so you can log workouts without a connection."}},
+    {"@type": "Question", "name": "Can I bring my workout history from another app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Export your history as a CSV file from your old app or spreadsheet, then import it in GymLog's Settings. GymLog shows what it found before anything is added."}},
+    {"@type": "Question", "name": "How does form check work?", "acceptedAnswer": {"@type": "Answer", "text": "During a workout, open Check my form from a squat, hinge or push exercise's menu and prop your phone up. The camera follows your movement, shows and speaks short cues in English, and gives you a summary at the end. The image is analyzed on your phone."}},
+    {"@type": "Question", "name": "What data does GymLog send?", "acceptedAnswer": {"@type": "Answer", "text": "Your workouts stay on your phone. GymLog sends crash reports so problems can be fixed. Anonymous usage counts are optional and off by default, and never include workout content or exercise names."}}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Kreative Koala", "item": "https://kreativekoala.llc/"},
+    {"@type": "ListItem", "position": 2, "name": "GymLog", "item": "https://kreativekoala.llc/apps/gymlog/"}
+  ]
+}
+</script>
 </head>
 <body>
+<header class="bar">
+  <a class="brand" href="/apps/gymlog/"><img src="/apps/gymlog/icon.png" alt="" width="40" height="40">GymLog</a>
+  <nav><a href="#features" class="hide-sm">Features</a><a href="#faq" class="hide-sm">Questions</a><a href="https://play.google.com/store/apps/details?id=com.kreativekoala.gymlog&amp;utm_source=kreativekoala.llc&amp;utm_medium=website">Get the app</a></nav>
+</header>
+
 <main>
-<div class="head">
-<img src="icon.png" alt="GymLog icon" width="96" height="96">
-<div>
-<h1>GymLog: Gym Log &amp; Rest Timer</h1>
-<p class="lead">Free gym log: routines, rest timer, progress charts. No ads, no account.</p>
-</div>
-</div>
-
-<p>GymLog is a free workout log for lifters. Build routines, log every set in a few taps, and see your progress over time. No ads, no subscription, no account, and it works offline.</p>
-
-<a class="badge" href="https://play.google.com/store/apps/details?id=com.kreativekoala.gymlog"><img src="google-play-badge.png" alt="Get it on Google Play" width="646" height="250"></a>
-
-<h2>Screenshots</h2>
-<div class="shots">
-<img src="screen-log.jpg" alt="Logging sets in a Push Day workout" width="540" height="960" loading="lazy">
-<img src="screen-routines.jpg" alt="Starting a workout from a routine" width="540" height="960" loading="lazy">
-<img src="screen-charts.jpg" alt="Weight and estimated one-rep max charts for an exercise" width="540" height="960" loading="lazy">
+<div class="hero">
+  <div>
+    <span class="eyebrow">Free workout log for Android</span>
+    <h1>Log every set in a few taps. Watch your lifts go up.</h1>
+    <p class="lead">GymLog is a free gym workout tracker for lifters. Build routines, log weight and reps fast, rest on a timer and see your progress over time. No ads, no subscription, no account, and it works offline.</p>
+    <div class="cta">
+      <a class="badge" href="https://play.google.com/store/apps/details?id=com.kreativekoala.gymlog&amp;utm_source=kreativekoala.llc&amp;utm_medium=website"><img src="/apps/gymlog/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250"></a>
+      <span class="note">Free. No ads, no account.<br>Kilograms or pounds.</span>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <img src="/apps/gymlog/img/hero.webp" alt="A woman training on a cable machine in a bright gym" width="900" height="1125" fetchpriority="high">
+    <div class="sticker">Beat last time<small>The Previous column shows what you lifted last session.</small></div>
+  </div>
 </div>
 
-<h2>Features</h2>
-<ul>
-<li>Log a set in a few taps, with a Previous column that shows what you lifted last time</li>
-<li>Ready-made starter routines (Push, Pull, Legs, Full Body, Upper and Lower), or build your own with supersets</li>
-<li>Rest timer that counts down in a notification and buzzes when your rest is over</li>
-<li>Workout history, record detection and charts for weight, estimated 1RM and volume per exercise</li>
-<li>Import your old log from a CSV file, and export everything as CSV any time</li>
-<li>Plate calculator, body measurements, kilograms or pounds, light and dark theme</li>
-<li>Your workout log stays on your phone; anonymous usage counts are optional and off by default</li>
-</ul>
+<section class="band" id="features">
+  <div class="wrap">
+    <h2>Everything a workout log needs</h2>
+    <p class="lead">Start from a ready-made routine or your own plan, and GymLog keeps the numbers for you.</p>
+    <div class="tools">
+      <div class="tool"><div class="ic" aria-hidden="true">&#x270D;&#xFE0F;</div><h3>Fast set logging</h3><p>Type weight and reps and tick the check. One tap copies last time's set. Mark warm-up, failure or drop sets, and turn on RPE if you want it.</p></div>
+      <div class="tool"><div class="ic" aria-hidden="true">&#x1F4CB;</div><h3>Routines and 140+ exercises</h3><p>Starter routines (Push, Pull, Legs, Full Body, Upper and Lower) or your own, with target sets, rep ranges and supersets. Add custom exercises any time.</p></div>
+      <div class="tool"><div class="ic" aria-hidden="true">&#x23F1;&#xFE0F;</div><h3>Rest timer</h3><p>Starts after each set, counts down in a notification and buzzes when rest is over. Adjust it with -15s and +15s.</p></div>
+      <div class="tool"><div class="ic" aria-hidden="true">&#x1F4C8;</div><h3>Progress you can see</h3><p>Records for heaviest weight and best estimated 1RM, flagged as you log, plus weight, estimated 1RM and volume charts for every exercise.</p></div>
+      <div class="tool"><div class="ic" aria-hidden="true">&#x2B06;&#xFE0F;</div><h3>Next-weight suggestion</h3><p>Hit the top of your rep range on every working set and GymLog suggests the next weight, so progressive overload stays simple.</p></div>
+      <div class="tool"><div class="ic" aria-hidden="true">&#x1F9EE;</div><h3>Handy extras</h3><p>Plate calculator, body measurements with trend graphs, CSV import and export, keep-screen-on, and light or dark theme.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><h3>Pick a routine</h3><p>Start a ready-made routine in one tap, build your own, or start an empty workout and add exercises as you go.</p></li>
+      <li><h3>Log your sets</h3><p>Weight, reps, tick. The rest timer starts on its own. Closed the app mid-workout? Resume it where you left off.</p></li>
+      <li><h3>Check your progress</h3><p>Finished workouts land in your history by month, with volume, sets and records. Run a routine workout again in one tap.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>See it in action</h2>
+    <div class="shots">
+      <figure><img src="/apps/gymlog/img/screen-log.jpg" alt="Logging sets in a Push Day workout with the Previous column" width="540" height="960" loading="lazy"><figcaption>Log every set you do</figcaption></figure>
+      <figure><img src="/apps/gymlog/img/screen-routines.jpg" alt="Starting a workout from a routine" width="540" height="960" loading="lazy"><figcaption>Start from a routine</figcaption></figure>
+      <figure><img src="/apps/gymlog/img/screen-charts.jpg" alt="Weight and estimated one-rep max charts for an exercise" width="540" height="960" loading="lazy"><figcaption>Charts for every exercise</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="narrow faq" id="faq">
+    <h2>Questions</h2>
+    <details><summary>Is GymLog free?</summary><p>Yes. GymLog is free on Google Play, with no ads, no subscription and no account. There is no limit on routines, custom exercises or history.</p></details>
+    <details><summary>Does GymLog work offline?</summary><p>Yes. Your workout log is stored on your phone, so you can log workouts without a connection. Export the whole log as a CSV spreadsheet any time from Settings.</p></details>
+    <details><summary>Can I bring my workout history from another app?</summary><p>Yes. Export your history as a CSV file from your old app or spreadsheet, then import it in GymLog's Settings. GymLog shows what it found before anything is added, and lets you pick kilograms or pounds when the file does not say.</p></details>
+    <details><summary>How does form check work?</summary><p>During a workout, open Check my form from a squat, hinge or push exercise's menu and prop your phone up. The camera follows your movement, shows and speaks short cues in English, and gives you a summary at the end. The image is analyzed on your phone.</p></details>
+    <details><summary>What data does GymLog send?</summary><p>Your workouts stay on your phone. GymLog sends crash reports so problems can be fixed. Anonymous usage counts are optional and off by default, and never include workout content or exercise names. Details are in the <a href="/privacy#gymlog">privacy policy</a>.</p></details>
+    <details><summary>Which languages does the app speak?</summary><p>English and 20 other languages: Czech, Dutch, Estonian, Finnish, French, German, Greek, Hindi, Hungarian, Indonesian, Italian, Japanese, Polish, Portuguese, Romanian, Russian, Spanish, Swedish, Turkish and Ukrainian.</p></details>
+  </div>
+</section>
+
+<section class="band">
+  <div class="narrow" style="text-align:center">
+    <h2>Get GymLog</h2>
+    <p class="lead" style="margin:0 auto 1em">Free on Google Play for Android phones.</p>
+    <a class="badge" href="https://play.google.com/store/apps/details?id=com.kreativekoala.gymlog&amp;utm_source=kreativekoala.llc&amp;utm_medium=website" style="display:inline-block"><img src="/apps/gymlog/img/google-play-badge.png" alt="Get it on Google Play" width="646" height="250" style="margin:0"></a>
+  </div>
+</section>
 </main>
+
 <footer>
-<p><a href="/privacy#gymlog">Privacy policy</a><a href="/terms">Terms of service</a><a href="/contact">Contact</a><a href="/">More apps from Kreative Koala</a></p>
-<p>GymLog is made by KreativeKoalaSolutions LLC. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  <div class="wrap">
+    <p><a href="/privacy#gymlog">Privacy policy</a><a href="/terms">Terms of service</a><a href="/contact">Contact</a><a href="/apps/gymlog/CREDITS.txt">Photo credits</a><a href="/">More apps from Kreative Koala</a></p>
+    <p>GymLog is made by KreativeKoalaSolutions LLC. Photos: Nenad Stojkovic, CC BY 2.0, via Wikimedia Commons (cropped, tinted). Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  </div>
 </footer>
 </body>
 </html>

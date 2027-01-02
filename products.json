@@ -679,7 +679,7 @@
     {
       "name": "TaskMaster Browser",
       "icon": "T",
-      "url": null,
+      "url": "/apps/taskmaster/",
       "platform": "Android",
       "play": "com.appfactory.taskmasterbrowser"
     }

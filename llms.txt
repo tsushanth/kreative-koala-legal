@@ -74,6 +74,18 @@ PDFGenius is an Android app with PDF tools that run on the phone. No account nee
 - [PDFGenius on Google Play](https://play.google.com/store/apps/details?id=com.kreativekoala.pdfgenius)
 - [PDFGenius privacy policy](https://kreativekoala.llc/privacy#pdfgenius)
 
+## TaskMaster Browser (Android)
+
+TaskMaster Browser is an AI browser agent for Android: describe a web task in your own words, typed or spoken, and it opens websites, clicks and fills in forms while you watch. Take over or stop any time; every step is listed.
+
+- Checks: before it presses something that looks like a purchase, booking, send, post, delete, unsubscribe or account change, or leaves the sites your task names, the app's own checks stop and ask you. They are not a guarantee. It does not solve CAPTCHAs: sign-in or CAPTCHA pages are handed to you and it continues when you tap Continue.
+- Features: optional saved info and logins, encrypted on the phone (the app types them itself, the AI never sees the values; fingerprint or PIN); save a task and run it again with an optional daily or weekly reminder; one-tap example run; History with copy and share; Workflows (beta, off by default) record and replay browsing, stored on the phone only; optional on-device mode (2.6 GB download, 64-bit phone with 8 GB RAM; expect more mistakes than cloud mode); screens in 27 languages. It is an AI and can get things wrong.
+- Price: Cloud mode needs no key or account; free tasks for now, 15 a day and 100 a month, no subscription. After that, wait for the reset or add your own OpenRouter key; with your own key each task stops at a limit you choose (25 cents by default) or after 40 model calls.
+
+- [TaskMaster Browser app page](https://kreativekoala.llc/apps/taskmaster/)
+- [TaskMaster Browser on Google Play](https://play.google.com/store/apps/details?id=com.appfactory.taskmasterbrowser)
+- [Privacy policy (section 14)](https://kreativekoala.llc/privacy)
+
 ## Other apps
 
 - [Audexa](https://audexa.app): AI personalized radio you can call into
@@ -96,7 +108,6 @@ PDFGenius is an Android app with PDF tools that run on the phone. No account nee
 - [SimplyApply](https://play.google.com/store/apps/details?id=com.kreativekoala.simplyapply)
 - [Lean Path](https://leanpathmd.com)
 - [RiddleRush](https://play.google.com/store/apps/details?id=com.kreativekoala.riddlerush)
-- [TaskMaster Browser](https://play.google.com/store/apps/details?id=com.appfactory.taskmasterbrowser)
 
 ## Company
 

@@ -132,7 +132,8 @@
     {
       "name": "SecureVox",
       "icon": "S",
-      "url": null
+      "url": "https://securevox.app",
+      "play": "com.securevox.app"
     },
     {
       "name": "Meeting Mind",

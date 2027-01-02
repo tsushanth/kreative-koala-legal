@@ -189,3 +189,16 @@ GymLog is a free workout log and gym workout tracker for Android. No ads, no sub
 - [Privacy policy](https://kreativekoala.llc/privacy)
 - [Terms of service](https://kreativekoala.llc/terms)
 - [Contact](https://kreativekoala.llc/contact)
+
+## BabyChrono (Android)
+
+BabyChrono is an Android baby care logbook for parents and caregivers. No account needed; the baby's entries and notes stay on the phone.
+
+- Trackers: feeding (left or right breastfeeding timer with the last side shown and the next side suggested, bottle feeds in ml, solid food, past entries with a start time), sleep (timer that keeps running when the app is closed, manual naps, quality rating, today's total and awake time), diapers (wet, dirty or mixed, with notes), growth (weight in kg, height and head circumference in cm).
+- Also: a home summary of today, notes on history cards, an optional feed reminder every 2, 3 or 4 hours after the last logged feed, and a dim warm night look.
+- Price: every tracker is free; BabyChrono Pro (monthly, yearly or one-time) adds CSV export of all logs.
+- It is a logbook, not medical advice.
+
+- [BabyChrono app page](https://kreativekoala.llc/apps/babychrono/)
+- [BabyChrono on Google Play](https://play.google.com/store/apps/details?id=com.factory.babychronoinfantcaretracker)
+- [BabyChrono privacy policy](https://kreativekoala.llc/privacy#babychrono)

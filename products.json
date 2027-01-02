@@ -682,6 +682,13 @@
       "url": "/apps/taskmaster/",
       "platform": "Android",
       "play": "com.appfactory.taskmasterbrowser"
+    },
+    {
+      "name": "BabyChrono",
+      "icon": "B",
+      "url": "/apps/babychrono/",
+      "platform": "Android",
+      "play": "com.factory.babychronoinfantcaretracker"
     }
   ],
   "suites": {

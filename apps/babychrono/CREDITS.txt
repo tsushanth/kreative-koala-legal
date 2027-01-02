@@ -1,0 +1,11 @@
+BabyChrono page on kreativekoala.llc: photo credits
+
+hero.webp, og.jpg   "2018-06-07 Newborn baby feet & mother.jpg", by sergio santos, CC BY 2.0 (cropped, resized, warm tint;
+                    credit also on og.jpg and in the page footer), Wikimedia Commons:
+                    https://commons.wikimedia.org/wiki/File:2018-06-07_Newborn_baby_feet_%26_mother.jpg
+                    License: https://creativecommons.org/licenses/by/2.0/
+                    The photo shows only hands and feet; no face. The people shown are not BabyChrono users.
+
+App screenshots (screen-*.webp) are the live BabyChrono Google Play screenshots (demo entries), resized.
+icon.png is the BabyChrono app icon. Fonts: Atkinson Hyperlegible and Bricolage Grotesque (SIL Open Font License),
+served by Google Fonts. Google Play badge: Google LLC.

@@ -234,8 +234,8 @@
     {
       "name": "Pixora",
       "icon": "P",
-      "url": null,
-      "platform": "iOS",
+      "url": "/apps/pixora/",
+      "platform": "Android",
       "play": "com.kreativekoala.pixora"
     },
     {

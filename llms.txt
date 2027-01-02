@@ -98,6 +98,17 @@ TaskMaster Browser is an AI browser agent for Android: describe a web task in yo
 - [TaskMaster Browser on Google Play](https://play.google.com/store/apps/details?id=com.appfactory.taskmasterbrowser)
 - [Privacy policy (section 14)](https://kreativekoala.llc/privacy)
 
+## GymLog (Android, free workout log)
+
+GymLog is a free workout log and gym workout tracker for Android. No ads, no subscription, no account; works offline. App in English and 20 other languages.
+
+- Features: routines with target sets and rep ranges, starter routines (Push, Pull, Legs, Full Body, Upper, Lower), 140+ exercises plus custom ones, supersets, a Previous column and a next-weight suggestion, warm-up/failure/drop sets and optional RPE, resume an unfinished workout, rest timer in a notification, workout history by month, record detection (heaviest weight, best estimated 1RM), weight/estimated 1RM/volume charts, CSV import and export, plate calculator, body measurements, kilograms or pounds, camera form check with English cues for squat, hinge and push exercises (analyzed on the phone).
+- Data: the workout log is stored on the phone. Crash reports are sent; anonymous usage counts are optional and off by default.
+
+- [GymLog app page](https://kreativekoala.llc/apps/gymlog/)
+- [GymLog on Google Play](https://play.google.com/store/apps/details?id=com.kreativekoala.gymlog)
+- [GymLog privacy policy](https://kreativekoala.llc/privacy#gymlog)
+
 ## Other apps
 
 - [Audexa](https://audexa.app): AI personalized radio you can call into
@@ -109,7 +120,6 @@ TaskMaster Browser is an AI browser agent for Android: describe a web task in yo
 - [Scribe AI](https://scribeai.online)
 - [Meeting Mind](https://meetingmind.org)
 - [ReadAloud AI](https://play.google.com/store/apps/details?id=com.listenai)
-- [GymLog](https://kreativekoala.llc/apps/gymlog/)
 - [Pixora](https://play.google.com/store/apps/details?id=com.kreativekoala.pixora)
 - [SmartSpace](https://play.google.com/store/apps/details?id=com.kreativekoala.smartspace)
 - [Lullaby Haven](https://play.google.com/store/apps/details?id=com.kreativekoala.lullabyhaven)

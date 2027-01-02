@@ -623,7 +623,7 @@
     {
       "name": "SurfSense",
       "icon": "S",
-      "url": null,
+      "url": "/apps/surfsense/",
       "platform": "Android",
       "play": "com.kreativekoala.surfsense"
     },

@@ -1,0 +1,11 @@
+SurfSense page on kreativekoala.llc: photo credits
+
+hero.webp   Laptop, mug and flowers on a table, Unsplash photo 1501504905252-473c47e087f8 (Unsplash License:
+            free for commercial use, no attribution required; https://unsplash.com/license), cropped and resized.
+            https://unsplash.com/photos/photo-1501504905252-473c47e087f8
+og.jpg      The SurfSense Play feature graphic (harness asset surfsense-c-lively-fg): desk photo Unsplash
+            1488190211105-8b0e65b80b4e (Unsplash License) and a real SurfSense screen.
+
+App screenshots (screen-*.webp) are real SurfSense Android captures (demo devices, no personal data), resized.
+icon.png is the SurfSense app icon. Fonts: Atkinson Hyperlegible and Bricolage Grotesque (SIL Open Font License),
+served by Google Fonts. Google Play badge: Google LLC.

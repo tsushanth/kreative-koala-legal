@@ -14,7 +14,8 @@
       "notes": {
         "en": [
           "Set your own daily calorie goal on the Calories tab.",
-          "Clearer messages when a consult, intake or checkout step can't finish."
+          "Clearer messages when a consult, intake or checkout step can't finish.",
+          "If your meals or workouts can't load, LeanHealth now says so instead of showing nothing logged."
         ]
       }
     },

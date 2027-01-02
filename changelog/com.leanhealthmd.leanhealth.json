@@ -17,7 +17,8 @@
           "Clearer messages when a consult, intake or checkout step can't finish.",
           "If your meals or workouts can't load, LeanHealth now says so instead of showing nothing logged.",
           "Weighing in twice in one day now updates that day's weight instead of failing.",
-          "The clock and battery stay visible when your phone is in dark mode."
+          "The clock and battery stay visible when your phone is in dark mode.",
+          "If your account is signed out elsewhere, LeanHealth now asks you to sign in again instead of failing quietly."
         ]
       }
     },

@@ -15,7 +15,8 @@
         "en": [
           "Export, Send Feedback and Report a Problem no longer close the app when no app on your phone can handle them.",
           "Import errors and speech-engine download problems now show a plain message instead of technical text.",
-          "Long transcript titles are no longer cut off mid-letter, and setup's buttons stay clear of the navigation bar."
+          "Long transcript titles are no longer cut off mid-letter, and setup's buttons stay clear of the navigation bar.",
+    "If a model download stalls without a connection, SecureVox now tells you within about 15 seconds instead of 30."
         ]
       }
     },

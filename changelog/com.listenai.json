@@ -15,7 +15,12 @@
         "en": [
           "The voice you pick in Settings is now remembered and used when you play a document.",
           "Fixed a crash in the player.",
-          "Links on the upgrade screen no longer sit under the navigation bar."
+          "Links on the upgrade screen no longer sit under the navigation bar.",
+          "The player's skip back and forward buttons now use the Skip interval you set in Settings.",
+          "Playback now starts at the default speed you chose in Settings.",
+          "After the app has been idle for a while, the first cloud voice read gets more time to connect instead of falling back to the phone's voice.",
+          "Links on the first welcome screen no longer sit under the navigation bar.",
+          "Your answer to \"Enjoying?\" now also sends your last action and whether it worked, and a slow start records how long each startup step took."
         ]
       }
     },

@@ -31,6 +31,47 @@ ClearVoice Recorder is a free Android voice recorder that saves each voice note 
 - [How to make SRT subtitles from a recording on Android](https://kreativekoala.llc/apps/clearvoice/guides/make-subtitles-from-a-recording/)
 - [ClearVoice Recorder on Google Play](https://play.google.com/store/apps/details?id=com.kreativekoala.echonote)
 - [Privacy policy (section 15)](https://kreativekoala.llc/privacy)
+## RiddleVerse (Android, English riddles, app in 67 languages)
+
+RiddleVerse is a free Android riddle and puzzle game: riddles and brain teasers with free hints, a new daily puzzle for everyone, and 70+ puzzle types. Play as a guest, no account needed. The free version has ads; optional Premium ($5.99/month or $24.99/year) removes ads and unlocks unlimited game creation.
+
+- Riddles: 300 classic riddles in easy, medium and hard. Free hints, each hint costs a star. Type an answer, skip or reveal. The riddles work offline.
+- Daily puzzle: one new puzzle a day, the same for everyone, changing at midnight UTC, with streaks and streak freezes. Share a result card that never shows the answer.
+- 70+ puzzle types: logic (Sudoku, Binary Grid, Crowns, Trail), words (Word Guess, Word Ladder, Word Hive, Linkup, anagrams), math, memory and visual puzzles including hidden-object scenes. Many work offline.
+- Create a game from a sentence: describe a game by typing or voice and AI builds a playable version (needs internet, takes a couple of minutes). Community games in Explore.
+- Leaderboards, points and levels. The app UI is in 67 languages; the riddles and word puzzles are in English.
+
+- [RiddleVerse app page](https://kreativekoala.llc/apps/riddleverse/)
+- [15 riddles with answers](https://kreativekoala.llc/apps/riddleverse/riddles-with-answers/)
+- [The daily puzzle](https://kreativekoala.llc/apps/riddleverse/daily-puzzle/)
+- [Offline brain games](https://kreativekoala.llc/apps/riddleverse/offline-brain-games/)
+- [RiddleVerse on Google Play](https://play.google.com/store/apps/details?id=com.kreativekoala.riddleverse)
+- [Web version: free browser puzzle games](https://puzzleverseai.com/play)
+
+## VoxKey (Android, voice to text)
+
+VoxKey is a voice-typing accessibility tool for Android. When you tap a text box in almost any app, a floating VoxKey bubble appears next to your own keyboard; tap it and speak (or press and hold), and VoxKey types your words at the cursor. It is not a keyboard: you keep the keyboard you use. It uses Android's Accessibility service, which the user turns on, and never shows the bubble in password fields.
+
+- Features: say punctuation ("comma", "new line"); filler words removed; "scratch that" and Undo; Dictate an email; snippets (a short phrase types a longer text); personal dictionary and "tell VoxKey what it mishears"; writing styles (formal, casual, very casual) per kind of app; rewrite or translate selected text from the bubble menu.
+- Languages: dictation in 27 languages picked in settings (including English, Spanish, French, German, Portuguese, Italian, Hindi, Japanese, Arabic and Korean) or the phone's language. Offline speech is available for English.
+- Price: free; free mode uses the phone's built-in speech recognizer. VoxKey Cloud is an optional paid plan with free minutes to try. No ads, nothing sold.
+
+- [VoxKey app page](https://kreativekoala.llc/apps/voxkey/)
+- [VoxKey accessibility](https://kreativekoala.llc/voxkey/accessibility)
+- [VoxKey on Google Play](https://play.google.com/store/apps/details?id=com.voxkey.ime)
+- [Privacy policy (section 11)](https://kreativekoala.llc/privacy)
+
+## PDFGenius (Android)
+
+PDFGenius is an Android app with PDF tools that run on the phone. No account needed; files are never uploaded to us.
+
+- Tools: merge PDFs (in the order added), split (pick pages into a new PDF), compress (quality slider, before and after size shown before saving), convert pages to PNG images saved to the gallery, and OCR text extraction from scanned or image-only pages with on-device text recognition (copy the text anywhere).
+- Library: imported and created PDFs are kept in a local list; read, share, or open a PDF from another app with "Open with PDFGenius".
+- Price: free; merge, split, compress, convert and the viewer have no limits; OCR includes 10 free extractions a month; PDFGenius Pro (monthly or yearly subscription) unlocks unlimited OCR.
+
+- [PDFGenius app page](https://kreativekoala.llc/apps/pdfgenius/)
+- [PDFGenius on Google Play](https://play.google.com/store/apps/details?id=com.kreativekoala.pdfgenius)
+- [PDFGenius privacy policy](https://kreativekoala.llc/privacy#pdfgenius)
 
 ## Other apps
 
@@ -41,7 +82,6 @@ ClearVoice Recorder is a free Android voice recorder that saves each voice note 
 - [Sketchly](https://apps.apple.com/app/id6760572052): AI drawing tutor for kids
 - [TidyMail](https://tidymail.dev)
 - [Scribe AI](https://scribeai.online)
-- [Riddle Verse](https://puzzleverseai.com)
 - [Meeting Mind](https://meetingmind.org)
 - [ReadAloud AI](https://play.google.com/store/apps/details?id=com.listenai)
 - [GymLog](https://kreativekoala.llc/apps/gymlog/)
@@ -50,7 +90,6 @@ ClearVoice Recorder is a free Android voice recorder that saves each voice note 
 - [Lullaby Haven](https://play.google.com/store/apps/details?id=com.kreativekoala.lullabyhaven)
 - [CalcMaster Pro](https://play.google.com/store/apps/details?id=com.appfactory.calcmasterpro)
 - [SurfSense](https://play.google.com/store/apps/details?id=com.kreativekoala.surfsense)
-- [VoxKey](https://kreativekoala.llc/voxkey/accessibility)
 - [InboxIQ](https://play.google.com/store/apps/details?id=com.inboxiq.app)
 - [NotifyPal](https://play.google.com/store/apps/details?id=com.kreativekoala.notifypal)
 - [SimplyApply](https://play.google.com/store/apps/details?id=com.kreativekoala.simplyapply)

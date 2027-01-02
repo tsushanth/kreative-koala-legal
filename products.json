@@ -209,8 +209,9 @@
     {
       "name": "PDFGenius",
       "icon": "P",
-      "url": null,
-      "platform": "iOS"
+      "url": "/apps/pdfgenius/",
+      "platform": "Android",
+      "play": "com.kreativekoala.pdfgenius"
     },
     {
       "name": "VibeBuild",
@@ -629,7 +630,7 @@
     {
       "name": "VoxKey",
       "icon": "V",
-      "url": "/voxkey/accessibility",
+      "url": "/apps/voxkey/",
       "platform": "Android",
       "play": "com.voxkey.ime"
     },

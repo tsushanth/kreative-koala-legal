@@ -6,6 +6,23 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 127,
+      "versionName": "58.66",
+      "date": "2027-01-02",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Delete Account is one screen: what is deleted and when, an optional reason, one button",
+          "If deleting fails, the screen stays open with a plain message and Retry",
+          "Pick the language for YouTube notes; the app remembers it",
+          "Notes in another language have a Translate to English button",
+          "A note opened while still being written fills in by itself",
+          "Summaries, exports, quizzes, flashcards and mind maps keep going after you leave the note"
+        ]
+      }
+    },
+    {
       "versionCode": 126,
       "versionName": "58.65",
       "date": "2027-01-01",

@@ -74,6 +74,18 @@ PDFGenius is an Android app with PDF tools that run on the phone. No account nee
 - [PDFGenius on Google Play](https://play.google.com/store/apps/details?id=com.kreativekoala.pdfgenius)
 - [PDFGenius privacy policy](https://kreativekoala.llc/privacy#pdfgenius)
 
+## SurfSense (Android + Chrome extension)
+
+SurfSense is a free screen time and app usage tracker for Android, with an optional Chrome extension. No account, no ads, no in-app purchases. It tracks and reports; it does not block apps.
+
+- Features: today's phone time by app and category (Social Media, Work/Productivity, News, Education, Entertainment and more), unlock count, a daily screen-time goal, a week view against the same days last week, change an app's category or leave it out, share a plain-text summary of the week, an optional Sunday evening weekly summary notification, link devices with a one-time 6-digit code to see phone and browser time together, CSV export of the last 30 days.
+- Data: app IDs (phone) and website domains (extension, never full addresses) are sent to be sorted into categories; daily per-category totals are stored under a random ID and the device name. No name or email is asked for.
+
+- [SurfSense app page](https://kreativekoala.llc/apps/surfsense/)
+- [SurfSense on Google Play](https://play.google.com/store/apps/details?id=com.kreativekoala.surfsense)
+- [SurfSense Chrome extension](https://chromewebstore.google.com/detail/nlgjllhhcmkejpegdiocdekhdimbfehe)
+- [SurfSense privacy policy](https://kreativekoala.llc/privacy)
+
 ## TaskMaster Browser (Android)
 
 TaskMaster Browser is an AI browser agent for Android: describe a web task in your own words, typed or spoken, and it opens websites, clicks and fills in forms while you watch. Take over or stop any time; every step is listed.

@@ -650,7 +650,7 @@
     {
       "name": "SimplyApply",
       "icon": "S",
-      "url": null,
+      "url": "/apps/simplyapply/",
       "platform": "Android",
       "play": "com.kreativekoala.simplyapply"
     },

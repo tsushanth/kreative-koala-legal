@@ -86,6 +86,21 @@ SurfSense is a free screen time and app usage tracker for Android, with an optio
 - [SurfSense Chrome extension](https://chromewebstore.google.com/detail/nlgjllhhcmkejpegdiocdekhdimbfehe)
 - [SurfSense privacy policy](https://kreativekoala.llc/privacy)
 
+## SimplyApply (Android + Chrome extension + web)
+
+SimplyApply is a free job search and job application tracker for Android, with a website (simplyappl.ai) and a free Chrome extension. Browse jobs without an account.
+
+- Find jobs: jobs taken from employers' own career pages; filters for location, remote, full-time, part-time, contract or internship, date posted and minimum salary; save searches and get alerts for new matches; "Apply on company site" opens the employer's own application page.
+- Shortlist and track: swipe right or tap the highlighter to shortlist (syncs with simplyappl.ai); track each job through Shortlisted, Applied, Interviewing, Offer and Rejected with notes and follow-up reminders; interview rate; export the tracker.
+- Learn: the Growth tab shows the skills employers ask for most in AI-related roles; short skill checks (a SimplyApply assessment, not an industry certification); "Check my fit" compares your resume with a job (AI-assisted, limited free checks).
+- Chrome extension: fills in job application forms on Greenhouse, Lever, Ashby and SmartRecruiters from a profile you fill in once; you review and submit (it does not submit).
+
+- [SimplyApply app page](https://kreativekoala.llc/apps/simplyapply/)
+- [SimplyApply on Google Play](https://play.google.com/store/apps/details?id=com.kreativekoala.simplyapply)
+- [SimplyApply on the web](https://www.simplyappl.ai/)
+- [SimplyApply Chrome extension](https://chromewebstore.google.com/detail/ocdeebjeffdjmfgmclnlphkhfdcdpdkf)
+- [SimplyApply privacy policy](https://www.simplyappl.ai/privacy)
+
 ## TaskMaster Browser (Android)
 
 TaskMaster Browser is an AI browser agent for Android: describe a web task in your own words, typed or spoken, and it opens websites, clicks and fills in forms while you watch. Take over or stop any time; every step is listed.
@@ -117,7 +132,7 @@ TaskMaster Browser is an AI browser agent for Android: describe a web task in yo
 - [SurfSense](https://play.google.com/store/apps/details?id=com.kreativekoala.surfsense)
 - [InboxIQ](https://play.google.com/store/apps/details?id=com.inboxiq.app)
 - [NotifyPal](https://play.google.com/store/apps/details?id=com.kreativekoala.notifypal)
-- [SimplyApply](https://play.google.com/store/apps/details?id=com.kreativekoala.simplyapply)
+- [SimplyApply](https://kreativekoala.llc/apps/simplyapply/)
 - [Lean Path](https://leanpathmd.com)
 - [RiddleRush](https://play.google.com/store/apps/details?id=com.kreativekoala.riddlerush)
 

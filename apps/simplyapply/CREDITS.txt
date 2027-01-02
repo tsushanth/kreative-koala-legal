@@ -1,0 +1,11 @@
+SimplyApply page on kreativekoala.llc: photo credits
+
+hero.webp, og.jpg   "Young woman focuses intently on her laptop while seated in a modern, rustic interior space", by Shixart1985,
+                    CC BY 2.0 (cropped, resized, light tint; credit also on og.jpg and in the page footer), Wikimedia Commons:
+                    https://commons.wikimedia.org/wiki/File:Young_woman_focuses_intently_on_her_laptop_while_seated_in_a_modern,_rustic_interior_space.jpg
+                    License: https://creativecommons.org/licenses/by/2.0/
+                    The person shown is a model, not a SimplyApply user.
+
+App screenshots (screen-*.webp) are the live SimplyApply Google Play screenshots, resized.
+icon.png is the SimplyApply app icon. Fonts: Atkinson Hyperlegible and Bricolage Grotesque (SIL Open Font License),
+served by Google Fonts. Google Play badge: Google LLC.

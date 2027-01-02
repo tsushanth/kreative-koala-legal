@@ -637,7 +637,7 @@
     {
       "name": "InboxIQ",
       "icon": "I",
-      "url": null,
+      "url": "/apps/inboxiq/",
       "platform": "Android",
       "play": "com.inboxiq.app"
     },

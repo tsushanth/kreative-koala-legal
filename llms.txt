@@ -113,6 +113,15 @@ Pixora is a cloud photo backup app for Android with a duplicate photo finder. Si
 - [Pixora app page](https://kreativekoala.llc/apps/pixora/)
 - [Pixora on Google Play](https://play.google.com/store/apps/details?id=com.kreativekoala.pixora)
 
+## InboxIQ (Android)
+InboxIQ is a free SMS and MMS app for Android that sorts texts on the phone into Personal, Work, Transaction, Promo, Code, Spam and Scam.
+- Spam and suspected scams go to Junk (restorable); risky links get a warning; one-time codes get a Copy code button.
+- Needs a reply flag with quick-reply suggestions, scheduled send, block numbers, backup and restore to a file.
+- No ads, no account, no internet permission: message text is never sent anywhere to be sorted.
+
+- [InboxIQ app page](https://kreativekoala.llc/apps/inboxiq/)
+- [InboxIQ on Google Play](https://play.google.com/store/apps/details?id=com.inboxiq.app)
+
 ## SimplyApply (Android + Chrome extension + web)
 
 SimplyApply is a free job search and job application tracker for Android, with a website (simplyappl.ai) and a free Chrome extension. Browse jobs without an account.

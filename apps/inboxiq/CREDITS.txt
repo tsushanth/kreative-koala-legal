@@ -1,0 +1,12 @@
+InboxIQ page on kreativekoala.llc: photo credits
+
+hero.webp           Unsplash photo 1543269865-cbf427effbad (friends smiling around a table), cropped and resized.
+                    https://unsplash.com/photos/photo-1543269865-cbf427effbad
+og.jpg              Unsplash photo 1522202176988-66273c2fd55f (friends laughing at a cafe table), cropped.
+                    https://unsplash.com/photos/photo-1522202176988-66273c2fd55f
+                    Unsplash License: free for commercial use, no attribution required (https://unsplash.com/license).
+                    The people shown are models, not InboxIQ users.
+
+App screens (screen-*.webp, and the screen inside og.jpg) are real InboxIQ Android screens with made-up demo messages
+(the app's debug demo seeder), status bar cropped. icon.png is the InboxIQ app icon. Fonts: Atkinson Hyperlegible and
+Bricolage Grotesque (SIL Open Font License), served by Google Fonts. Google Play badge: Google LLC.

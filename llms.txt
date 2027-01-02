@@ -86,6 +86,19 @@ SurfSense is a free screen time and app usage tracker for Android, with an optio
 - [SurfSense Chrome extension](https://chromewebstore.google.com/detail/nlgjllhhcmkejpegdiocdekhdimbfehe)
 - [SurfSense privacy policy](https://kreativekoala.llc/privacy)
 
+## Pixora (Android)
+
+Pixora is a cloud photo backup app for Android with a duplicate photo finder. Sign in with Google or email. Free plan: 15 GB.
+
+- Backup: automatic photo and video backup to a private cloud library; Wi-Fi only by default, optional charging-only backup.
+- Cleanup: scans the backed-up library for duplicate photos and similar shots (best photo marked), screenshots and videos over 50 MB; at least one copy per group is kept. The scan is free; clearing needs a paid plan.
+- Free Up Space and archive (paid plans): upload and archive to a low-cost cold-storage tier, then remove originals the cloud has confirmed from the phone (Android asks first); restoring archived photos takes minutes to hours.
+- Gallery: one timeline for phone and cloud photos, favorites, albums, search by file name, quick filters for videos, favorites and this month.
+- Plans: 50 GB, 200 GB or 2 TB, monthly or yearly in Google Play.
+
+- [Pixora app page](https://kreativekoala.llc/apps/pixora/)
+- [Pixora on Google Play](https://play.google.com/store/apps/details?id=com.kreativekoala.pixora)
+
 ## SimplyApply (Android + Chrome extension + web)
 
 SimplyApply is a free job search and job application tracker for Android, with a website (simplyappl.ai) and a free Chrome extension. Browse jobs without an account.

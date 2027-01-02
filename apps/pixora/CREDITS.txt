@@ -1,0 +1,13 @@
+Pixora page on kreativekoala.llc: photo credits
+
+hero.webp           "Mother and Child (8597873910).jpg", by Erwin Soo, CC BY 2.0 (cropped, resized, light warm tint;
+                    credit also in the page footer), Wikimedia Commons:
+                    https://commons.wikimedia.org/wiki/File:Mother_and_Child_(8597873910).jpg
+                    License: https://creativecommons.org/licenses/by/2.0/
+og.jpg              "Smiling woman with a phone (Unsplash).jpg", by rawpixel.com, CC0 (cropped, tinted; credit on the image),
+                    Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Smiling_woman_with_a_phone_(Unsplash).jpg
+                    The people shown are models, not Pixora users.
+
+App screens (screen-*.webp, and the screen inside og.jpg) are real Pixora screens cut from the live Google Play screenshots; the
+photos inside them are the app's synthetic demo library. icon.png is the Pixora app icon. Fonts: Atkinson Hyperlegible and
+Bricolage Grotesque (SIL Open Font License), served by Google Fonts. Google Play badge: Google LLC.

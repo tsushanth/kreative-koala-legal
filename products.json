@@ -7,7 +7,6 @@
       "tagline": "AI personalized radio you can call into",
       "description": "A 24/7 AI-generated radio station that adapts to your interests across 33 topics, 18 formats, and 10 languages. Call +1-833-398-1230 to request a topic out loud \u2014 it shows up in your next stream.",
       "platforms": [
-        "iOS",
         "Android"
       ],
       "play": "com.kreativekoala.audexa"

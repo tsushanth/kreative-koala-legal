@@ -1,0 +1,11 @@
+CalcMaster Pro page on kreativekoala.llc: photo credits
+
+hero.webp, og.jpg   "A person is focused on their smartphone", by Shixart1985,
+                    CC BY 2.0 (cropped, resized, warm tint; credit also on og.jpg and in the page footer), Wikimedia Commons:
+                    https://commons.wikimedia.org/wiki/File:A_person_is_focused_on_their_smartphone.jpg
+                    License: https://creativecommons.org/licenses/by/2.0/
+                    The person shown is a model, not a CalcMaster Pro user.
+
+App screenshots (screen-*.webp) are the live CalcMaster Pro Google Play screenshots, resized.
+icon.png is the CalcMaster Pro app icon. Fonts: Atkinson Hyperlegible and Bricolage Grotesque (SIL Open Font License),
+served by Google Fonts. Google Play badge: Google LLC.

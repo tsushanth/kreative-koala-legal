@@ -6,10 +6,25 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 234,
+      "versionName": "234.0",
+      "date": "2027-01-01",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Buttons on the subscription screen now sit fully above the navigation bar.",
+          "Backing out of Google sign-in no longer shows an error, and links no app on your phone can open now tell you so.",
+          "The Trending row on Home now describes each game instead of showing play counts.",
+          "Long game descriptions you paste are now cut at the limit instead of being ignored."
+        ]
+      }
+    },
+    {
       "versionCode": 233,
       "versionName": "233.0",
       "date": "2026-12-30",
-      "status": "pending",
+      "status": "live",
       "importance": "normal",
       "notes": {
         "en": [

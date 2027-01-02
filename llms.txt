@@ -19,6 +19,18 @@ FixAlong is a free Android app that talks you through small home and car repairs
 - [FixAlong on Google Play](https://play.google.com/store/apps/details?id=com.appfactory.diyhelper)
 - [FixAlong privacy policy](https://diyhelper-proxy.t-sushanth.workers.dev/privacy)
 
+## PDFGenius (Android)
+
+PDFGenius is an Android app with PDF tools that run on the phone. No account needed; files are never uploaded to us.
+
+- Tools: merge PDFs (in the order added), split (pick pages into a new PDF), compress (quality slider, before and after size shown before saving), convert pages to PNG images saved to the gallery, and OCR text extraction from scanned or image-only pages with on-device text recognition (copy the text anywhere).
+- Library: imported and created PDFs are kept in a local list; read, share, or open a PDF from another app with "Open with PDFGenius".
+- Price: free; merge, split, compress, convert and the viewer have no limits; OCR includes 10 free extractions a month; PDFGenius Pro (monthly or yearly subscription) unlocks unlimited OCR.
+
+- [PDFGenius app page](https://kreativekoala.llc/apps/pdfgenius/)
+- [PDFGenius on Google Play](https://play.google.com/store/apps/details?id=com.kreativekoala.pdfgenius)
+- [PDFGenius privacy policy](https://kreativekoala.llc/privacy#pdfgenius)
+
 ## Other apps
 
 - [Audexa](https://audexa.app): AI personalized radio you can call into

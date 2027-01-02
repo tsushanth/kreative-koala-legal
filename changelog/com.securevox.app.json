@@ -6,6 +6,19 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 71,
+      "versionName": "1.7.26",
+      "date": "2027-01-01",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "If you bought SecureVox on Google Play, the app now keeps a note of that on your phone, so your copy stays fully unlocked in future versions.",
+          "The \"Enjoying SecureVox?\" card now uses the app's own colours in light and dark mode."
+        ]
+      }
+    },
+    {
       "versionCode": 70,
       "versionName": "1.7.25",
       "date": "2027-01-01",

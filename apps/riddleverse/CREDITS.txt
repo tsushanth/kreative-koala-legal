@@ -1,0 +1,16 @@
+RiddleVerse pages on kreativekoala.llc: photo credits
+
+All photographs are from Pexels and used under the Pexels license (free for commercial use, no attribution required).
+They were cropped, resized and converted to WebP/JPEG. People shown are models, not RiddleVerse users.
+
+hero.webp, og.jpg   Smiling Woman Using Smartphone on Couch, by Ninthgrid
+                    https://www.pexels.com/photo/smiling-woman-using-smartphone-on-couch-30675544/
+riddles.webp        A Family Sitting on Bed Putting the Puzzle Pieces Together, by Tara Winstead
+                    https://www.pexels.com/photo/a-family-sitting-on-bed-putting-the-puzzle-pieces-together-6692844/
+daily.webp          Woman Holding White Ceramic Mug Looking at Her Cellphone, by Andrea Piacquadio
+                    https://www.pexels.com/photo/woman-holding-white-ceramic-mug-looking-at-her-cellphone-3783513/
+offline.webp        Photo of a Woman Using Her Phone while Smiling, by Diva Plavalaguna
+                    https://www.pexels.com/photo/photo-of-a-woman-using-her-phone-while-smiling-5711715/
+
+App screenshots (screen-*.webp) and the icon are from the RiddleVerse app. Fonts: Fredoka and Nunito
+(SIL Open Font License), served by Google Fonts. Google Play badge: Google LLC.

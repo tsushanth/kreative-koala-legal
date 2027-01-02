@@ -79,7 +79,7 @@ PDFGenius is an Android app with PDF tools that run on the phone. No account nee
 CalcMaster Pro is a free Android calculator app. No account, no ads, no in-app purchases. It opens on the calculator used last.
 
 - Calculators: Standard (result updates while typing, % key adds or takes off a percent, e.g. 200 + 15% = 230, memory keys M+ M- MR MC); Scientific (sin, cos, tan and inverses, log, ln, x squared, x cubed, square and cube root, x to the y, pi, e, n!, exp, |x|, degrees or radians); Programmer (binary, octal, decimal, hex with live base conversion, AND OR XOR NOT, shifts, two's and one's complement); Financial (loan payment, mortgage, compound interest, return on investment, net present value, in the chosen currency symbol).
-- Converters: units (12 categories, 111 units: length, weight and mass, temperature, volume, area, speed, time, energy, pressure, data storage, angle, power); currency (34 currencies; rates download when online, last rates saved for offline use).
+- Converters: units (12 categories, 116 units: length, weight and mass, temperature, volume, area, speed, time, energy, pressure, data storage, angle, power); currency (34 currencies; rates download when online, last rates saved for offline use).
 - Tape: every result from = is kept; search, use a result again, edit, copy, share one line or the whole tape, undo a delete.
 - Four free themes (Graphite, Desk, Ledger, Amber; two dark, two light). App screens in English and 19 more languages.
 - Data: calculations and the tape stay on the device; the app downloads currency rates and short update notes; an optional feedback answer is sent without personal details, along with anonymous daily usage counts.

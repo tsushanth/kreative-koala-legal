@@ -16,7 +16,9 @@
           "If notifications are turned off for Audexa, the Notifications screen now says so and opens your phone's settings so you can turn them back on.",
           "If a topic suggestion can't be sent, the app now tells you why in your language, never a technical error code.",
           "Linking Gmail or Calendar, voice settings and Home now show a friendly message when something goes wrong.",
-          "Topic requests use the same length limits as our servers, so a request the app accepts is never turned away."
+          "Topic requests use the same length limits as our servers, so a request the app accepts is never turned away.",
+          "Starting playback from headphone or car buttons no longer crashes the app.",
+          "Audexa now pauses when another app starts playing, and a chat message that can't be sent while offline says so."
         ]
       }
     },

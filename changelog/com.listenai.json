@@ -6,6 +6,23 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 141,
+      "versionName": "2.15.28",
+      "date": "2027-01-02",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Dark mode: pick System, Light or Dark in Settings.",
+          "Pressing Play at the end of a document starts it again from the beginning.",
+          "The skip buttons in the notification follow the Skip interval you set.",
+          "Rate ReadAloud and store links open the Play Store directly.",
+          "Creating your voice keeps going if you leave the screen, and a notification says \"Your voice is ready\".",
+          "Pressing Play in the notification when nothing is loaded no longer closes the app."
+        ]
+      }
+    },
+    {
       "versionCode": 140,
       "versionName": "2.15.27",
       "date": "2027-01-01",

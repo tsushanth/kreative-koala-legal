@@ -6,6 +6,20 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 85,
+      "versionName": "1.15.36",
+      "date": "2027-01-01",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Recording, stopping and recording again quickly no longer closes the app, and the same fix covers transcription running in the background.",
+          "Swiping back while a screen is still changing no longer closes the app.",
+          "Quiet recordings on the Fast engine are retried once at a louder level, so you get words instead of \"No speech\"."
+        ]
+      }
+    },
+    {
       "versionCode": 84,
       "versionName": "1.15.35",
       "date": "2027-01-01",

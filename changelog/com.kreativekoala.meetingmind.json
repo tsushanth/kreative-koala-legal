@@ -6,6 +6,21 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 108,
+      "versionName": "1.7.55",
+      "date": "2027-01-01",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Fixed a crash when a recording or notification service started and stopped in quick succession.",
+          "Swiping back while a screen is still changing no longer closes the app.",
+          "If the app crashed in its native code, the next start sends a crash report with the crash message, thread, signal, how long the app had been running and how long ago it closed. It never includes your recordings or notes.",
+          "When the app is slow to start, it now records how long each startup step took, so we can fix the slow one."
+        ]
+      }
+    },
+    {
       "versionCode": 107,
       "versionName": "1.7.54",
       "date": "2027-01-01",

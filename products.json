@@ -630,7 +630,7 @@
     {
       "name": "VoxKey",
       "icon": "V",
-      "url": "/voxkey/accessibility",
+      "url": "/apps/voxkey/",
       "platform": "Android",
       "play": "com.voxkey.ime"
     },

@@ -1,0 +1,91 @@
+/* VoxKey page on kreativekoala.llc. Warm, screenshot-led, no scripts. Colors follow the VoxKey store art. */
+:root{
+  color-scheme:light;
+  --cream:#fff7ef;--paper:#fffdf9;--sand:#fbe9da;--ink:#22161b;--muted:#67565c;--line:#efdccd;
+  --orange:#e07a3f;--orange-dark:#a94c17;--plum:#6a3f9e;--plum-soft:#efe6fa;--night:#14171d;
+  --radius:20px;--shadow:0 16px 42px -18px rgba(90,40,20,.38);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.62 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.12;letter-spacing:-.01em;margin:0 0 .4em}
+h1{font-size:clamp(2.1rem,5.2vw,3.5rem);font-weight:800}
+h1 em{font-style:normal;color:var(--orange)}
+h2{font-size:clamp(1.55rem,3.4vw,2.2rem);font-weight:750;margin-top:0}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0 0 1em}
+a{color:var(--orange-dark)}
+a:hover{color:var(--orange)}
+a:focus-visible{outline:3px solid var(--plum);outline-offset:3px;border-radius:6px}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.narrow{max-width:760px;margin:0 auto;padding:0 20px}
+
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;max-width:1080px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:1.25rem}
+.brand img{width:40px;height:40px;border-radius:11px;box-shadow:0 4px 12px -4px rgba(0,0,0,.3)}
+.bar nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-weight:700;font-size:.95rem}
+.bar nav a:hover{color:var(--orange)}
+
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:28px 20px 56px;max-width:1080px;margin:0 auto}
+.eyebrow{display:inline-block;background:var(--plum-soft);color:var(--plum);font-weight:700;font-size:.85rem;padding:6px 12px;border-radius:999px;margin-bottom:16px;letter-spacing:.02em}
+.lead{font-size:1.2rem;color:var(--muted);max-width:34em}
+.hero-shot{position:relative;justify-self:center;max-width:340px}
+.hero-shot::before{content:"";position:absolute;inset:-34px -40px -20px -40px;background:radial-gradient(circle at 50% 45%,rgba(224,122,63,.35),rgba(106,63,158,.18) 55%,transparent 72%);z-index:-1}
+.hero-shot img{border-radius:28px;box-shadow:var(--shadow);transform:rotate(2deg)}
+.sticker{position:absolute;left:-44px;bottom:42px;background:var(--paper);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow);font-weight:700;max-width:14em;transform:rotate(-3deg);animation:float 6s ease-in-out infinite}
+.sticker small{display:block;color:var(--muted);font-weight:400;font-size:.85rem}
+@keyframes float{50%{transform:rotate(-3deg) translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.sticker{animation:none}}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:22px}
+.badge img{width:200px;height:auto;margin-left:-12px}
+.note{font-size:.92rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:18px 0 0;list-style:none}
+.chips li{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.9rem;font-weight:700;color:var(--muted)}
+
+section{padding:56px 0}
+.band{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.steps>li{counter-increment:s;position:relative;padding:70px 20px 20px;background:var(--cream);border:1px solid var(--line);border-radius:var(--radius)}
+.steps>li::before{content:counter(s);position:absolute;left:20px;top:18px;width:38px;height:38px;border-radius:12px;background:var(--orange);color:#fff;display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.1rem}
+.steps p{margin:0;color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:10px}
+.feature{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:0 8px 24px -20px rgba(90,40,20,.5)}
+.feature h3{font-size:1.08rem}
+.feature p{margin:0;color:var(--muted);font-size:.97rem}
+.feature .say{display:inline-block;background:var(--sand);color:var(--orange-dark);border-radius:8px;padding:0 6px;font-weight:700}
+.shots{display:flex;gap:18px;overflow-x:auto;padding:6px 2px 14px;scroll-snap-type:x mandatory}
+.shots figure{margin:0;flex:0 0 220px;scroll-snap-align:start}
+.shots img{border-radius:20px;box-shadow:var(--shadow)}
+.shots figcaption{font-size:.88rem;color:var(--muted);margin-top:10px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.panel{border-radius:var(--radius);padding:24px 26px}
+.panel.plum{background:var(--plum-soft)}
+.panel.plum h2{color:var(--plum)}
+.panel.night{background:var(--night);color:#f3ece6}
+.panel.night h2{color:#f6a36e}
+.panel.night a{color:#f6a36e}
+.panel.night p,.panel.night li{color:#d9cfc8}
+.panel ul{padding-left:1.2em;margin:0 0 1em}
+.panel li{margin:.3em 0}
+.hindi{font-size:1.35rem;font-weight:700;color:var(--ink);margin-bottom:.5em}
+.langs{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 14px;list-style:none}
+.langs li{background:var(--paper);border-radius:999px;padding:4px 12px;font-size:.92rem;font-weight:700}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:12px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq details p{margin:.6em 0 0;color:var(--muted)}
+.final{text-align:center}
+.final .badge img{margin:10px auto 0}
+
+footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 20px 48px;color:var(--muted);font-size:.9rem}
+footer .wrap{padding:0}
+footer a{margin-right:16px;color:var(--muted)}
+footer p{margin:.4em 0}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:36px;padding-top:12px}
+  .hero-shot{max-width:280px}
+  .sticker{left:-20px}
+  .steps,.features,.split{grid-template-columns:1fr}
+  .bar nav a.hide-sm{display:none}
+}

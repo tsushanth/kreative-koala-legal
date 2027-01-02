@@ -6,13 +6,14 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
-      "versionCode": 71,
+      "versionCode": 72,
       "versionName": "1.7.26",
       "date": "2027-01-01",
       "status": "pending",
       "importance": "normal",
       "notes": {
         "en": [
+          "The \"Tell us what is not working\" question, its answers and the \"Paused\" label now appear in your phone's language.",
           "If you bought SecureVox on Google Play, the app now keeps a note of that on your phone, so your copy stays fully unlocked in future versions.",
           "The \"Enjoying SecureVox?\" card now uses the app's own colours in light and dark mode."
         ]
@@ -29,7 +30,7 @@
           "Export, Send Feedback and Report a Problem no longer close the app when no app on your phone can handle them.",
           "Import errors and speech-engine download problems now show a plain message instead of technical text.",
           "Long transcript titles are no longer cut off mid-letter, and setup's buttons stay clear of the navigation bar.",
-    "If a model download stalls without a connection, SecureVox now tells you within about 15 seconds instead of 30."
+          "If a model download stalls without a connection, SecureVox now tells you within about 15 seconds instead of 30."
         ]
       }
     },

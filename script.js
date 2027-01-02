@@ -71,14 +71,15 @@ function loadProducts() {
             // Load product list text on Privacy Policy page
             const privacyList = document.getElementById('product-list-privacy');
             if (privacyList) {
-                const names = data.products.map(p => p.name);
+                // own_policy: the product has its own privacy policy and terms on its own site (Gaugemint), so it is not listed here
+                const names = data.products.filter(p => !p.own_policy).map(p => p.name);
                 privacyList.textContent = names.join(', ') + ', and all KreativeKoalaSolutions LLC products';
             }
 
             // Load product list text on Terms page
             const termsList = document.getElementById('product-list-terms');
             if (termsList) {
-                const names = data.products.map(p => p.name);
+                const names = data.products.filter(p => !p.own_policy).map(p => p.name);
                 termsList.textContent = names.join(', ');
             }
         })

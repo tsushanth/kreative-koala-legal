@@ -1,0 +1,54 @@
+# Kreative Koala
+
+> KreativeKoalaSolutions LLC (Austin, Texas) makes consumer apps for Android, iOS and the web. This file lists our apps and the pages that describe them.
+
+## FixAlong (Android, United States, English)
+
+FixAlong is a free Android app that talks you through small home and car repairs one step at a time, hands-free, and uses the phone's camera to check each step when you say "check". No account, no ads, no in-app purchases.
+
+- What it guides today: running toilet, slow or clogged sink trap, small hole in drywall (home); wiper blades, cabin air filter, headlight bulb (car).
+- How it works: identify the job (VIN or year/make/model for cars; a close-up photo and a few questions for home jobs), get the part spec and where to buy it (local pickup first; the user buys it in their own browser), a ready check (hold the part up to the camera), then spoken, step-by-step guidance with camera checks. A Fix list turns anything bugging you around the house or car into a quick card: what it probably is, how urgent it is, what to check.
+- Safety: it will not guide brakes, airbags, fuel lines, EV high voltage, gas, mains electrical work, water heaters, roof or ladder work above 6 feet, structural work, mold or asbestos.
+- Privacy: the camera sends a picture only when the user asks for a check or asks a question, never a continuous stream. The Fix list and session history stay on the phone.
+
+- [FixAlong app page](https://kreativekoala.llc/apps/fixalong/)
+- [How to fix a running toilet](https://kreativekoala.llc/apps/fixalong/guides/fix-a-running-toilet/)
+- [How to clear a slow sink drain (P-trap)](https://kreativekoala.llc/apps/fixalong/guides/clear-a-slow-sink-drain/)
+- [How to patch a small hole in drywall](https://kreativekoala.llc/apps/fixalong/guides/patch-a-small-hole-in-drywall/)
+- [How to replace wiper blades](https://kreativekoala.llc/apps/fixalong/guides/replace-wiper-blades/)
+- [FixAlong on Google Play](https://play.google.com/store/apps/details?id=com.appfactory.diyhelper)
+- [FixAlong privacy policy](https://diyhelper-proxy.t-sushanth.workers.dev/privacy)
+
+## Other apps
+
+- [Audexa](https://audexa.app): AI personalized radio you can call into
+- [ScribeAI](https://scribeai.online): Summarize voice, PDF, video, or calls - no account needed
+- [MeetingMind](https://meetingmind.org): Meeting transcription that handles long calls on the go
+- [VibeBuild](https://vibebuild.cc): Describe an app in plain language, get a deployed web app
+- [Sketchly](https://apps.apple.com/app/id6760572052): AI drawing tutor for kids
+- [TidyMail](https://tidymail.dev)
+- [Scribe AI](https://scribeai.online)
+- [Riddle Verse](https://puzzleverseai.com)
+- [Meeting Mind](https://meetingmind.org)
+- [ReadAloud AI](https://play.google.com/store/apps/details?id=com.listenai)
+- [ClearVoice Recorder](https://play.google.com/store/apps/details?id=com.kreativekoala.echonote)
+- [GymLog](https://kreativekoala.llc/apps/gymlog/)
+- [Pixora](https://play.google.com/store/apps/details?id=com.kreativekoala.pixora)
+- [SmartSpace](https://play.google.com/store/apps/details?id=com.kreativekoala.smartspace)
+- [Lullaby Haven](https://play.google.com/store/apps/details?id=com.kreativekoala.lullabyhaven)
+- [CalcMaster Pro](https://play.google.com/store/apps/details?id=com.appfactory.calcmasterpro)
+- [SurfSense](https://play.google.com/store/apps/details?id=com.kreativekoala.surfsense)
+- [VoxKey](https://kreativekoala.llc/voxkey/accessibility)
+- [InboxIQ](https://play.google.com/store/apps/details?id=com.inboxiq.app)
+- [NotifyPal](https://play.google.com/store/apps/details?id=com.kreativekoala.notifypal)
+- [SimplyApply](https://play.google.com/store/apps/details?id=com.kreativekoala.simplyapply)
+- [Lean Path](https://leanpathmd.com)
+- [RiddleRush](https://play.google.com/store/apps/details?id=com.kreativekoala.riddlerush)
+- [TaskMaster Browser](https://play.google.com/store/apps/details?id=com.appfactory.taskmasterbrowser)
+
+## Company
+
+- [About and all apps](https://kreativekoala.llc/)
+- [Privacy policy](https://kreativekoala.llc/privacy)
+- [Terms of service](https://kreativekoala.llc/terms)
+- [Contact](https://kreativekoala.llc/contact)

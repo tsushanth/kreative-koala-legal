@@ -663,7 +663,7 @@
     {
       "name": "FixAlong",
       "icon": "F",
-      "url": null,
+      "url": "/apps/fixalong/",
       "platform": "Android",
       "play": "com.appfactory.diyhelper"
     },

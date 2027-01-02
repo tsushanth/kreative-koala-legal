@@ -1,0 +1,19 @@
+FixAlong pages on kreativekoala.llc: photo credits
+
+All photographs are from Pexels and used under the Pexels license (free for commercial use, no attribution required).
+They were cropped, resized and converted to WebP. People shown are models, not FixAlong users.
+
+hero.webp, og.jpg   A Woman Looking at Camera while Holding a Paint Roller, by Ivan S
+                    https://www.pexels.com/photo/a-woman-looking-at-camera-while-holding-a-paint-roller-5798983/
+toilet.webp         White Toilet Paper Roll on White Ceramic Toilet Tank, by Vie Studio
+                    https://www.pexels.com/photo/white-toilet-paper-roll-on-white-ceramic-toilet-tank-3963073/
+sink.webp           Hands adjusting a pipe fitting, by cottonbro studio
+                    https://www.pexels.com/photo/a-person-holding-brown-doorknob-7220892/
+drywall.webp        Crop man working with putty at home, by Ksenia Chernaya
+                    https://www.pexels.com/photo/crop-man-working-with-putty-at-home-5691603/
+wipers.webp         Close up of a Windshield Wiper, by Jonathan Borba
+                    https://www.pexels.com/photo/close-up-of-a-windshield-wiper-18894310/
+
+
+App screenshots (screen-*.webp) are from the FixAlong app. Fonts: Atkinson Hyperlegible and Bricolage Grotesque
+(SIL Open Font License), served by Google Fonts. Google Play badge: Google LLC.

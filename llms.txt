@@ -19,6 +19,23 @@ FixAlong is a free Android app that talks you through small home and car repairs
 - [FixAlong on Google Play](https://play.google.com/store/apps/details?id=com.appfactory.diyhelper)
 - [FixAlong privacy policy](https://diyhelper-proxy.t-sushanth.workers.dev/privacy)
 
+## RiddleVerse (Android, English riddles, app in 67 languages)
+
+RiddleVerse is a free Android riddle and puzzle game: riddles and brain teasers with free hints, a new daily puzzle for everyone, and 70+ puzzle types. Play as a guest, no account needed. The free version has ads; optional Premium ($5.99/month or $24.99/year) removes ads and unlocks unlimited game creation.
+
+- Riddles: 300 classic riddles in easy, medium and hard. Free hints, each hint costs a star. Type an answer, skip or reveal. The riddles work offline.
+- Daily puzzle: one new puzzle a day, the same for everyone, changing at midnight UTC, with streaks and streak freezes. Share a result card that never shows the answer.
+- 70+ puzzle types: logic (Sudoku, Binary Grid, Crowns, Trail), words (Word Guess, Word Ladder, Word Hive, Linkup, anagrams), math, memory and visual puzzles including hidden-object scenes. Many work offline.
+- Create a game from a sentence: describe a game by typing or voice and AI builds a playable version (needs internet, takes a couple of minutes). Community games in Explore.
+- Leaderboards, points and levels. The app UI is in 67 languages; the riddles and word puzzles are in English.
+
+- [RiddleVerse app page](https://kreativekoala.llc/apps/riddleverse/)
+- [15 riddles with answers](https://kreativekoala.llc/apps/riddleverse/riddles-with-answers/)
+- [The daily puzzle](https://kreativekoala.llc/apps/riddleverse/daily-puzzle/)
+- [Offline brain games](https://kreativekoala.llc/apps/riddleverse/offline-brain-games/)
+- [RiddleVerse on Google Play](https://play.google.com/store/apps/details?id=com.kreativekoala.riddleverse)
+- [Web version: free browser puzzle games](https://puzzleverseai.com/play)
+
 ## Other apps
 
 - [Audexa](https://audexa.app): AI personalized radio you can call into
@@ -28,7 +45,6 @@ FixAlong is a free Android app that talks you through small home and car repairs
 - [Sketchly](https://apps.apple.com/app/id6760572052): AI drawing tutor for kids
 - [TidyMail](https://tidymail.dev)
 - [Scribe AI](https://scribeai.online)
-- [Riddle Verse](https://puzzleverseai.com)
 - [Meeting Mind](https://meetingmind.org)
 - [ReadAloud AI](https://play.google.com/store/apps/details?id=com.listenai)
 - [ClearVoice Recorder](https://play.google.com/store/apps/details?id=com.kreativekoala.echonote)

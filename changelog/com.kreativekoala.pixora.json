@@ -15,7 +15,9 @@
         "en": [
           "If you get signed out, the gallery and settings now say so with a Sign in button, instead of showing an empty gallery.",
           "Uploads stop and ask you to sign in again instead of failing quietly.",
-          "Closing the Google sign-in window no longer shows an error."
+          "Closing the Google sign-in window no longer shows an error.",
+          "When an upload finishes while you're in another app, a notification tells you how it went.",
+          "Free Up Space now offers Open settings if photo access was turned off, and starts as soon as you allow it."
         ]
       }
     },

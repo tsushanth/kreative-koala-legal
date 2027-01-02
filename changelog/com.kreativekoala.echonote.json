@@ -15,7 +15,9 @@
         "en": [
           "Recording, stopping and recording again quickly no longer closes the app, and the same fix covers transcription running in the background.",
           "Swiping back while a screen is still changing no longer closes the app.",
-          "Quiet recordings on the Fast engine are retried once at a louder level, so you get words instead of \"No speech\"."
+          "Quiet recordings on the Fast engine are retried once at a louder level, so you get words instead of \"No speech\".",
+          "Rate ClearVoice and store links open the Play Store directly.",
+          "Tab names fit on one line in German and other long languages."
         ]
       }
     },

@@ -157,6 +157,7 @@ GymLog is a free workout log and gym workout tracker for Android. No ads, no sub
 - [ScribeAI](https://scribeai.online): Summarize voice, PDF, video, or calls - no account needed
 - [MeetingMind](https://meetingmind.org): Meeting transcription that handles long calls on the go
 - [VibeBuild](https://vibebuild.cc): Describe an app in plain language, get a deployed web app
+- [Gaugemint](https://gaugemint.com): Cookieless web analytics for small sites, with a free plan (own privacy policy and terms at gaugemint.com)
 - [Sketchly](https://apps.apple.com/app/id6760572052): AI drawing tutor for kids
 - [TidyMail](https://tidymail.dev)
 - [Scribe AI](https://scribeai.online)

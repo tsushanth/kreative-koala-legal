@@ -218,6 +218,7 @@
       "url": "https://vibebuild.cc",
       "play": "com.kreativekoala.vibecoder"
     },
+    {"name": "Gaugemint", "icon": "G", "url": "https://gaugemint.com", "platform": "Web", "own_policy": true},
     {
       "name": "GymLog",
       "icon": "G",

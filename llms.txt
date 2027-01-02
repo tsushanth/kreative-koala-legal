@@ -19,6 +19,19 @@ FixAlong is a free Android app that talks you through small home and car repairs
 - [FixAlong on Google Play](https://play.google.com/store/apps/details?id=com.appfactory.diyhelper)
 - [FixAlong privacy policy](https://diyhelper-proxy.t-sushanth.workers.dev/privacy)
 
+## ClearVoice Recorder (Android, worldwide, 41 transcription languages)
+
+ClearVoice Recorder is a free Android voice recorder that saves each voice note as audio and text. Transcription runs on the phone in 41 languages; each language downloads once and then works without internet. No account needed.
+
+- Features: M4A (AAC) recording, mono or stereo, quality presets, background recording and a home-screen record widget; search every transcript by typing or voice and jump to the moment in the audio; Ask shows quoted passages from your own transcripts; Listen reads key points or a whole transcript aloud with a voice installed on the phone; export transcripts as text, SRT or VTT subtitles; share a WhatsApp voice note or any audio file into the app, or import audio and video, and transcribe it; optional speaker labels for recordings up to 30 minutes; folders and favorites.
+- Made for: writers with dyslexia, people with ADHD, students recording lectures, journalists recording interviews, voice journaling, anyone who talks faster than they type.
+
+- [ClearVoice app page](https://kreativekoala.llc/apps/clearvoice/)
+- [How to turn a WhatsApp voice message into text on Android](https://kreativekoala.llc/apps/clearvoice/guides/transcribe-whatsapp-voice-messages/)
+- [How to make SRT subtitles from a recording on Android](https://kreativekoala.llc/apps/clearvoice/guides/make-subtitles-from-a-recording/)
+- [ClearVoice Recorder on Google Play](https://play.google.com/store/apps/details?id=com.kreativekoala.echonote)
+- [Privacy policy (section 15)](https://kreativekoala.llc/privacy)
+
 ## Other apps
 
 - [Audexa](https://audexa.app): AI personalized radio you can call into
@@ -31,7 +44,6 @@ FixAlong is a free Android app that talks you through small home and car repairs
 - [Riddle Verse](https://puzzleverseai.com)
 - [Meeting Mind](https://meetingmind.org)
 - [ReadAloud AI](https://play.google.com/store/apps/details?id=com.listenai)
-- [ClearVoice Recorder](https://play.google.com/store/apps/details?id=com.kreativekoala.echonote)
 - [GymLog](https://kreativekoala.llc/apps/gymlog/)
 - [Pixora](https://play.google.com/store/apps/details?id=com.kreativekoala.pixora)
 - [SmartSpace](https://play.google.com/store/apps/details?id=com.kreativekoala.smartspace)

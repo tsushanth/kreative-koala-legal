@@ -1,0 +1,17 @@
+ClearVoice pages on kreativekoala.llc: photo credits
+
+Photos: Unsplash License (free for commercial use, no attribution required; https://unsplash.com/license).
+They were cropped, resized and converted to WebP/JPEG. People shown are models, not ClearVoice users.
+
+hero.webp       1544717305-2782549b5136 (smiling woman holding an orange notebook)
+                https://unsplash.com/photos/photo-1544717305-2782549b5136
+friends.webp    1522202176988-66273c2fd55f (three friends laughing at a cafe table)
+                https://unsplash.com/photos/photo-1522202176988-66273c2fd55f
+journal.webp    1434030216411-0b793f4b4173 (hand writing notes next to a cup of coffee)
+                https://unsplash.com/photos/photo-1434030216411-0b793f4b4173
+og.jpg          also uses 1511988617509-a57c8a288659 (friends laughing outdoors)
+                https://unsplash.com/photos/photo-1511988617509-a57c8a288659
+
+App screenshots (screen-*.webp) are captures of the ClearVoice Recorder app with demo notes.
+Fonts: Atkinson Hyperlegible and Bricolage Grotesque (SIL Open Font License), served by Google Fonts;
+og.jpg uses DM Serif Display and Nunito (SIL Open Font License). Google Play badge: Google LLC.

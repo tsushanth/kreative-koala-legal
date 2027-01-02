@@ -202,8 +202,8 @@
     {
       "name": "ClearVoice Recorder",
       "icon": "C",
-      "url": null,
-      "platform": "iOS",
+      "url": "/apps/clearvoice/",
+      "platform": "Android",
       "play": "com.kreativekoala.echonote"
     },
     {

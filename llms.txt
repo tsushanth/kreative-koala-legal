@@ -31,6 +31,7 @@ ClearVoice Recorder is a free Android voice recorder that saves each voice note 
 - [How to make SRT subtitles from a recording on Android](https://kreativekoala.llc/apps/clearvoice/guides/make-subtitles-from-a-recording/)
 - [ClearVoice Recorder on Google Play](https://play.google.com/store/apps/details?id=com.kreativekoala.echonote)
 - [Privacy policy (section 15)](https://kreativekoala.llc/privacy)
+
 ## RiddleVerse (Android, English riddles, app in 67 languages)
 
 RiddleVerse is a free Android riddle and puzzle game: riddles and brain teasers with free hints, a new daily puzzle for everyone, and 70+ puzzle types. Play as a guest, no account needed. The free version has ads; optional Premium ($5.99/month or $24.99/year) removes ads and unlocks unlimited game creation.

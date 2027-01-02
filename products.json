@@ -615,8 +615,8 @@
     {
       "name": "CalcMaster Pro",
       "icon": "C",
-      "url": null,
-      "platform": "iOS",
+      "url": "/apps/calcmaster/",
+      "platform": "Android",
       "play": "com.appfactory.calcmasterpro"
     },
     {

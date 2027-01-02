@@ -6,6 +6,21 @@
   "minSupportedVersionCode": 0,
   "releases": [
     {
+      "versionCode": 18,
+      "versionName": "1.0.16",
+      "date": "2027-01-02",
+      "status": "pending",
+      "importance": "normal",
+      "notes": {
+        "en": [
+          "Merge, Split and Compress now keep your text: you can still select, copy and search it in the new PDF.",
+          "Compress has a new Smallest file option for the smallest size, which turns pages into pictures.",
+          "Clearer messages when a PDF is password-protected or damaged.",
+          "Fixed a crash that could happen when swiping back."
+        ]
+      }
+    },
+    {
       "versionCode": 15,
       "versionName": "1.0.13",
       "date": "2026-12-29",

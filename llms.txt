@@ -36,6 +36,19 @@ RiddleVerse is a free Android riddle and puzzle game: riddles and brain teasers 
 - [RiddleVerse on Google Play](https://play.google.com/store/apps/details?id=com.kreativekoala.riddleverse)
 - [Web version: free browser puzzle games](https://puzzleverseai.com/play)
 
+## VoxKey (Android, voice to text)
+
+VoxKey is a voice-typing accessibility tool for Android. When you tap a text box in almost any app, a floating VoxKey bubble appears next to your own keyboard; tap it and speak (or press and hold), and VoxKey types your words at the cursor. It is not a keyboard: you keep the keyboard you use. It uses Android's Accessibility service, which the user turns on, and never shows the bubble in password fields.
+
+- Features: say punctuation ("comma", "new line"); filler words removed; "scratch that" and Undo; Dictate an email; snippets (a short phrase types a longer text); personal dictionary and "tell VoxKey what it mishears"; writing styles (formal, casual, very casual) per kind of app; rewrite or translate selected text from the bubble menu.
+- Languages: dictation in 27 languages picked in settings (including English, Spanish, French, German, Portuguese, Italian, Hindi, Japanese, Arabic and Korean) or the phone's language. Offline speech is available for English.
+- Price: free; free mode uses the phone's built-in speech recognizer. VoxKey Cloud is an optional paid plan with free minutes to try. No ads, nothing sold.
+
+- [VoxKey app page](https://kreativekoala.llc/apps/voxkey/)
+- [VoxKey accessibility](https://kreativekoala.llc/voxkey/accessibility)
+- [VoxKey on Google Play](https://play.google.com/store/apps/details?id=com.voxkey.ime)
+- [Privacy policy (section 11)](https://kreativekoala.llc/privacy)
+
 ## Other apps
 
 - [Audexa](https://audexa.app): AI personalized radio you can call into
@@ -54,7 +67,6 @@ RiddleVerse is a free Android riddle and puzzle game: riddles and brain teasers 
 - [Lullaby Haven](https://play.google.com/store/apps/details?id=com.kreativekoala.lullabyhaven)
 - [CalcMaster Pro](https://play.google.com/store/apps/details?id=com.appfactory.calcmasterpro)
 - [SurfSense](https://play.google.com/store/apps/details?id=com.kreativekoala.surfsense)
-- [VoxKey](https://kreativekoala.llc/voxkey/accessibility)
 - [InboxIQ](https://play.google.com/store/apps/details?id=com.inboxiq.app)
 - [NotifyPal](https://play.google.com/store/apps/details?id=com.kreativekoala.notifypal)
 - [SimplyApply](https://play.google.com/store/apps/details?id=com.kreativekoala.simplyapply)
